@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 
@@ -19,16 +19,19 @@ function openBasicLesson() {
 }
 
 describe('Menú principal', () => {
-  it('abre la grilla del tomo con todas las cartas y muestra niveles', () => {
+  it('abre la grilla del tomo con todas las cartas, sus datos y estrellas', () => {
     render(<App />)
 
     expect(screen.getByRole('heading', { name: /aprende tarot/i })).toBeTruthy()
     openLessons()
     expect(screen.getByRole('heading', { name: /arcanos mayores/i })).toBeTruthy()
     expect(screen.getByRole('button', { name: /abrir el loco nivel 1/i })).toBeTruthy()
-    expect(screen.getByText(/el mago/i)).toBeTruthy()
-    expect(screen.getAllByText(/nivel —/i).length).toBeGreaterThan(0)
-    expect(screen.queryByRole('button', { name: /abrir el mago/i })).toBeNull()
+    expect(screen.getByRole('button', { name: /abrir el mago nivel 1/i })).toBeTruthy()
+    const magician = screen.getByRole('button', { name: /abrir el mago nivel 1/i })
+    expect(within(magician).getByText(/el mago/i)).toBeTruthy()
+    expect(within(magician).getByText(/arcano 1/i)).toBeTruthy()
+    expect(screen.getByRole('img', { name: /progreso de el loco: 0 de 3 estrellas/i })).toBeTruthy()
+    expect(screen.getByRole('img', { name: /progreso de el mago: 0 de 3 estrellas/i })).toBeTruthy()
   })
 
   it('abre directamente el primer nivel desde su ruta hash', () => {
@@ -85,6 +88,27 @@ describe('Lección del Loco', () => {
     expect(screen.getAllByRole('button', { name: /^[a-c]\./i })).toHaveLength(3)
   })
 
+  it('permite completar una carta de un solo nivel y le otorga tres estrellas', () => {
+    render(<App />)
+    openLessons()
+
+    fireEvent.click(screen.getByRole('button', { name: /abrir el mago nivel 1/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^comenzar/i }))
+
+    for (let index = 0; index < 5; index += 1) {
+      fireEvent.click(screen.getAllByRole('button', { name: /^[a-c]\./i })[0])
+      fireEvent.click(screen.getByRole('button', { name: /siguiente/i }))
+    }
+
+    expect(screen.getByText(/lección completada/i)).toBeTruthy()
+
+    const backButtons = screen.getAllByRole('button', { name: /volver a lecciones/i })
+    fireEvent.click(backButtons[backButtons.length - 1])
+
+    expect(screen.getByRole('img', { name: /progreso de el mago: 3 de 3 estrellas/i })).toBeTruthy()
+    expect(window.localStorage.getItem('arcania.lesson-progress.v1')).toContain('magician-basic')
+  })
+
   it('muestra feedback, completa el nivel y desbloquea el siguiente en la grilla', () => {
     render(<App />)
     openBasicLesson()
@@ -113,6 +137,7 @@ describe('Lección del Loco', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /volver a lecciones/i }))
     expect(screen.getByRole('heading', { name: /arcanos mayores/i })).toBeTruthy()
+    expect(screen.getByRole('img', { name: /progreso de el loco: 1 de 3 estrellas/i })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /abrir el loco nivel 2/i }))
     expect(screen.getByRole('heading', { name: /descifra sus símbolos/i })).toBeTruthy()

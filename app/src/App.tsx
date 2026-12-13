@@ -1,7 +1,8 @@
 ﻿import {
   cards,
   cardsById,
-  getLessonStatus,
+  getCardLessonStatus,
+  getCardProgress,
   getNextLesson,
   lessons,
   LessonsScreen,
@@ -41,12 +42,13 @@ function App() {
       const lessonsForCard = lessons.filter((lesson) => lesson.cardId === card.id)
       const lessonStates = lessonsForCard.map((lesson) => ({
         lesson,
-        status: getLessonStatus(lessons, lesson.id, completedLessonIds),
+        status: getCardLessonStatus(lessons, lesson.id, completedLessonIds),
       }))
 
       const availableLesson = lessonStates.find((item) => item.status === 'available')
       const completedLesson = [...lessonStates].reverse().find((item) => item.status === 'completed')
       const selectedLesson = availableLesson ?? completedLesson ?? null
+      const progress = getCardProgress(card.id, lessons, completedLessonIds)
 
       return {
         card,
@@ -57,6 +59,9 @@ function App() {
           : lessonsForCard[0]
             ? `Nivel ${lessonsForCard[0].level}`
             : 'Nivel —',
+        stars: progress.stars,
+        completedLessons: progress.completedLessons,
+        totalLessons: progress.totalLessons,
       }
     })
 
@@ -98,7 +103,7 @@ function App() {
     const lesson = lessons.find((item) => item.id === route.lessonId)
     const card = lesson ? cardsById[lesson.cardId] : undefined
     const isUnlocked = lesson
-      ? getLessonStatus(lessons, lesson.id, completedLessonIds) !== 'locked'
+      ? getCardLessonStatus(lessons, lesson.id, completedLessonIds) !== 'locked'
       : false
 
     if (lesson && card && isUnlocked) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Lesson } from '../data/types'
-import { getLessonStatus, getNextLesson } from './progress'
+import { getCardLessonStatus, getLessonStatus, getNextLesson } from './progress'
 
 const lessons: Lesson[] = [
   { id: 'one' } as Lesson,
@@ -24,6 +24,30 @@ describe('getLessonStatus', () => {
 
   it('treats unknown lessons as locked', () => {
     expect(getLessonStatus(lessons, 'missing', ['one', 'two'])).toBe('locked')
+  })
+})
+
+describe('getCardLessonStatus', () => {
+  const cardLessons: Lesson[] = [
+    { id: 'fool-basic', cardId: 'fool', level: 1 } as Lesson,
+    { id: 'fool-intermediate', cardId: 'fool', level: 2 } as Lesson,
+    { id: 'magician-basic', cardId: 'magician', level: 1 } as Lesson,
+  ]
+
+  it('unlocks the first level of every card independently', () => {
+    expect(getCardLessonStatus(cardLessons, 'fool-basic', [])).toBe('available')
+    expect(getCardLessonStatus(cardLessons, 'magician-basic', [])).toBe('available')
+    expect(getCardLessonStatus(cardLessons, 'fool-intermediate', [])).toBe('locked')
+  })
+
+  it('unlocks the next level only after the previous one is completed', () => {
+    expect(getCardLessonStatus(cardLessons, 'fool-basic', ['fool-basic'])).toBe('completed')
+    expect(getCardLessonStatus(cardLessons, 'fool-intermediate', ['fool-basic'])).toBe('available')
+    expect(getCardLessonStatus(cardLessons, 'fool-intermediate', [])).toBe('locked')
+  })
+
+  it('treats unknown lessons as locked', () => {
+    expect(getCardLessonStatus(cardLessons, 'missing', ['fool-basic'])).toBe('locked')
   })
 })
 

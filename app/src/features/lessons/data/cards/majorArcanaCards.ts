@@ -1,7 +1,7 @@
 ﻿import type { Card } from '../types'
 
 const majorArcanaEdition = 'Rider-Waite-Smith · 1910'
-const majorArcanaLicenseName = 'Etiqueta de dominio publico 1.0 Universal'
+const majorArcanaLicenseName = 'Etiqueta de dominio público 1.0 Universal'
 const majorArcanaLicenseUrl = 'https://creativecommons.org/publicdomain/mark/1.0/deed.es'
 const majorArcanaArtist = 'Pamela Colman Smith'
 
@@ -22,7 +22,7 @@ const majorArcanaCardSeeds: MajorArcanaCardSeed[] = [
   { id: 'lovers', name: 'Los Enamorados', number: 6, file: '06-the-lovers.png', sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_06_The_Lovers.png' },
   { id: 'chariot', name: 'El Carro', number: 7, file: '07-the-chariot.png', sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_07_The_Chariot.png' },
   { id: 'strength', name: 'La Fuerza', number: 8, file: '08-strength.png', sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_08_Strength.png' },
-  { id: 'hermit', name: 'El Ermitano', number: 9, file: '09-the-hermit.png', sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_09_The_Hermit.png' },
+  { id: 'hermit', name: 'El Ermitaño', number: 9, file: '09-the-hermit.png', sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_09_The_Hermit.png' },
   { id: 'wheel-of-fortune', name: 'La Rueda de la Fortuna', number: 10, file: '10-wheel-of-fortune.png', sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_10_Wheel_of_Fortune.png' },
   { id: 'justice', name: 'La Justicia', number: 11, file: '11-justice.png', sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_11_Justice.png' },
   { id: 'hanged-man', name: 'El Colgado', number: 12, file: '12-the-hanged-man.png', sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_12_The_Hanged_Man.png' },
