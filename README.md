@@ -65,11 +65,11 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
 
 - `app/src/App.tsx`: composición de la aplicación; resuelve rutas, progreso y pantallas de menú, lecciones y repaso.
 - `app/src/features/lessons/`: todo el feature de lecciones (datos, lógica, hook, componentes, estilos y tests).
-  - `data/cards/fool/`: contenido de la carta del Loco en tres niveles. `basicLesson.ts`, `intermediateLesson.ts` y `advancedLesson.ts` guardan las preguntas, opciones, explicaciones y fuentes; `card.ts` conserva identidad, imagen y atribución. Mantén las fuentes verificables al editar.
-  - `domain/`: reducer puro, selectores, estados de desbloqueo y etiquetas de dificultad.
-  - `components/`: menú de lecciones, recorrido y vistas presentacionales que reciben los datos por props.
+  - `data/cards/`: una carpeta por carta de los Arcanos Mayores. El Loco conserva tres niveles (`basicLesson.ts`, `intermediateLesson.ts` y `advancedLesson.ts`); el resto de las cartas usa `index.ts` con un nivel básico de cinco preguntas. `createBasicLesson.ts` arma la lección y `data/sources.ts` centraliza las fuentes de Waite. `card.ts` y `majorArcanaCards.ts` conservan identidad, imagen, atribución y las secciones `discover` (resumen y palabras clave) y `observe` (símbolos y significados) que alimentan las pestañas Descubrir y Observar. Mantén las fuentes verificables al editar.
+  - `domain/`: reducer puro, selectores, estados de desbloqueo por carta, estrellas y etiquetas de dificultad.
+  - `components/`: menú de lecciones, grilla con estrellas y vistas presentacionales que reciben los datos por props.
   - `lessons.css`: estilos de la lección; `app/src/index.css` mantiene tokens y estilos globales.
-  - `useLessonProgress.ts`: guarda en `localStorage` los niveles completados.
+  - `useLessonProgress.ts`: guarda en `localStorage` los niveles completados; las estrellas de cada carta se calculan a partir de ese progreso al recargar.
 - `app/src/shared/components/`: header y footer compartidos.
 - `app/content/major-arcana/`: contenido generado desde Wikimedia Commons y Wikisource; no edites las imágenes a mano.
 - `app/scripts/fetch-wiki-content.mjs`: script de desarrollo que obtiene imágenes, licencias y textos fuente.
@@ -77,12 +77,25 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
 
 La carta usada en el piloto conserva su ficha y referencia de derechos junto a la atribución en la aplicación. No presupongas una licencia general del proyecto: no se especifica una licencia de repositorio en esta guía.
 
+## Secciones de cada carta
+
+Antes de empezar el cuestionario, cada carta muestra tres pestañas: **Descubrir** (resumen y palabras clave), **Observar** (símbolos de la imagen y su significado) y **Lección** (introducción y botón para continuar). Si una carta no tuviera símbolos propios, la pestaña Observar recurre a la primera pregunta como punto de atención.
+
+El contenido de la vista se desplaza verticalmente cuando no cabe en la pantalla, tanto en móvil como en la ventana de escritorio, sin recortar el inicio del contenido.
+
+## Progreso y estrellas
+
+La grilla de los Arcanos Mayores muestra, para cada carta, su número, su nombre, el nivel disponible y hasta tres estrellas. Cada nivel completado suma una estrella; una carta de un solo nivel obtiene las tres estrellas al completarlo. El progreso se guarda en `localStorage` (`arcania.lesson-progress.v1`), de modo que las estrellas se conservan al recargar.
+
+El desbloqueo es por carta: el nivel 1 de cada carta está disponible desde el inicio y los niveles siguientes se habilitan al completar el anterior. Así puedes estudiar cualquier carta sin recorrer antes las demás.
+
 ## Prueba manual del piloto
 
-- [ ] El menú principal abre la lista de los tres niveles de El Loco.
-- [ ] Solo el nivel 1 está disponible al empezar; los niveles 2 y 3 aparecen bloqueados.
+- [ ] El menú principal abre la grilla con las 22 cartas, su número, su nombre y sus estrellas.
+- [ ] Cada carta muestra las pestañas Descubrir, Observar y Lección con su resumen, palabras clave y símbolos.
+- [ ] El nivel 1 de cada carta está disponible al empezar; los niveles 2 y 3 de El Loco aparecen bloqueados.
 - [ ] Cada nivel tiene cinco preguntas y muestra retroalimentación, explicación y enlace a la fuente.
-- [ ] Al completar un nivel se desbloquea el siguiente y el progreso se conserva al recargar.
-- [ ] Los niveles 1, 2 y 3 comparten el mismo estilo visual y se pueden repetir.
+- [ ] Al completar un nivel se desbloquea el siguiente y se suma una estrella a la carta.
+- [ ] Las estrellas y los niveles completados se conservan al recargar; las lecciones se pueden repetir.
 
-La aplicación actual es un piloto local. La instalación de PWA, el uso sin conexión, el guardado de progreso, un mazo completo y el despliegue siguen pendientes; no forman parte de los pasos anteriores.
+La aplicación actual es un piloto local. La instalación de PWA, el uso sin conexión, la exportación de progreso y el despliegue siguen pendientes; no forman parte de los pasos anteriores.
