@@ -22,18 +22,26 @@
 
 .lesson-page {
   position: absolute;
-  inset: 12% 8% 19%;
+  inset: 12% 8% 21.5%;
   display: flex;
   min-height: 0;
   flex-direction: column;
-  padding: 0.1rem;
+  padding: 0.15rem 0.4rem;
   overflow: hidden;
   color: #3a2344;
 }
 
 .lesson-shell .lesson-page--welcome {
+  padding-bottom: 1.2rem;
   overflow-y: auto;
   scrollbar-width: none;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 1rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 calc(100% - 1rem),
+    transparent 100%
+  );
 }
 
 .lesson-page--welcome::-webkit-scrollbar {
@@ -298,13 +306,17 @@
   display: grid;
   flex: 0 0 auto;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: 0.5rem;
 }
 
 .lesson-shell .lesson-progress {
   min-width: 0;
   width: 100%;
+  padding: 0.25rem 0.35rem;
+  border: 1px solid rgb(201 169 106 / 40%);
+  border-radius: 0.45rem;
+  background: rgb(255 249 235 / 85%);
 }
 
 .lesson-shell .lesson-visual {
