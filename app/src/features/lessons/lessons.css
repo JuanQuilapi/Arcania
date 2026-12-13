@@ -311,6 +311,127 @@
   margin-top: 0.6rem;
 }
 
+.lessons-list {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 0;
+  overflow-y: auto;
+}
+
+.lessons-list h1 {
+  margin: 0.45rem 0 0.3rem;
+  font-size: clamp(2rem, 9vw, 2.6rem);
+}
+
+.lessons-progress {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.lesson-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-entry {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #ded8d0;
+  border-radius: 0.9rem;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 0.5rem 1rem rgb(44 37 31 / 5%);
+  text-align: left;
+  transition: border-color 150ms ease, opacity 150ms ease;
+}
+
+.lesson-entry:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.lesson-entry:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.lesson-entry[data-status='completed'] {
+  border-color: #8b9a7d;
+  background: #f0f4ea;
+}
+
+.lesson-entry-image {
+  width: 2.1rem;
+  flex: 0 0 auto;
+  border-radius: 0.25rem;
+}
+
+.lesson-entry-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 0.05rem;
+}
+
+.lesson-entry-copy .eyebrow {
+  font-size: 0.52rem;
+}
+
+.lesson-entry-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+
+.lesson-entry-meta {
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+.lesson-entry-status {
+  color: var(--accent);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.lesson-entry[data-status='completed'] .lesson-entry-status {
+  font-size: 1rem;
+}
+
+.completion-actions {
+  display: grid;
+  width: 100%;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.text-button {
+  min-height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.text-button:hover {
+  color: var(--ink);
+}
+
 .completion-card {
   display: flex;
   min-height: 0;

@@ -8,6 +8,8 @@ export type LessonSource = {
   url: string
 }
 
+export type LessonDifficulty = 'basic' | 'intermediate' | 'advanced'
+
 export type LessonQuestion = {
   id: string
   prompt: string
@@ -37,6 +39,8 @@ export type Card = {
 export type Lesson = {
   id: string
   cardId: string
+  level: number
+  difficulty: LessonDifficulty
   eyebrow: string
   title: string
   intro: string

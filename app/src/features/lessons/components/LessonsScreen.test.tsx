@@ -24,6 +24,8 @@ const card: Card = {
 const lesson: Lesson = {
   id: 'fixture-lesson',
   cardId: card.id,
+  level: 1,
+  difficulty: 'basic',
   eyebrow: 'Lección de prueba',
   title: 'Aprende con una carta de prueba.',
   intro: 'Una lección ficticia para comprobar que la vista no depende del Loco.',
