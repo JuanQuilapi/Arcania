@@ -36,6 +36,14 @@ export type Card = {
   tomeTitle?: string
   edition: string
   image: ImageAttribution
+  discover?: {
+    summary: string
+    keywords: string[]
+  }
+  observe?: Array<{
+    symbol: string
+    meaning: string
+  }>
 }
 
 export type Lesson = {

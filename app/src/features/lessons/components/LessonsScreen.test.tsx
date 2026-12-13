@@ -64,8 +64,9 @@ describe('LessonsScreen', () => {
   it('renders any lesson from props and exposes answer state for styling', () => {
     render(<LessonsScreen lesson={lesson} card={card} />)
 
-    expect(screen.getByRole('heading', { name: /carta de prueba/i })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /^comenzar/i }))
+    expect(screen.getByRole('heading', { level: 1, name: /carta de prueba/i })).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
+    fireEvent.click(screen.getByRole('button', { name: /continuar/i }))
 
     expect(screen.getByRole('heading', { name: /pregunta de prueba/i })).toBeTruthy()
     const correct = screen.getByRole('button', { name: /a\. correcta/i })
