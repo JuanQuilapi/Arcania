@@ -2,6 +2,10 @@
 
 Arcania es un prototipo educativo en español. Sigue estos pasos para instalar las herramientas, ejecutar la aplicación y verificar el piloto localmente.
 
+El menú principal abre **Mi Grimorio**: un libro interactivo con las 22 cartas de los Arcanos Mayores, cuatro por página. Las cartas empiezan boca abajo y se voltean al pulsarlas; una vez reveladas no vuelven al dorso, y un segundo toque abre su lección cuando existe. Puedes cambiar de página deslizando, con las flechas o con las teclas `←`/`→`.
+
+La lección también se lee dentro del libro abierto y el arte de la carta es el elemento principal de la vista. Sus secciones **Descubrir**, **Observar** y **Lección**, las preguntas y el resumen final comparten la página de pergamino y la paleta violeta/dorada del grimorio. El botón de volver regresa siempre a Mi Grimorio.
+
 ## Requisitos
 
 - **Node.js** y npm. El proyecto usa Vite 8, que requiere Node.js `^20.19.0` o `>=22.12.0`; la prueba local se ejecutó con Node `v26.0.0` y npm `11.12.1`.
@@ -63,19 +67,28 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
 
 ## Dónde hacer cambios
 
-- `app/src/App.tsx`: composición de la aplicación; resuelve rutas, progreso y pantallas de menú, lecciones y repaso.
+- `app/src/App.tsx`: composición de la aplicación; resuelve rutas, progreso y pantallas de menú, grimorio y lecciones.
+- `app/src/features/grimoire/`: libro interactivo de cartas.
+  - `domain/`: paginación pura (4 cartas por página).
+  - `components/`: `GrimoireScreen`, la carta con volteo 3D y sus tests.
+  - `useGrimoirePager.ts`: página actual, dirección de la animación y navegación.
+  - `grimoire.css`: estilos y animaciones del libro.
+- `app/src/features/menu/`: menú principal temático y su entrada única «Mi Grimorio».
 - `app/src/features/lessons/`: todo el feature de lecciones (datos, lógica, hook, componentes, estilos y tests).
   - `data/cards/`: una carpeta por carta de los Arcanos Mayores. El Loco conserva tres niveles (`basicLesson.ts`, `intermediateLesson.ts` y `advancedLesson.ts`); el resto de las cartas usa `index.ts` con un nivel básico de cinco preguntas. `createBasicLesson.ts` arma la lección y `data/sources.ts` centraliza las fuentes de Waite. `card.ts` y `majorArcanaCards.ts` conservan identidad, imagen, atribución y las secciones `discover` (resumen y palabras clave) y `observe` (símbolos y significados) que alimentan las pestañas Descubrir y Observar. Mantén las fuentes verificables al editar.
   - `domain/`: reducer puro, selectores, estados de desbloqueo por carta, estrellas y etiquetas de dificultad.
-  - `components/`: menú de lecciones, grilla con estrellas y vistas presentacionales que reciben los datos por props.
-  - `lessons.css`: estilos de la lección; `app/src/index.css` mantiene tokens y estilos globales.
+  - `components/`: bienvenida con pestañas, preguntas, retroalimentación y resumen final; reciben los datos por props.
+  - `lesson-book.css`: adaptación de la lección a la página del libro abierto; `lessons.css` conserva los estilos base.
   - `useLessonProgress.ts`: guarda en `localStorage` los niveles completados; las estrellas de cada carta se calculan a partir de ese progreso al recargar.
-- `app/src/shared/components/`: header y footer compartidos.
+- `app/src/shared/components/`: header y estilos compartidos; `arcane.css` define el tema violeta/dorado y `ArcaneBook` la página del libro reutilizada por el grimorio y las lecciones.
+- `app/public/images/grimoire/`: libro del menú, página del grimorio y dorso de carta.
 - `app/content/major-arcana/`: contenido generado desde Wikimedia Commons y Wikisource; no edites las imágenes a mano.
 - `app/scripts/fetch-wiki-content.mjs`: script de desarrollo que obtiene imágenes, licencias y textos fuente.
-- `app/src/App.test.tsx` y `app/src/features/lessons/**/*.test.*`: pruebas de integración, dominio, contenido y vistas. Añade o ajusta pruebas junto con cada comportamiento o pregunta nueva.
+- `app/src/App.test.tsx` y `app/src/features/**/*.test.*`: pruebas de integración, dominio y vistas. Añade o ajusta pruebas junto con cada comportamiento o pregunta nueva.
 
-La carta usada en el piloto conserva su ficha y referencia de derechos junto a la atribución en la aplicación. No presupongas una licencia general del proyecto: no se especifica una licencia de repositorio en esta guía.
+La ruta directa `#/lecciones/<id>` sigue disponible para abrir una lección concreta; el menú principal solo enlaza el grimorio y las lecciones se abren desde sus cartas.
+
+La ficha de autoría, fuente y licencia de cada imagen se conserva en los datos (`data/cards/.../card.ts` y el manifiesto), aunque la vista de lección ya no muestra esos créditos. No presupongas una licencia general del proyecto: no se especifica una licencia de repositorio en esta guía.
 
 ## Secciones de cada carta
 
@@ -85,15 +98,23 @@ El contenido de la vista se desplaza verticalmente cuando no cabe en la pantalla
 
 ## Progreso y estrellas
 
-La grilla de los Arcanos Mayores muestra, para cada carta, su número, su nombre, el nivel disponible y hasta tres estrellas. Cada nivel completado suma una estrella; una carta de un solo nivel obtiene las tres estrellas al completarlo. El progreso se guarda en `localStorage` (`arcania.lesson-progress.v1`), de modo que las estrellas se conservan al recargar.
+Mi Grimorio muestra, para cada carta revelada, su nivel disponible y hasta tres estrellas. Cada nivel completado suma una estrella; una carta de un solo nivel obtiene las tres estrellas al completarlo. El progreso se guarda en `localStorage` (`arcania.lesson-progress.v1`), de modo que las estrellas se conservan al recargar.
 
 El desbloqueo es por carta: el nivel 1 de cada carta está disponible desde el inicio y los niveles siguientes se habilitan al completar el anterior. Así puedes estudiar cualquier carta sin recorrer antes las demás.
 
 ## Prueba manual del piloto
 
-- [ ] El menú principal abre la grilla con las 22 cartas, su número, su nombre y sus estrellas.
+- [ ] El menú principal muestra «Mi Grimorio» con el libro morado.
+- [ ] Al abrirlo aparece el libro con 4 cartas boca abajo y el indicador «Página 1 de 6».
+- [ ] Deslizar, usar las flechas o pulsar `←`/`→` cambia de página con animación.
+- [ ] Tocar una carta la voltea y ya no vuelve al dorso; muestra su arte, su nivel y sus estrellas.
+- [ ] Un segundo toque abre la lección cuando la carta tiene una disponible o completada.
+- [ ] Las cartas bloqueadas se marcan como tales.
 - [ ] Cada carta muestra las pestañas Descubrir, Observar y Lección con su resumen, palabras clave y símbolos.
-- [ ] El nivel 1 de cada carta está disponible al empezar; los niveles 2 y 3 de El Loco aparecen bloqueados.
+- [ ] La lección se muestra dentro de la página del libro abierto, con el arte de la carta como elemento principal.
+- [ ] La vista de lección no muestra créditos de ilustración ni de licencia.
+- [ ] El botón de volver de la lección regresa a Mi Grimorio, no a una grilla.
+- [ ] El nivel 1 de cada carta está disponible al empezar; los niveles siguientes de El Loco aparecen bloqueados.
 - [ ] Cada nivel tiene cinco preguntas y muestra retroalimentación, explicación y enlace a la fuente.
 - [ ] Al completar un nivel se desbloquea el siguiente y se suma una estrella a la carta.
 - [ ] Las estrellas y los niveles completados se conservan al recargar; las lecciones se pueden repetir.

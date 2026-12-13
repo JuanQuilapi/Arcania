@@ -1,0 +1,524 @@
+.app-shell.lesson-shell {
+  max-width: 36rem;
+  padding:
+    max(0.25rem, env(safe-area-inset-top))
+    max(0.35rem, env(safe-area-inset-right))
+    max(0.35rem, env(safe-area-inset-bottom))
+    max(0.35rem, env(safe-area-inset-left));
+}
+
+.lesson-shell .lesson-book {
+  --arcane-book-reserved: 8rem;
+  --arcane-book-max-width: 34rem;
+}
+
+.lesson-stage {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  place-items: center;
+  padding: 0.2rem 0 0.3rem;
+}
+
+.lesson-page {
+  position: absolute;
+  inset: 12% 8% 21.5%;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: 0.15rem 0.4rem;
+  overflow: hidden;
+  color: #3a2344;
+}
+
+.lesson-shell .lesson-page .eyebrow {
+  color: #8a5a12;
+  font-size: 0.48rem;
+  letter-spacing: 0.16em;
+}
+
+.lesson-page h1,
+.lesson-page h2,
+.lesson-page h3 {
+  color: #3a2344;
+}
+
+.lesson-welcome {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+}
+
+.welcome-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgb(180 129 42 / 28%);
+  text-align: left;
+}
+
+.welcome-heading {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+  gap: 0.08rem;
+}
+
+.lesson-shell .welcome-heading h1 {
+  margin: 0;
+  color: #3a2344;
+  font-size: clamp(1.1rem, 5vw, 1.6rem);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.lesson-shell .welcome-artwork {
+  width: clamp(4.4rem, 23vw, 5.8rem);
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.15rem;
+  border: 1px solid #c9a96a;
+  background: #fff8e8;
+  box-shadow: 0.25rem 0.35rem 0 rgb(74 48 22 / 14%);
+  transform: rotate(-1.2deg);
+}
+
+.lesson-shell .welcome-copy-block,
+.lesson-shell .card-preview-content {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.lesson-shell .card-preview-tabs {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.22rem;
+}
+
+.lesson-shell .card-preview-tab {
+  min-height: 1.7rem;
+  padding: 0 0.2rem;
+  border: 1px solid #c9ab74;
+  border-radius: 999px;
+  background: rgb(255 250 238 / 72%);
+  color: #4a2d57;
+  cursor: pointer;
+  font-size: clamp(0.52rem, 2.1vw, 0.66rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.lesson-shell .card-preview-tab[aria-selected='true'] {
+  border-color: #5a2a79;
+  background: #5a2a79;
+  color: #fff6e4;
+  box-shadow: 0 0 0.55rem rgb(90 42 121 / 35%);
+}
+
+.lesson-shell .card-preview-panel {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.55rem 0.6rem;
+  overflow-y: auto;
+  border: 1px solid #dcbf8c;
+  border-radius: 0.55rem;
+  background: rgb(255 251 243 / 74%);
+  box-shadow: inset 0 0 1.2rem rgb(180 129 42 / 8%);
+  scrollbar-width: none;
+  text-align: left;
+}
+
+.lesson-shell .card-preview-panel {
+  scrollbar-color: rgb(201 169 106 / 65%) transparent;
+  scrollbar-width: thin;
+}
+
+.lesson-shell .card-preview-panel::-webkit-scrollbar {
+  display: block;
+  width: 3px;
+}
+
+.lesson-shell .card-preview-panel::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(201 169 106 / 65%);
+}
+
+.lesson-shell .card-preview-panel h2 {
+  margin: 0;
+  color: #4a2d57;
+  font-size: clamp(0.85rem, 3.5vw, 1.1rem);
+  line-height: 1.1;
+}
+
+.lesson-shell .card-preview-panel h3 {
+  margin: 0.15rem 0 0;
+  color: #6a4b2a;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lesson-shell .card-preview-panel p {
+  margin: 0;
+  color: #5d4468;
+  font-size: clamp(0.58rem, 2.3vw, 0.72rem);
+  line-height: 1.45;
+}
+
+.lesson-shell .keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-shell .keyword-list li {
+  padding: 0.14rem 0.4rem;
+  border: 1px solid #cdb083;
+  border-radius: 999px;
+  background: #fff9ec;
+  color: #5a3a20;
+  font-size: clamp(0.48rem, 1.9vw, 0.6rem);
+  font-weight: 700;
+}
+
+.lesson-shell .observe-list {
+  display: grid;
+  gap: 0.32rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-shell .observe-list li {
+  padding: 0.35rem 0.45rem;
+  border: 1px solid #e0cba4;
+  border-radius: 0.45rem;
+  background: rgb(255 253 247 / 88%);
+}
+
+.lesson-shell .observe-list strong {
+  display: block;
+  margin-bottom: 0.08rem;
+  color: #4a2d57;
+  font-size: clamp(0.55rem, 2.2vw, 0.7rem);
+}
+
+.lesson-shell .observe-list p {
+  font-size: clamp(0.5rem, 2vw, 0.64rem);
+}
+
+.lesson-shell .lesson-length {
+  margin: 0;
+  color: #7a5b86;
+  font-size: 0.58rem;
+}
+
+.lesson-shell .primary-button,
+.lesson-shell .continue-button {
+  display: inline-flex;
+  width: 100%;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0 0.6rem;
+  border: 1px solid #d9b66a;
+  border-radius: 0.55rem;
+  background: linear-gradient(180deg, #6a2f8f, #4d1f69);
+  color: #fff4dc;
+  cursor: pointer;
+  font-size: clamp(0.6rem, 2.3vw, 0.74rem);
+  font-weight: 750;
+  box-shadow:
+    0 0.3rem 0.6rem rgb(58 24 74 / 30%),
+    inset 0 1px 0 rgb(255 255 255 / 20%);
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.lesson-shell .primary-button:hover,
+.lesson-shell .continue-button:hover {
+  background: linear-gradient(180deg, #7a3aa2, #5a2678);
+  transform: translateY(-1px);
+  box-shadow:
+    0 0.4rem 0.8rem rgb(58 24 74 / 38%),
+    inset 0 1px 0 rgb(255 255 255 / 22%);
+}
+
+.lesson-shell .lesson-layout {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding: 0;
+}
+
+.lesson-shell .lesson-top {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem;
+}
+
+.lesson-shell .lesson-progress {
+  min-width: 0;
+  width: 100%;
+  padding: 0.25rem 0.35rem;
+  border: 1px solid rgb(201 169 106 / 40%);
+  border-radius: 0.45rem;
+  background: rgb(255 249 235 / 85%);
+}
+
+.lesson-shell .lesson-visual {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.lesson-shell .card-artwork {
+  width: clamp(4.6rem, 22vw, 7rem);
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.12rem;
+  border: 1px solid #c9a96a;
+  background: #fff8e8;
+  box-shadow: 0.18rem 0.24rem 0.4rem rgb(74 48 22 / 18%);
+}
+
+.lesson-shell .progress-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  color: #7a5b86;
+  font-size: clamp(0.42rem, 1.8vw, 0.52rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.lesson-shell .progress-track {
+  height: 2px;
+  margin: 0.18rem 0 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e4d3b3;
+}
+
+.lesson-shell .progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6a2f8f, #c99a3a);
+  transition: width 200ms ease;
+}
+
+.lesson-shell .question-panel {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.32rem;
+  padding-right: 0.1rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.lesson-shell .question-panel::-webkit-scrollbar {
+  display: none;
+}
+
+.lesson-shell .question-panel h1 {
+  margin: 0;
+  color: #3a2344;
+  font-size: clamp(0.78rem, 3.1vw, 0.98rem);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.lesson-shell .answer-list {
+  display: grid;
+  gap: 0.24rem;
+}
+
+.lesson-shell .answer-choice {
+  display: grid;
+  min-height: 1.8rem;
+  grid-template-columns: 1rem 1fr auto;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid #d9c39a;
+  border-radius: 0.4rem;
+  background: rgb(255 252 245 / 84%);
+  color: #3a2344;
+  cursor: pointer;
+  font-size: clamp(0.58rem, 2.2vw, 0.7rem);
+  line-height: 1.2;
+  text-align: left;
+  transition: border-color 150ms ease, background-color 150ms ease, opacity 150ms ease;
+}
+
+.lesson-shell .answer-choice:hover:not(:disabled) {
+  border-color: #6a2f8f;
+  background: #fffdf7;
+}
+
+.lesson-shell .choice-letter {
+  display: grid;
+  width: 0.9rem;
+  height: 0.9rem;
+  place-items: center;
+  border: 1px solid #cbb083;
+  border-radius: 50%;
+  color: #7a5b86;
+  font-size: 0.4rem;
+  font-weight: 800;
+}
+
+.lesson-shell .answer-choice[data-state='correct'] {
+  border-color: #7b9a62;
+  background: #eef5e3;
+}
+
+.lesson-shell .answer-choice[data-state='incorrect'] {
+  border-color: #b5736b;
+  background: #f8e9e5;
+}
+
+.lesson-shell .answer-choice[data-state='muted'] {
+  opacity: 0.55;
+}
+
+.lesson-shell .choice-check {
+  font-size: 0.6rem;
+  font-weight: 800;
+}
+
+.lesson-shell .answer-feedback {
+  max-height: none;
+  margin-top: 0.1rem;
+  padding: 0.35rem 0.45rem;
+  overflow: visible;
+  border-left: 2px solid #6a2f8f;
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: rgb(255 252 245 / 90%);
+  font-size: clamp(0.5rem, 2vw, 0.62rem);
+  line-height: 1.4;
+}
+
+.lesson-shell .answer-feedback strong {
+  color: #3a2344;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.7rem;
+}
+
+.lesson-shell .answer-feedback p {
+  margin: 0.1rem 0;
+  color: #5d4468;
+}
+
+.lesson-shell .answer-feedback a {
+  color: #6a2f8f;
+  font-size: 0.5rem;
+}
+
+.lesson-shell .feedback-correct {
+  border-left-color: #69804f;
+}
+
+.lesson-shell .feedback-incorrect {
+  border-left-color: #a2645b;
+}
+
+.lesson-shell .continue-button {
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+}
+
+.lesson-shell .completion-card {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.2rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+  text-align: center;
+}
+
+.lesson-shell .completion-card::-webkit-scrollbar {
+  display: none;
+}
+
+.lesson-shell .completion-artwork {
+  width: clamp(5rem, 26vw, 7rem);
+  margin: 0;
+  padding: 0.15rem;
+  border: 1px solid #c9a96a;
+  background: #fff8e8;
+  box-shadow: 0.22rem 0.3rem 0 rgb(74 48 22 / 14%);
+}
+
+.lesson-shell .completion-card h1 {
+  margin: 0;
+  color: #3a2344;
+  font-size: clamp(1rem, 4.5vw, 1.4rem);
+}
+
+.lesson-shell .completion-score {
+  margin: 0 0 0.3rem;
+  color: #5d4468;
+  font-size: 0.6rem;
+}
+
+.lesson-shell .completion-score strong {
+  color: #3a2344;
+}
+
+.lesson-shell .completion-actions {
+  display: grid;
+  width: 100%;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.lesson-shell .text-button {
+  min-height: 1.7rem;
+  border: 0;
+  background: transparent;
+  color: #6a2f8f;
+  cursor: pointer;
+  font-size: 0.55rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.lesson-shell .text-button:hover {
+  color: #4a2d57;
+}
+

@@ -1,0 +1,26 @@
+.arcane-book {
+  --arcane-book-reserved: 15.5rem;
+  --arcane-book-max-width: 30rem;
+
+  position: relative;
+  width: min(100%, max(16rem, calc((min(100dvh, 54rem) - var(--arcane-book-reserved)) * 0.667)));
+  max-width: var(--arcane-book-max-width);
+  aspect-ratio: 760 / 1140;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 1.4rem 1.8rem rgb(0 0 0 / 55%));
+  outline-offset: 0.45rem;
+  perspective: 1200px;
+  touch-action: pan-y;
+}
+
+.arcane-book-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}

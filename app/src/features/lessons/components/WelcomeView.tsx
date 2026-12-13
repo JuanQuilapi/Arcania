@@ -35,12 +35,15 @@ export function WelcomeView({ lesson, card, onBegin }: WelcomeViewProps) {
 
   return (
     <section className="lesson-welcome" aria-labelledby="welcome-title">
-      <CardArtwork card={card} variant="welcome" />
+      <header className="welcome-header">
+        <CardArtwork card={card} variant="welcome" />
+        <div className="welcome-heading">
+          <p className="eyebrow">{lesson.eyebrow}</p>
+          <h1 id="welcome-title">{card.name}</h1>
+        </div>
+      </header>
 
       <div className="welcome-copy-block card-preview-content">
-        <p className="eyebrow">{lesson.eyebrow}</p>
-        <h1 id="welcome-title">{card.name}</h1>
-
         <div className="card-preview-tabs" role="tablist" aria-label="Secciones de la carta">
           <button
             type="button"

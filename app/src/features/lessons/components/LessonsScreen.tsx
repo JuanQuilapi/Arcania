@@ -1,4 +1,6 @@
 import { useEffect } from 'react'
+import { ArcaneBook } from '../../../shared/components/ArcaneBook'
+import '../../../shared/components/arcane.css'
 import { SiteHeader } from '../../../shared/components/SiteHeader'
 import type { Card, Lesson } from '../data/types'
 import { useLesson } from '../useLesson'
@@ -6,6 +8,7 @@ import { CompletionView } from './CompletionView'
 import { QuestionView } from './QuestionView'
 import { WelcomeView } from './WelcomeView'
 import '../lessons.css'
+import '../lesson-book.css'
 
 type LessonsScreenProps = {
   lesson: Lesson
@@ -15,7 +18,7 @@ type LessonsScreenProps = {
   onComplete?: (lessonId: string) => void
   nextLesson?: Lesson | null
   onNextLesson?: () => void
-  onBackToLessons?: () => void
+  onBackToGrimoire?: () => void
 }
 
 export function LessonsScreen({
@@ -26,7 +29,7 @@ export function LessonsScreen({
   onComplete,
   nextLesson,
   onNextLesson,
-  onBackToLessons,
+  onBackToGrimoire,
 }: LessonsScreenProps) {
   const { state, question, progress, selectedAnswerIsCorrect, begin, answer, next, home } = useLesson(lesson)
 
@@ -35,38 +38,44 @@ export function LessonsScreen({
   }, [state.status, lesson.id, onComplete])
 
   return (
-    <main className="app-shell">
+    <main className="app-shell arcane-shell lesson-shell">
       <SiteHeader
-        backLabel="Volver a lecciones"
+        backLabel="Volver al grimorio"
         onBack={onBack ?? home}
         onHome={onHome}
       />
 
-      {state.status === 'welcome' ? (
-        <WelcomeView lesson={lesson} card={card} onBegin={begin} />
-      ) : state.status === 'complete' ? (
-        <CompletionView
-          lesson={lesson}
-          card={card}
-          score={state.score}
-          nextLessonTitle={nextLesson?.title}
-          onRestart={begin}
-          onNextLesson={onNextLesson}
-          onBackToLessons={onBackToLessons}
-        />
-      ) : question ? (
-        <QuestionView
-          lesson={lesson}
-          card={card}
-          question={question}
-          questionIndex={state.questionIndex}
-          selectedChoice={state.selectedChoice}
-          progress={progress}
-          selectedAnswerIsCorrect={selectedAnswerIsCorrect}
-          onAnswer={answer}
-          onNext={next}
-        />
-      ) : null}
+      <section className="lesson-stage" aria-label="Lección de tarot">
+        <ArcaneBook className="lesson-book">
+          <div className={`lesson-page lesson-page--${state.status}`}>
+            {state.status === 'welcome' ? (
+              <WelcomeView lesson={lesson} card={card} onBegin={begin} />
+            ) : state.status === 'complete' ? (
+              <CompletionView
+                lesson={lesson}
+                card={card}
+                score={state.score}
+                nextLessonTitle={nextLesson?.title}
+                onRestart={begin}
+                onNextLesson={onNextLesson}
+                onBackToGrimoire={onBackToGrimoire}
+              />
+            ) : question ? (
+              <QuestionView
+                lesson={lesson}
+                card={card}
+                question={question}
+                questionIndex={state.questionIndex}
+                selectedChoice={state.selectedChoice}
+                progress={progress}
+                selectedAnswerIsCorrect={selectedAnswerIsCorrect}
+                onAnswer={answer}
+                onNext={next}
+              />
+            ) : null}
+          </div>
+        </ArcaneBook>
+      </section>
     </main>
   )
 }

@@ -12,6 +12,14 @@
   --line: #e2dbd1;
   --muted: #6d6670;
   --surface: #fffdf9;
+
+  --arcane-deep: #2a1339;
+  --arcane-night: #12081b;
+  --arcane-violet: #5d2a7d;
+  --arcane-gold: #f2c86b;
+  --arcane-gold-strong: #e0a83a;
+  --arcane-cream: #fdf4e3;
+  --arcane-mist: #d9c3ea;
 }
 
 #root {

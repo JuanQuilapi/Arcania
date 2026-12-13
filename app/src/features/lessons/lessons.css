@@ -8,103 +8,6 @@
   text-transform: uppercase;
 }
 
-.tome-grid-layout {
-  display: grid;
-  flex: 1;
-  min-height: 0;
-  gap: 1rem;
-  padding: 1rem 0;
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-
-.tome-grid-layout::-webkit-scrollbar {
-  display: none;
-}
-
-.tome-grid-layout h1 {
-  margin: 0;
-  font-size: clamp(1.7rem, 7vw, 2.4rem);
-}
-
-.tome-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-  gap: 0.8rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tome-card {
-  display: grid;
-  gap: 0.3rem;
-  width: 100%;
-  padding: 0.35rem;
-  border: 1px solid #d7ccbe;
-  border-radius: 0.85rem;
-  background: #e7dece;
-  color: var(--ink);
-  cursor: pointer;
-  text-align: left;
-  transition: transform 160ms ease, box-shadow 160ms ease;
-}
-
-.tome-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0.5rem 1rem rgb(44 37 31 / 14%);
-}
-
-.tome-card-locked {
-  opacity: 0.78;
-  cursor: default;
-  filter: grayscale(0.35);
-}
-
-.tome-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  border-radius: 0.6rem;
-}
-
-.tome-card span {
-  font-size: 0.8rem;
-  font-weight: 650;
-}
-
-.tome-card-number {
-  color: var(--muted);
-  font-size: 0.6rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.tome-card-stars {
-  display: flex;
-  gap: 0.1rem;
-  font-size: 0.95rem !important;
-  font-weight: 400 !important;
-  line-height: 1;
-}
-
-.tome-card-stars .star-filled {
-  color: #b8862b;
-}
-
-.tome-card-stars .star-empty {
-  color: #b9ac9a;
-}
-
-.tome-card-level {
-  color: var(--muted);
-  font-size: 0.62rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
 
 .lesson-welcome {
   display: flex;
@@ -140,27 +43,6 @@
   height: auto;
 }
 
-.welcome-artwork figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 0.12rem;
-  padding: 0.4rem 0.1rem 0.5rem;
-  color: #554e49;
-  font-size: 0.52rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-align: left;
-  text-transform: uppercase;
-}
-
-.welcome-artwork figcaption a {
-  font-size: 0.56rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.welcome-artwork figcaption a,
-.image-credit a,
 .answer-feedback a {
   color: #655071;
   text-decoration-thickness: 1px;
@@ -350,19 +232,6 @@
   box-shadow: 0 0.5rem 1rem rgb(44 37 31 / 12%);
 }
 
-.image-credit {
-  display: grid;
-  gap: 0.05rem;
-  color: var(--muted);
-  font-size: 0.52rem;
-  line-height: 1.35;
-}
-
-.image-credit span:first-child {
-  color: var(--ink);
-  font-weight: 650;
-}
-
 .progress-row {
   display: flex;
   justify-content: space-between;
@@ -511,105 +380,6 @@
   margin-top: 0.6rem;
 }
 
-.lessons-list {
-  display: flex;
-  min-height: 0;
-  flex: 1;
-  flex-direction: column;
-  padding: 1.25rem 0;
-  overflow-y: auto;
-}
-
-.lessons-list h1 {
-  margin: 0.45rem 0 0.3rem;
-  font-size: clamp(2rem, 9vw, 2.6rem);
-}
-
-.lessons-progress {
-  margin: 0 0 1.2rem;
-  color: var(--muted);
-  font-size: 0.7rem;
-}
-
-.lesson-list {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lesson-entry {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid #ded8d0;
-  border-radius: 0.9rem;
-  background: var(--surface);
-  color: var(--ink);
-  cursor: pointer;
-  box-shadow: 0 0.5rem 1rem rgb(44 37 31 / 5%);
-  text-align: left;
-  transition: border-color 150ms ease, opacity 150ms ease;
-}
-
-.lesson-entry:hover:not(:disabled) {
-  border-color: var(--accent);
-}
-
-.lesson-entry:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-  box-shadow: none;
-}
-
-.lesson-entry[data-status='completed'] {
-  border-color: #8b9a7d;
-  background: #f0f4ea;
-}
-
-.lesson-entry-image {
-  width: 2.1rem;
-  flex: 0 0 auto;
-  border-radius: 0.25rem;
-}
-
-.lesson-entry-copy {
-  display: grid;
-  min-width: 0;
-  flex: 1;
-  gap: 0.05rem;
-}
-
-.lesson-entry-copy .eyebrow {
-  font-size: 0.52rem;
-}
-
-.lesson-entry-title {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.05rem;
-  line-height: 1.15;
-}
-
-.lesson-entry-meta {
-  color: var(--muted);
-  font-size: 0.62rem;
-}
-
-.lesson-entry-status {
-  color: var(--accent);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-}
-
-.lesson-entry[data-status='completed'] .lesson-entry-status {
-  font-size: 1rem;
-}
-
 .completion-actions {
   display: grid;
   width: 100%;
@@ -651,15 +421,6 @@
   background: #e9e0d3;
   box-shadow: 0.5rem 0.6rem 0 rgb(68 58 48 / 5%);
   transform: rotate(1deg);
-}
-
-.completion-artwork figcaption {
-  padding: 0.35rem 0.1rem 0.4rem;
-  color: #554e49;
-  font-size: 0.5rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
 }
 
 .completion-card .eyebrow {

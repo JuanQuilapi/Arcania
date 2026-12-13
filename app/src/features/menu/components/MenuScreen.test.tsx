@@ -7,26 +7,30 @@ afterEach(cleanup)
 
 const entries: MainMenuEntry[] = [
   {
-    id: 'lessons',
-    title: 'Lecciones',
+    id: 'grimoire',
+    title: 'Mi Grimorio',
+    subtitle: '22 arcanos mayores',
+    image: { src: '/menu-book.webp', alt: '' },
   },
 ]
 
 describe('MenuScreen', () => {
-  it('renders entries from props inside the main menu navigation', () => {
+  it('renders the grimoire entry with its book artwork', () => {
     render(<MenuScreen entries={entries} onOpenEntry={() => {}} />)
 
     expect(screen.getByRole('heading', { name: /aprende tarot/i })).toBeTruthy()
     expect(screen.getByRole('navigation', { name: /menú principal/i })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /lecciones/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /abrir mi grimorio/i })).toBeTruthy()
+    expect(screen.getByText(/22 arcanos mayores/i)).toBeTruthy()
+    expect(document.querySelector('img[src="/menu-book.webp"]')).toBeTruthy()
   })
 
   it('opens the selected entry', () => {
     const onOpenEntry = vi.fn()
     render(<MenuScreen entries={entries} onOpenEntry={onOpenEntry} />)
 
-    fireEvent.click(screen.getByRole('button', { name: /lecciones/i }))
+    fireEvent.click(screen.getByRole('button', { name: /abrir mi grimorio/i }))
 
-    expect(onOpenEntry).toHaveBeenCalledWith('lessons')
+    expect(onOpenEntry).toHaveBeenCalledWith('grimoire')
   })
 })

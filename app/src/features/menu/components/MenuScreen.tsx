@@ -1,3 +1,4 @@
+import '../../../shared/components/arcane.css'
 import { SiteHeader } from '../../../shared/components/SiteHeader'
 import type { MainMenuEntry, MainMenuEntryId } from '../data/types'
 import '../menu.css'
@@ -9,25 +10,52 @@ type MenuScreenProps = {
 
 export function MenuScreen({ entries, onOpenEntry }: MenuScreenProps) {
   return (
-    <main className="app-shell">
+    <main className="app-shell arcane-shell menu-shell">
       <SiteHeader />
 
       <section className="menu-layout" id="home" aria-labelledby="menu-title">
-        <p className="eyebrow">Tu estudio</p>
-        <h1 id="menu-title">Aprende tarot.</h1>
+        <div className="menu-intro">
+          <p className="eyebrow">Tu estudio</p>
+          <h1 id="menu-title">Aprende tarot.</h1>
+          <p className="menu-subtitle">
+            Abre tu grimorio y descubre los secretos de los arcanos.
+          </p>
+        </div>
 
         <nav className="menu-nav" aria-label="Menú principal">
           <ul className="menu-list">
             {entries.map((entry) => (
               <li key={entry.id}>
-                <button className="menu-entry" onClick={() => onOpenEntry(entry.id)}>
+                <button
+                  className="menu-entry"
+                  type="button"
+                  aria-label={`Abrir ${entry.title}`}
+                  onClick={() => onOpenEntry(entry.id)}
+                >
+                  <span className="menu-entry-halo" aria-hidden="true" />
                   {entry.image ? (
-                    <img className="menu-entry-image" src={entry.image.src} alt={entry.image.alt} />
+                    <span className="menu-entry-book">
+                      <img
+                        className="menu-entry-image"
+                        src={entry.image.src}
+                        alt={entry.image.alt}
+                        draggable={false}
+                      />
+                    </span>
                   ) : (
-                    <span className="menu-entry-symbol" aria-hidden="true">✳</span>
+                    <span className="menu-entry-symbol" aria-hidden="true">
+                      ✳
+                    </span>
                   )}
-                  <span className="menu-entry-title">{entry.title}</span>
-                  <span className="menu-entry-arrow" aria-hidden="true">→</span>
+                  <span className="menu-entry-copy">
+                    <span className="menu-entry-title">{entry.title}</span>
+                    {entry.subtitle && (
+                      <span className="menu-entry-subtitle">{entry.subtitle}</span>
+                    )}
+                  </span>
+                  <span className="menu-entry-arrow" aria-hidden="true">
+                    →
+                  </span>
                 </button>
               </li>
             ))}

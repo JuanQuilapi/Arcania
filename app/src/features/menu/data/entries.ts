@@ -2,7 +2,12 @@ import type { MainMenuEntry } from './types'
 
 export const mainMenuEntries: MainMenuEntry[] = [
   {
-    id: 'lessons',
-    title: 'Lecciones',
+    id: 'grimoire',
+    title: 'Mi Grimorio',
+    subtitle: '22 arcanos mayores',
+    image: {
+      src: `${import.meta.env.BASE_URL}images/grimoire/menu-book.webp`,
+      alt: '',
+    },
   },
 ]

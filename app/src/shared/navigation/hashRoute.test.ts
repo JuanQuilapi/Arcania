@@ -2,15 +2,19 @@ import { describe, expect, it } from 'vitest'
 import { parseHashRoute, routeToHash } from './hashRoute'
 
 describe('parseHashRoute', () => {
-  it('uses the main menu for empty and unknown hashes', () => {
+  it('uses the main menu for empty, unknown and removed hashes', () => {
     expect(parseHashRoute('')).toEqual({ name: 'menu' })
     expect(parseHashRoute('#/')).toEqual({ name: 'menu' })
     expect(parseHashRoute('#/desconocido')).toEqual({ name: 'menu' })
+    expect(parseHashRoute('#/lecciones')).toEqual({ name: 'menu' })
+    expect(parseHashRoute('#/lecciones/')).toEqual({ name: 'menu' })
+    expect(parseHashRoute('#/tomos/major-arcana')).toEqual({ name: 'menu' })
   })
 
-  it('parses the lessons list route', () => {
-    expect(parseHashRoute('#/lecciones')).toEqual({ name: 'lessons' })
-    expect(parseHashRoute('#/lecciones/')).toEqual({ name: 'lessons' })
+  it('parses the grimoire route', () => {
+    expect(parseHashRoute('#/grimorio')).toEqual({ name: 'grimoire' })
+    expect(parseHashRoute('#/grimorio/')).toEqual({ name: 'grimoire' })
+    expect(parseHashRoute('#/grimorio/extra')).toEqual({ name: 'menu' })
   })
 
   it('parses a lesson route and decodes its id', () => {
@@ -24,17 +28,6 @@ describe('parseHashRoute', () => {
     })
   })
 
-  it('parses a tome route and decodes its id', () => {
-    expect(parseHashRoute('#/tomos/major-arcana')).toEqual({
-      name: 'tome',
-      tomeId: 'major-arcana',
-    })
-    expect(parseHashRoute('#/tomos/arcanos%20mayores')).toEqual({
-      name: 'tome',
-      tomeId: 'arcanos mayores',
-    })
-  })
-
   it('ignores extra path segments and malformed ids', () => {
     expect(parseHashRoute('#/lecciones/fool-basic/extra')).toEqual({ name: 'menu' })
     expect(parseHashRoute('#/lecciones/%E0%A4%A')).toEqual({ name: 'menu' })
@@ -42,10 +35,9 @@ describe('parseHashRoute', () => {
 })
 
 describe('routeToHash', () => {
-  it('maps menu, lessons, tome and lesson routes to shareable hashes', () => {
+  it('maps menu, grimoire and lesson routes to shareable hashes', () => {
     expect(routeToHash({ name: 'menu' })).toBe('#/')
-    expect(routeToHash({ name: 'lessons' })).toBe('#/lecciones')
-    expect(routeToHash({ name: 'tome', tomeId: 'major-arcana' })).toBe('#/tomos/major-arcana')
+    expect(routeToHash({ name: 'grimoire' })).toBe('#/grimorio')
     expect(routeToHash({ name: 'lesson', lessonId: 'fool-basic' })).toBe(
       '#/lecciones/fool-basic',
     )
