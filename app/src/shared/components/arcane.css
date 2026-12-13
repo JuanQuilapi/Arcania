@@ -1,0 +1,72 @@
+.app-shell.arcane-shell {
+  position: relative;
+  color: var(--arcane-cream);
+  background:
+    radial-gradient(circle at 22% 0%, rgb(125 62 165 / 55%), transparent 46%),
+    radial-gradient(circle at 84% 16%, rgb(242 200 107 / 16%), transparent 34%),
+    radial-gradient(circle at 50% 108%, rgb(88 33 122 / 55%), transparent 55%),
+    linear-gradient(180deg, #1a0d26 0%, #241132 46%, var(--arcane-night) 100%);
+}
+
+.arcane-shell::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, rgb(255 255 255 / 75%), transparent 100%),
+    radial-gradient(1.2px 1.2px at 28% 7%, rgb(255 255 255 / 55%), transparent 100%),
+    radial-gradient(1.6px 1.6px at 68% 12%, rgb(255 245 210 / 80%), transparent 100%),
+    radial-gradient(1.1px 1.1px at 88% 28%, rgb(255 255 255 / 55%), transparent 100%),
+    radial-gradient(1.3px 1.3px at 8% 54%, rgb(255 255 255 / 45%), transparent 100%),
+    radial-gradient(1.5px 1.5px at 92% 62%, rgb(255 245 210 / 65%), transparent 100%),
+    radial-gradient(1.2px 1.2px at 38% 88%, rgb(255 255 255 / 45%), transparent 100%),
+    radial-gradient(1.4px 1.4px at 78% 92%, rgb(255 245 210 / 55%), transparent 100%);
+  content: '';
+  pointer-events: none;
+  animation: arcane-twinkle 6s ease-in-out infinite alternate;
+}
+
+.arcane-shell .site-header,
+.arcane-shell .menu-layout,
+.arcane-shell .grimoire-layout {
+  position: relative;
+  z-index: 1;
+}
+
+.arcane-shell .site-header {
+  border-bottom-color: rgb(242 200 107 / 22%);
+}
+
+.arcane-shell .brand-mark,
+.arcane-shell .app-bar-button {
+  color: var(--arcane-cream);
+}
+
+.arcane-shell .brand-symbol,
+.arcane-shell .app-bar-button:hover {
+  color: var(--arcane-gold);
+}
+
+.arcane-shell .eyebrow {
+  color: var(--arcane-gold);
+}
+
+.arcane-shell :focus-visible {
+  outline-color: var(--arcane-gold);
+}
+
+@keyframes arcane-twinkle {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcane-shell::before {
+    animation: none !important;
+  }
+}

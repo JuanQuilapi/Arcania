@@ -8,7 +8,7 @@ type CompletionViewProps = {
   nextLessonTitle?: string
   onRestart: () => void
   onNextLesson?: () => void
-  onBackToLessons?: () => void
+  onBackToGrimoire?: () => void
 }
 
 export function CompletionView({
@@ -18,7 +18,7 @@ export function CompletionView({
   nextLessonTitle,
   onRestart,
   onNextLesson,
-  onBackToLessons,
+  onBackToGrimoire,
 }: CompletionViewProps) {
   return (
     <section className="completion-card" aria-labelledby="completion-title">
@@ -34,9 +34,9 @@ export function CompletionView({
           <button className="primary-button" onClick={onNextLesson}>
             Siguiente nivel <span aria-hidden="true">→</span>
           </button>
-        ) : onBackToLessons ? (
-          <button className="primary-button" onClick={onBackToLessons}>
-            Volver a lecciones
+        ) : onBackToGrimoire ? (
+          <button className="primary-button" onClick={onBackToGrimoire}>
+            Volver al grimorio
           </button>
         ) : null}
 
@@ -44,9 +44,9 @@ export function CompletionView({
           Repetir lección <span aria-hidden="true">↻</span>
         </button>
 
-        {nextLessonTitle && onBackToLessons && (
-          <button className="text-button" onClick={onBackToLessons}>
-            Volver a lecciones
+        {nextLessonTitle && onBackToGrimoire && (
+          <button className="text-button" onClick={onBackToGrimoire}>
+            Volver al grimorio
           </button>
         )}
       </div>
