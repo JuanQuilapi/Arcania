@@ -1,24 +1,23 @@
 export type AppRoute =
   | { name: 'menu' }
-  | { name: 'tome'; tomeId: string }
+  | { name: 'lessons' }
   | { name: 'lesson'; lessonId: string }
 
 const lessonsSection = 'lecciones'
-const tomesSection = 'tomos'
 
 export function parseHashRoute(hash: string): AppRoute {
   const path = hash.replace(/^#/, '').replace(/^\/+/, '')
   const [section, rawId, ...rest] = path.split('/')
 
-  if (section === tomesSection && rawId && rest.length === 0) {
-    try {
-      return { name: 'tome', tomeId: decodeURIComponent(rawId) }
-    } catch {
-      return { name: 'menu' }
-    }
+  if (section !== lessonsSection) {
+    return { name: 'menu' }
   }
 
-  if (section !== lessonsSection || !rawId || rest.length > 0) {
+  if (rawId === undefined || rawId === '') {
+    return rest.length === 0 ? { name: 'lessons' } : { name: 'menu' }
+  }
+
+  if (rest.length > 0) {
     return { name: 'menu' }
   }
 
@@ -30,13 +29,7 @@ export function parseHashRoute(hash: string): AppRoute {
 }
 
 export function routeToHash(route: AppRoute): string {
-  if (route.name === 'menu') {
-    return '#/'
-  }
-
-  if (route.name === 'tome') {
-    return `#/${tomesSection}/${encodeURIComponent(route.tomeId)}`
-  }
-
+  if (route.name === 'menu') return '#/'
+  if (route.name === 'lessons') return `#/${lessonsSection}`
   return `#/${lessonsSection}/${encodeURIComponent(route.lessonId)}`
 }

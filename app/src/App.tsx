@@ -1,59 +1,73 @@
-import { cards, cardsById, LessonsScreen, lessons, TomeGridScreen } from './features/lessons'
+import {
+  cardsById,
+  getLessonStatus,
+  getNextLesson,
+  lessons,
+  LessonsListScreen,
+  LessonsScreen,
+  useLessonProgress,
+} from './features/lessons'
 import { mainMenuEntries, MenuScreen, type MainMenuEntryId } from './features/menu'
 import { useHashRoute } from './shared/navigation'
 
 function App() {
   const { route, navigate } = useHashRoute()
-  const firstTome = cards[0]
-  const firstUnlockedCard = lessons
-    .map((lesson) => cardsById[lesson.cardId])
-    .find((card) => Boolean(card))
+  const { completedLessonIds, completeLesson } = useLessonProgress()
+  const firstLesson = lessons[0]
+  const firstCard = firstLesson ? cardsById[firstLesson.cardId] : undefined
 
-  if (route.name === 'tome') {
-    const cardsInTome = cards.filter((card) => card.tomeId === route.tomeId)
-    const unlockedCards = cardsInTome.flatMap((card) => {
-      const lesson = lessons.find((item) => item.cardId === card.id)
+  const openLesson = (lessonId: string) => navigate({ name: 'lesson', lessonId })
+  const openLessons = () => navigate({ name: 'lessons' })
 
-      return lesson ? [{ card, lessonId: lesson.id }] : []
-    })
+  const lessonsList = (
+    <LessonsListScreen
+      lessons={lessons}
+      cardsById={cardsById}
+      completedLessonIds={completedLessonIds}
+      onOpenLesson={openLesson}
+      onHome={() => navigate({ name: 'menu' })}
+    />
+  )
 
-    if (cardsInTome.length > 0) {
-      return (
-        <TomeGridScreen
-          tomeTitle={cardsInTome[0].tomeTitle}
-          cards={unlockedCards}
-          onHome={() => navigate({ name: 'menu' })}
-          onOpenCard={(lessonId) => navigate({ name: 'lesson', lessonId })}
-        />
-      )
-    }
+  if (route.name === 'lessons') {
+    return lessonsList
   }
 
   if (route.name === 'lesson') {
     const lesson = lessons.find((item) => item.id === route.lessonId)
     const card = lesson ? cardsById[lesson.cardId] : undefined
+    const isUnlocked = lesson
+      ? getLessonStatus(lessons, lesson.id, completedLessonIds) !== 'locked'
+      : false
 
-    if (lesson && card) {
+    if (lesson && card && isUnlocked) {
+      const nextLesson = getNextLesson(lessons, lesson.id)
+
       return (
         <LessonsScreen
           lesson={lesson}
           card={card}
           onHome={() => navigate({ name: 'menu' })}
+          onBack={openLessons}
+          onComplete={completeLesson}
+          nextLesson={nextLesson}
+          onNextLesson={nextLesson ? () => openLesson(nextLesson.id) : undefined}
+          onBackToLessons={openLessons}
         />
       )
     }
+
+    return lessonsList
   }
 
   const menuEntries = mainMenuEntries.map((entry) =>
-    entry.id === 'lessons' && firstUnlockedCard
-      ? { ...entry, image: { src: firstUnlockedCard.image.localPath, alt: '' } }
+    entry.id === 'lessons' && firstCard
+      ? { ...entry, image: { src: firstCard.image.localPath, alt: '' } }
       : entry,
   )
 
   const openMenuEntry = (id: MainMenuEntryId) => {
-    if (id === 'lessons' && firstTome) {
-      navigate({ name: 'tome', tomeId: firstTome.tomeId })
-    }
+    if (id === 'lessons') openLessons()
   }
 
   return <MenuScreen entries={menuEntries} onOpenEntry={openMenuEntry} />
