@@ -1,6 +1,9 @@
 import { useState } from 'react'
-import { foolImageAttribution, foolQuestions } from './content/foolLesson'
+import { foolCard, foolLesson } from './features/lessons/data/cards/fool'
 import './App.css'
+
+const foolImageAttribution = foolCard.image
+const foolQuestions = foolLesson.questions
 
 function App() {
   const [started, setStarted] = useState(false)

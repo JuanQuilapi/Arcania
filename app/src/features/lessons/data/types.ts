@@ -1,0 +1,47 @@
+export type LessonChoice = {
+  label: string
+  correct: boolean
+}
+
+export type LessonSource = {
+  title: string
+  url: string
+}
+
+export type LessonQuestion = {
+  id: string
+  prompt: string
+  choices: LessonChoice[]
+  explanation: string
+  source: LessonSource
+}
+
+export type ImageAttribution = {
+  alt: string
+  localPath: string
+  creator: string
+  sourceUrl: string
+  licenseName: string
+  licenseUrl: string
+}
+
+export type Card = {
+  id: string
+  name: string
+  number: string
+  numberLabel: string
+  edition: string
+  image: ImageAttribution
+}
+
+export type Lesson = {
+  id: string
+  cardId: string
+  eyebrow: string
+  title: string
+  intro: string
+  estimatedMinutes: number
+  completionTitle: string
+  completionCopy: string
+  questions: LessonQuestion[]
+}
