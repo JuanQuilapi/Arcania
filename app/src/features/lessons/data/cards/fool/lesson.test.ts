@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { foolQuestions } from './foolLesson'
+import { foolCard } from './card'
+import { foolLesson } from './lesson'
 
 describe('Fool lesson content', () => {
   it('contains five original, sourced questions with three distinct choices', () => {
-    expect(foolQuestions).toHaveLength(5)
+    const questions = foolLesson.questions
 
-    for (const question of foolQuestions) {
+    expect(questions).toHaveLength(5)
+    expect(foolLesson.cardId).toBe(foolCard.id)
+
+    for (const question of questions) {
+      expect(question.id).toBeTruthy()
       expect(question.prompt).toBeTruthy()
       expect(question.choices).toHaveLength(3)
       expect(new Set(question.choices.map((choice) => choice.label)).size).toBe(3)
@@ -14,6 +19,7 @@ describe('Fool lesson content', () => {
       expect(question.source.url).toMatch(/^https:\/\//)
     }
 
-    expect(new Set(foolQuestions.map((question) => question.choices.findIndex((choice) => choice.correct))).size).toBeGreaterThan(1)
+    expect(new Set(questions.map((question) => question.id)).size).toBe(questions.length)
+    expect(new Set(questions.map((question) => question.choices.findIndex((choice) => choice.correct))).size).toBeGreaterThan(1)
   })
 })
