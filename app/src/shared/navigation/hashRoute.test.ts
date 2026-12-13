@@ -24,6 +24,17 @@ describe('parseHashRoute', () => {
     })
   })
 
+  it('parses a tome route and decodes its id', () => {
+    expect(parseHashRoute('#/tomos/major-arcana')).toEqual({
+      name: 'tome',
+      tomeId: 'major-arcana',
+    })
+    expect(parseHashRoute('#/tomos/arcanos%20mayores')).toEqual({
+      name: 'tome',
+      tomeId: 'arcanos mayores',
+    })
+  })
+
   it('ignores extra path segments and malformed ids', () => {
     expect(parseHashRoute('#/lecciones/fool-basic/extra')).toEqual({ name: 'menu' })
     expect(parseHashRoute('#/lecciones/%E0%A4%A')).toEqual({ name: 'menu' })
@@ -31,9 +42,10 @@ describe('parseHashRoute', () => {
 })
 
 describe('routeToHash', () => {
-  it('maps menu, lessons and lesson routes to shareable hashes', () => {
+  it('maps menu, lessons, tome and lesson routes to shareable hashes', () => {
     expect(routeToHash({ name: 'menu' })).toBe('#/')
     expect(routeToHash({ name: 'lessons' })).toBe('#/lecciones')
+    expect(routeToHash({ name: 'tome', tomeId: 'major-arcana' })).toBe('#/tomos/major-arcana')
     expect(routeToHash({ name: 'lesson', lessonId: 'fool-basic' })).toBe(
       '#/lecciones/fool-basic',
     )

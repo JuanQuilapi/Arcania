@@ -15,17 +15,20 @@ function openLessons() {
 
 function openBasicLesson() {
   openLessons()
-  fireEvent.click(screen.getByRole('button', { name: /nivel 1/i }))
+  fireEvent.click(screen.getByRole('button', { name: /abrir el loco nivel 1/i }))
 }
 
 describe('Menú principal', () => {
-  it('abre la lista de lecciones desde el menú', () => {
+  it('abre la grilla del tomo con todas las cartas y muestra niveles', () => {
     render(<App />)
 
     expect(screen.getByRole('heading', { name: /aprende tarot/i })).toBeTruthy()
     openLessons()
-    expect(screen.getByRole('heading', { name: /^lecciones$/i })).toBeTruthy()
-    expect(screen.getByText(/0 de 3 completadas/i)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /arcanos mayores/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /abrir el loco nivel 1/i })).toBeTruthy()
+    expect(screen.getByText(/el mago/i)).toBeTruthy()
+    expect(screen.getAllByText(/nivel —/i).length).toBeGreaterThan(0)
+    expect(screen.queryByRole('button', { name: /abrir el mago/i })).toBeNull()
   })
 
   it('abre directamente el primer nivel desde su ruta hash', () => {
@@ -35,13 +38,19 @@ describe('Menú principal', () => {
     expect(screen.getByRole('heading', { name: /conoce al loco/i })).toBeTruthy()
   })
 
-  it('bloquea un nivel si no se completó el anterior', () => {
+  it('si una lección está bloqueada, vuelve a la grilla del tomo', () => {
     window.history.replaceState(null, '', '#/lecciones/fool-intermediate')
     render(<App />)
 
-    expect(screen.getByRole('heading', { name: /^lecciones$/i })).toBeTruthy()
-    const intermediate = screen.getByRole('button', { name: /nivel 2/i }) as HTMLButtonElement
-    expect(intermediate.disabled).toBe(true)
+    expect(screen.getByRole('heading', { name: /arcanos mayores/i })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /abrir el loco nivel 2/i })).toBeNull()
+  })
+
+  it('abre directamente un tomo desde su ruta hash', () => {
+    window.history.replaceState(null, '', '#/tomos/major-arcana')
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: /arcanos mayores/i })).toBeTruthy()
   })
 
   it('vuelve al menú al pulsar la marca desde una lección', () => {
@@ -53,13 +62,13 @@ describe('Menú principal', () => {
     expect(screen.getByRole('heading', { name: /aprende tarot/i })).toBeTruthy()
   })
 
-  it('vuelve a la lista de lecciones con el botón de atrás', () => {
+  it('vuelve a la grilla del tomo con el botón de atrás', () => {
     render(<App />)
     openBasicLesson()
 
     fireEvent.click(screen.getByRole('button', { name: /volver a lecciones/i }))
 
-    expect(screen.getByRole('heading', { name: /^lecciones$/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /arcanos mayores/i })).toBeTruthy()
   })
 })
 
@@ -76,7 +85,7 @@ describe('Lección del Loco', () => {
     expect(screen.getAllByRole('button', { name: /^[a-c]\./i })).toHaveLength(3)
   })
 
-  it('muestra feedback, completa el nivel y desbloquea el siguiente', () => {
+  it('muestra feedback, completa el nivel y desbloquea el siguiente en la grilla', () => {
     render(<App />)
     openBasicLesson()
     fireEvent.click(screen.getByRole('button', { name: /^comenzar/i }))
@@ -103,11 +112,9 @@ describe('Lección del Loco', () => {
     expect(screen.getByText(/pregunta 1 de 5/i)).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /volver a lecciones/i }))
-    expect(screen.getByText(/1 de 3 completadas/i)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /arcanos mayores/i })).toBeTruthy()
 
-    const intermediate = screen.getByRole('button', { name: /nivel 2/i }) as HTMLButtonElement
-    expect(intermediate.disabled).toBe(false)
-    fireEvent.click(intermediate)
+    fireEvent.click(screen.getByRole('button', { name: /abrir el loco nivel 2/i }))
     expect(screen.getByRole('heading', { name: /descifra sus símbolos/i })).toBeTruthy()
   })
 })

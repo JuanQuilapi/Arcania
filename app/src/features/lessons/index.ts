@@ -1,5 +1,6 @@
 export { LessonsScreen } from './components/LessonsScreen'
 export { LessonsListScreen } from './components/LessonsListScreen'
+export { TomeGridScreen } from './components/TomeGridScreen'
 export { cards, cardsById, lessons } from './data'
 export { getLessonStatus, getNextLesson } from './domain/progress'
 export { difficultyLabels } from './domain/lessonDifficulty'

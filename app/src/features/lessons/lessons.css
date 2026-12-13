@@ -10,8 +10,16 @@
 
 .tome-grid-layout {
   display: grid;
+  flex: 1;
+  min-height: 0;
   gap: 1rem;
   padding: 1rem 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.tome-grid-layout::-webkit-scrollbar {
+  display: none;
 }
 
 .tome-grid-layout h1 {
@@ -47,6 +55,12 @@
   box-shadow: 0 0.5rem 1rem rgb(44 37 31 / 14%);
 }
 
+.tome-card-locked {
+  opacity: 0.78;
+  cursor: default;
+  filter: grayscale(0.35);
+}
+
 .tome-card img {
   display: block;
   width: 100%;
@@ -58,6 +72,14 @@
 .tome-card span {
   font-size: 0.8rem;
   font-weight: 650;
+}
+
+.tome-card-level {
+  color: var(--muted);
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .lesson-welcome {

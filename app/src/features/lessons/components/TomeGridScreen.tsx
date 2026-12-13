@@ -1,10 +1,12 @@
-import { SiteHeader } from '../../../shared/components/SiteHeader'
-import type { Card } from '../data/types'
+﻿import { SiteHeader } from '../../../shared/components/SiteHeader'
+import type { Card, Lesson } from '../data/types'
 import '../lessons.css'
 
-type TomeCard = {
+export type TomeCard = {
   card: Card
-  lessonId: string
+  lesson: Lesson | null
+  levelLabel: string
+  unlocked: boolean
 }
 
 type TomeGridScreenProps = {
@@ -20,21 +22,30 @@ export function TomeGridScreen({ tomeTitle, cards, onHome, onOpenCard }: TomeGri
       <SiteHeader onHome={onHome} />
 
       <section className="tome-grid-layout" aria-labelledby="tome-grid-title">
-        <p className="eyebrow">Cartas desbloqueadas</p>
+        <p className="eyebrow">Cartas del tomo</p>
         <h1 id="tome-grid-title">{tomeTitle}</h1>
 
-        <ul className="tome-grid" aria-label={`Cartas desbloqueadas de ${tomeTitle}`}>
-          {cards.map(({ card, lessonId }) => (
+        <ul className="tome-grid" aria-label={`Cartas de ${tomeTitle}`}>
+          {cards.map(({ card, lesson, levelLabel, unlocked }) => (
             <li key={card.id}>
-              <button
-                className="tome-card"
-                type="button"
-                onClick={() => onOpenCard(lessonId)}
-                aria-label={`Abrir ${card.name}`}
-              >
-                <img src={card.image.localPath} alt={card.image.alt} loading="lazy" />
-                <span>{card.name}</span>
-              </button>
+              {lesson && unlocked ? (
+                <button
+                  className="tome-card"
+                  type="button"
+                  onClick={() => onOpenCard(lesson.id)}
+                  aria-label={`Abrir ${card.name} ${levelLabel.toLowerCase()}`}
+                >
+                  <img src={card.image.localPath} alt={card.image.alt} loading="lazy" />
+                  <span>{card.name}</span>
+                  <span className="tome-card-level">{levelLabel}</span>
+                </button>
+              ) : (
+                <article className="tome-card tome-card-locked" aria-label={`${card.name} bloqueada`}>
+                  <img src={card.image.localPath} alt={card.image.alt} loading="lazy" />
+                  <span>{card.name}</span>
+                  <span className="tome-card-level">{levelLabel}</span>
+                </article>
+              )}
             </li>
           ))}
         </ul>
