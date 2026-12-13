@@ -1,0 +1,75 @@
+.app-shell {
+  display: flex;
+  width: 100%;
+  max-width: 30rem;
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  margin: 0 auto;
+  padding:
+    max(0.5rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(0.75rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgb(231 221 205 / 45%), transparent 42%),
+    #f6f3ed;
+}
+
+.site-header {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: 2.75rem 1fr 2.75rem;
+  align-items: center;
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.app-bar-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.app-bar-button:hover {
+  color: var(--accent);
+}
+
+.app-bar-slot {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.brand-symbol {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+@media (min-width: 48rem) {
+  .app-shell {
+    height: min(100dvh, 54rem);
+    border: 1px solid var(--line);
+    border-radius: 1.75rem;
+    box-shadow: 0 2rem 5rem rgb(48 42 51 / 14%);
+  }
+}

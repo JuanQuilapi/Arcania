@@ -29,27 +29,26 @@ export function QuestionView({
 }: QuestionViewProps) {
   return (
     <section className="lesson-layout" aria-labelledby="lesson-title">
-      <CardArtwork card={card} variant="lesson" />
+      <div className="lesson-top">
+        <CardArtwork card={card} variant="lesson" />
+        <div className="lesson-progress">
+          <ProgressBar current={questionIndex + 1} total={lesson.questions.length} percent={progress} />
+        </div>
+      </div>
 
       <div className="question-panel">
-        <ProgressBar current={questionIndex + 1} total={lesson.questions.length} percent={progress} />
-        <p className="eyebrow question-kicker">Lee la fuente y elige una respuesta</p>
         <h1 id="lesson-title">{question.prompt}</h1>
         <AnswerList choices={question.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
-
         {selectedChoice !== null && (
           <AnswerFeedback question={question} correct={selectedAnswerIsCorrect} />
         )}
-
-        <div className="question-footer">
-          <span>Tómate un momento para observar los detalles.</span>
-          {selectedChoice !== null && (
-            <button className="continue-button" onClick={onNext}>
-              Siguiente <span aria-hidden="true">→</span>
-            </button>
-          )}
-        </div>
       </div>
+
+      {selectedChoice !== null && (
+        <button className="continue-button" onClick={onNext}>
+          Siguiente <span aria-hidden="true">→</span>
+        </button>
+      )}
     </section>
   )
 }

@@ -1,15 +1,26 @@
+import './site.css'
+
 type SiteHeaderProps = {
-  onHome: () => void
+  onHome?: () => void
 }
 
 export function SiteHeader({ onHome }: SiteHeaderProps) {
   return (
     <header className="site-header" aria-label="Arcania">
-      <a className="brand-mark" href="#home" onClick={onHome}>
+      {onHome ? (
+        <button className="app-bar-button" type="button" onClick={onHome} aria-label="Volver al menú">
+          <span aria-hidden="true">‹</span>
+        </button>
+      ) : (
+        <span className="app-bar-slot" aria-hidden="true" />
+      )}
+
+      <a className="brand-mark" href="#/" onClick={onHome}>
         <span className="brand-symbol" aria-hidden="true">✳</span>
         <span>Arcania</span>
       </a>
-      <span className="header-note">Un estudio sereno de las cartas</span>
+
+      <span className="app-bar-slot" aria-hidden="true" />
     </header>
   )
 }

@@ -1,14 +1,49 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 
+beforeEach(() => {
+  window.history.replaceState(null, '', '#/')
+})
+
 afterEach(cleanup)
+
+function openFoolLesson() {
+  fireEvent.click(screen.getByRole('button', { name: /lecciones/i }))
+}
+
+describe('Menú principal', () => {
+  it('es la pantalla inicial y abre la lección existente', () => {
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: /aprende tarot/i })).toBeTruthy()
+    openFoolLesson()
+    expect(screen.getByRole('heading', { name: /conoce al loco/i })).toBeTruthy()
+  })
+
+  it('abre directamente una lección desde su ruta hash', () => {
+    window.history.replaceState(null, '', '#/lecciones/fool-intro')
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: /conoce al loco/i })).toBeTruthy()
+  })
+
+  it('vuelve al menú al pulsar la marca desde una lección', () => {
+    render(<App />)
+    openFoolLesson()
+
+    fireEvent.click(screen.getByRole('link', { name: /arcania/i }))
+
+    expect(screen.getByRole('heading', { name: /aprende tarot/i })).toBeTruthy()
+  })
+})
 
 describe('Lección del Loco', () => {
   it('inicia un cuestionario con la imagen de la carta y su atribución', () => {
     render(<App />)
+    openFoolLesson()
 
-    fireEvent.click(screen.getByRole('button', { name: /comenzar la lección/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^comenzar/i }))
 
     expect(screen.getByRole('heading', { name: /el loco/i })).toBeTruthy()
     expect(screen.getByRole('img', { name: /el loco.*pamela colman smith/i })).toBeTruthy()
@@ -18,7 +53,8 @@ describe('Lección del Loco', () => {
 
   it('ofrece comentarios con fuentes, avanza por la lección y permite reiniciarla', () => {
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: /comenzar la lección/i }))
+    openFoolLesson()
+    fireEvent.click(screen.getByRole('button', { name: /^comenzar/i }))
 
     fireEvent.click(screen.getByRole('button', { name: /a\. un viaje hacia lo desconocido/i }))
     expect(screen.getByRole('status').textContent).toMatch(/correcto/i)

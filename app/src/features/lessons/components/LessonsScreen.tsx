@@ -1,4 +1,3 @@
-import { SiteFooter } from '../../../shared/components/SiteFooter'
 import { SiteHeader } from '../../../shared/components/SiteHeader'
 import type { Card, Lesson } from '../data/types'
 import { useLesson } from '../useLesson'
@@ -10,19 +9,20 @@ import '../lessons.css'
 type LessonsScreenProps = {
   lesson: Lesson
   card: Card
+  onHome?: () => void
 }
 
-export function LessonsScreen({ lesson, card }: LessonsScreenProps) {
+export function LessonsScreen({ lesson, card, onHome }: LessonsScreenProps) {
   const { state, question, progress, selectedAnswerIsCorrect, begin, answer, next, home } = useLesson(lesson)
 
   return (
     <main className="app-shell">
-      <SiteHeader onHome={home} />
+      <SiteHeader onHome={onHome ?? home} />
 
       {state.status === 'welcome' ? (
         <WelcomeView lesson={lesson} card={card} onBegin={begin} />
       ) : state.status === 'complete' ? (
-        <CompletionView lesson={lesson} score={state.score} onRestart={begin} />
+        <CompletionView lesson={lesson} card={card} score={state.score} onRestart={begin} />
       ) : question ? (
         <QuestionView
           lesson={lesson}
@@ -36,8 +36,6 @@ export function LessonsScreen({ lesson, card }: LessonsScreenProps) {
           onNext={next}
         />
       ) : null}
-
-      <SiteFooter />
     </main>
   )
 }
