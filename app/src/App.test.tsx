@@ -18,6 +18,12 @@ function openBasicLesson() {
   fireEvent.click(screen.getByRole('button', { name: /abrir el loco nivel 1/i }))
 }
 
+function beginBasicLessonQuiz() {
+  openBasicLesson()
+  fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
+  fireEvent.click(screen.getByRole('button', { name: /continuar/i }))
+}
+
 describe('Menú principal', () => {
   it('abre la grilla del tomo con todas las cartas y muestra niveles', () => {
     render(<App />)
@@ -75,9 +81,7 @@ describe('Menú principal', () => {
 describe('Lección del Loco', () => {
   it('inicia un cuestionario con la imagen de la carta y su atribución', () => {
     render(<App />)
-    openBasicLesson()
-
-    fireEvent.click(screen.getByRole('button', { name: /^comenzar/i }))
+    beginBasicLessonQuiz()
 
     expect(screen.getByRole('heading', { name: /qué número asigna/i })).toBeTruthy()
     expect(screen.getByRole('img', { name: /el loco.*pamela colman smith/i })).toBeTruthy()
@@ -87,8 +91,7 @@ describe('Lección del Loco', () => {
 
   it('muestra feedback, completa el nivel y desbloquea el siguiente en la grilla', () => {
     render(<App />)
-    openBasicLesson()
-    fireEvent.click(screen.getByRole('button', { name: /^comenzar/i }))
+    beginBasicLessonQuiz()
 
     fireEvent.click(screen.getByRole('button', { name: /b\. cero/i }))
     expect(screen.getByRole('status').textContent).toMatch(/correcto/i)
