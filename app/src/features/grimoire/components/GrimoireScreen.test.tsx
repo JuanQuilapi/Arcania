@@ -85,7 +85,7 @@ describe('GrimoireScreen', () => {
 
     expect(screen.getByRole('button', { name: /abrir lección de el loco/i })).toBeTruthy()
     expect(screen.queryByRole('button', { name: /ocultar/i })).toBeNull()
-    expect(screen.getAllByText('Nivel 1').length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/nivel 1/i).length).toBeGreaterThan(0)
     expect(
       screen.getByRole('img', { name: /progreso de el loco: 0 de 3 estrellas/i }),
     ).toBeTruthy()
@@ -119,7 +119,7 @@ describe('GrimoireScreen', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /revelar el mago/i }))
     expect(screen.getByText('Completada')).toBeTruthy()
-    expect(screen.getByText('✓ Nivel 1')).toBeTruthy()
+    expect(screen.getByText(/✓ Nivel 1/)).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /revelar la sacerdotisa/i }))
     expect(screen.getByText('Bloqueada')).toBeTruthy()

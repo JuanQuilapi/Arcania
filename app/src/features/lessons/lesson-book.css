@@ -31,23 +31,6 @@
   color: #3a2344;
 }
 
-.lesson-shell .lesson-page--welcome {
-  padding-bottom: 1.2rem;
-  overflow-y: auto;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 1rem), transparent 100%);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 calc(100% - 1rem),
-    transparent 100%
-  );
-}
-
-.lesson-page--welcome::-webkit-scrollbar {
-  display: none;
-}
-
 .lesson-shell .lesson-page .eyebrow {
   color: #8a5a12;
   font-size: 0.48rem;
@@ -67,31 +50,26 @@
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  gap: 0.4rem;
+  gap: 0.35rem;
   padding: 0;
+  overflow: hidden;
   text-align: left;
-}
-
-.lesson-page--welcome .lesson-welcome {
-  min-height: 100%;
-  flex: 0 0 auto;
 }
 
 .welcome-header {
   display: flex;
   flex: 0 0 auto;
-  flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
-  padding-bottom: 0.35rem;
+  gap: 0.55rem;
+  padding-bottom: 0.3rem;
   border-bottom: 1px solid rgb(180 129 42 / 28%);
-  text-align: center;
+  text-align: left;
 }
 
 .welcome-heading {
   display: grid;
   min-width: 0;
-  justify-items: center;
+  justify-items: start;
   gap: 0.08rem;
 }
 
@@ -104,9 +82,9 @@
 }
 
 .lesson-shell .welcome-artwork {
-  width: clamp(5.4rem, 32vw, 8.5rem);
+  width: clamp(4.4rem, 23vw, 5.8rem);
   flex: 0 0 auto;
-  margin: 0 auto;
+  margin: 0;
   padding: 0.15rem;
   border: 1px solid #c9a96a;
   background: #fff8e8;
@@ -123,23 +101,11 @@
   gap: 0.38rem;
 }
 
-.lesson-page--welcome .welcome-copy-block {
-  flex: 0 0 auto;
-}
-
 .lesson-shell .card-preview-tabs {
   display: grid;
   flex: 0 0 auto;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.22rem;
-}
-
-.lesson-page--welcome .card-preview-tabs {
-  position: sticky;
-  z-index: 2;
-  top: 0;
-  padding: 0.2rem 0;
-  background: rgb(255 249 235 / 96%);
 }
 
 .lesson-shell .card-preview-tab {
@@ -180,13 +146,19 @@
   text-align: left;
 }
 
-.lesson-shell .card-preview-panel::-webkit-scrollbar {
-  display: none;
+.lesson-shell .card-preview-panel {
+  scrollbar-color: rgb(201 169 106 / 65%) transparent;
+  scrollbar-width: thin;
 }
 
-.lesson-page--welcome .card-preview-panel {
-  flex: 0 0 auto;
-  overflow: visible;
+.lesson-shell .card-preview-panel::-webkit-scrollbar {
+  display: block;
+  width: 3px;
+}
+
+.lesson-shell .card-preview-panel::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(201 169 106 / 65%);
 }
 
 .lesson-shell .card-preview-panel h2 {
