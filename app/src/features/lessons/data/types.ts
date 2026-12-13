@@ -32,6 +32,8 @@ export type Card = {
   name: string
   number: string
   numberLabel: string
+  tomeId?: string
+  tomeTitle?: string
   edition: string
   image: ImageAttribution
 }

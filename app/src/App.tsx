@@ -1,10 +1,11 @@
-import {
+﻿import {
+  cards,
   cardsById,
   getLessonStatus,
   getNextLesson,
   lessons,
-  LessonsListScreen,
   LessonsScreen,
+  TomeGridScreen,
   useLessonProgress,
 } from './features/lessons'
 import { mainMenuEntries, MenuScreen, type MainMenuEntryId } from './features/menu'
@@ -15,22 +16,82 @@ function App() {
   const { completedLessonIds, completeLesson } = useLessonProgress()
   const firstLesson = lessons[0]
   const firstCard = firstLesson ? cardsById[firstLesson.cardId] : undefined
+  const firstTomeId = cards.find((card) => card.tomeId)?.tomeId
 
   const openLesson = (lessonId: string) => navigate({ name: 'lesson', lessonId })
-  const openLessons = () => navigate({ name: 'lessons' })
+  const openTome = (tomeId: string) => navigate({ name: 'tome', tomeId })
 
-  const lessonsList = (
-    <LessonsListScreen
-      lessons={lessons}
-      cardsById={cardsById}
-      completedLessonIds={completedLessonIds}
-      onOpenLesson={openLesson}
-      onHome={() => navigate({ name: 'menu' })}
-    />
-  )
+  const openLessons = () => {
+    if (firstTomeId) {
+      openTome(firstTomeId)
+      return
+    }
+
+    navigate({ name: 'lessons' })
+  }
+
+  const renderTomeGrid = (tomeId: string) => {
+    const cardsInTome = cards.filter((card) => card.tomeId === tomeId)
+
+    if (cardsInTome.length === 0) {
+      return undefined
+    }
+
+    const tomeCards = cardsInTome.map((card) => {
+      const lessonsForCard = lessons.filter((lesson) => lesson.cardId === card.id)
+      const lessonStates = lessonsForCard.map((lesson) => ({
+        lesson,
+        status: getLessonStatus(lessons, lesson.id, completedLessonIds),
+      }))
+
+      const availableLesson = lessonStates.find((item) => item.status === 'available')
+      const completedLesson = [...lessonStates].reverse().find((item) => item.status === 'completed')
+      const selectedLesson = availableLesson ?? completedLesson ?? null
+
+      return {
+        card,
+        lesson: selectedLesson?.lesson ?? null,
+        unlocked: Boolean(selectedLesson),
+        levelLabel: selectedLesson
+          ? `Nivel ${selectedLesson.lesson.level}`
+          : lessonsForCard[0]
+            ? `Nivel ${lessonsForCard[0].level}`
+            : 'Nivel —',
+      }
+    })
+
+    return (
+      <TomeGridScreen
+        tomeTitle={cardsInTome[0].tomeTitle ?? 'Tomo'}
+        cards={tomeCards}
+        onHome={() => navigate({ name: 'menu' })}
+        onOpenCard={openLesson}
+      />
+    )
+  }
 
   if (route.name === 'lessons') {
-    return lessonsList
+    if (firstTomeId) {
+      const firstTomeGrid = renderTomeGrid(firstTomeId)
+      if (firstTomeGrid) {
+        return firstTomeGrid
+      }
+    }
+  }
+
+  if (route.name === 'tome') {
+    const tomeGrid = renderTomeGrid(route.tomeId)
+
+    if (tomeGrid) {
+      return tomeGrid
+    }
+
+    if (firstTomeId) {
+      const firstTomeGrid = renderTomeGrid(firstTomeId)
+      if (firstTomeGrid) {
+        return firstTomeGrid
+      }
+    }
   }
 
   if (route.name === 'lesson') {
@@ -42,22 +103,43 @@ function App() {
 
     if (lesson && card && isUnlocked) {
       const nextLesson = getNextLesson(lessons, lesson.id)
+      const cardTomeId = card.tomeId
+      const openCardTome = () => {
+        if (cardTomeId) {
+          openTome(cardTomeId)
+          return
+        }
+
+        openLessons()
+      }
 
       return (
         <LessonsScreen
           lesson={lesson}
           card={card}
           onHome={() => navigate({ name: 'menu' })}
-          onBack={openLessons}
+          onBack={openCardTome}
           onComplete={completeLesson}
           nextLesson={nextLesson}
           onNextLesson={nextLesson ? () => openLesson(nextLesson.id) : undefined}
-          onBackToLessons={openLessons}
+          onBackToLessons={openCardTome}
         />
       )
     }
 
-    return lessonsList
+    if (card?.tomeId) {
+      const tomeGrid = renderTomeGrid(card.tomeId)
+      if (tomeGrid) {
+        return tomeGrid
+      }
+    }
+
+    if (firstTomeId) {
+      const firstTomeGrid = renderTomeGrid(firstTomeId)
+      if (firstTomeGrid) {
+        return firstTomeGrid
+      }
+    }
   }
 
   const menuEntries = mainMenuEntries.map((entry) =>

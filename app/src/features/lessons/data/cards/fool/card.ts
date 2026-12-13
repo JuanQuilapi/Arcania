@@ -5,6 +5,8 @@ export const foolCard: Card = {
   name: 'El Loco',
   number: '0',
   numberLabel: 'Cero',
+  tomeId: 'major-arcana',
+  tomeTitle: 'Arcanos mayores',
   edition: 'Rider–Waite–Smith · 1910',
   image: {
     alt: 'El Loco, carta del tarot Rider–Waite–Smith ilustrada por Pamela Colman Smith',

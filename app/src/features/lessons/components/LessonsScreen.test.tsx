@@ -10,6 +10,8 @@ const card: Card = {
   name: 'Carta de prueba',
   number: '0',
   numberLabel: 'Cero',
+  tomeId: 'test-tome',
+  tomeTitle: 'Tomo de prueba',
   edition: 'Mazo de prueba',
   image: {
     alt: 'Carta de prueba',
