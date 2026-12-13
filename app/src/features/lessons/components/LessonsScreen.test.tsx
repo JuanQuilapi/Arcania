@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Card, Lesson } from '../data/types'
 import { LessonsScreen } from './LessonsScreen'
 
@@ -61,7 +61,7 @@ describe('LessonsScreen', () => {
     render(<LessonsScreen lesson={lesson} card={card} />)
 
     expect(screen.getByRole('heading', { name: /carta de prueba/i })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /comenzar la lección/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^comenzar/i }))
 
     expect(screen.getByRole('heading', { name: /pregunta de prueba/i })).toBeTruthy()
     const correct = screen.getByRole('button', { name: /a\. correcta/i })
@@ -76,5 +76,14 @@ describe('LessonsScreen', () => {
 
     expect(screen.getByText(/prueba completada/i)).toBeTruthy()
     expect(screen.getByText(/2 de 2/i)).toBeTruthy()
+  })
+
+  it('uses onHome for the brand link when provided', () => {
+    const onHome = vi.fn()
+    render(<LessonsScreen lesson={lesson} card={card} onHome={onHome} />)
+
+    fireEvent.click(screen.getByRole('link', { name: /arcania/i }))
+
+    expect(onHome).toHaveBeenCalledOnce()
   })
 })

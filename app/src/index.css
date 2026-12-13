@@ -14,6 +14,27 @@
   --surface: #fffdf9;
 }
 
+#root {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+@media (min-width: 48rem) {
+  #root {
+    justify-content: center;
+  }
+}
+
+h1 {
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+
 * {
   box-sizing: border-box;
 }
