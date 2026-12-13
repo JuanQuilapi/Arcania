@@ -81,6 +81,8 @@ La carta usada en el piloto conserva su ficha y referencia de derechos junto a l
 
 Antes de empezar el cuestionario, cada carta muestra tres pestañas: **Descubrir** (resumen y palabras clave), **Observar** (símbolos de la imagen y su significado) y **Lección** (introducción y botón para continuar). Si una carta no tuviera símbolos propios, la pestaña Observar recurre a la primera pregunta como punto de atención.
 
+El contenido de la vista se desplaza verticalmente cuando no cabe en la pantalla, tanto en móvil como en la ventana de escritorio, sin recortar el inicio del contenido.
+
 ## Progreso y estrellas
 
 La grilla de los Arcanos Mayores muestra, para cada carta, su número, su nombre, el nivel disponible y hasta tres estrellas. Cada nivel completado suma una estrella; una carta de un solo nivel obtiene las tres estrellas al completarlo. El progreso se guarda en `localStorage` (`arcania.lesson-progress.v1`), de modo que las estrellas se conservan al recargar.
