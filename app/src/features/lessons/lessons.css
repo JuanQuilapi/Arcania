@@ -8,6 +8,58 @@
   text-transform: uppercase;
 }
 
+.tome-grid-layout {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.tome-grid-layout h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+}
+
+.tome-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tome-card {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.35rem;
+  border: 1px solid #d7ccbe;
+  border-radius: 0.85rem;
+  background: #e7dece;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.tome-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgb(44 37 31 / 14%);
+}
+
+.tome-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 0.6rem;
+}
+
+.tome-card span {
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
 .lesson-welcome {
   display: flex;
   min-height: 0;

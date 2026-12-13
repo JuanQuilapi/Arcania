@@ -1,11 +1,33 @@
-import { cardsById, LessonsScreen, lessons } from './features/lessons'
+import { cards, cardsById, LessonsScreen, lessons, TomeGridScreen } from './features/lessons'
 import { mainMenuEntries, MenuScreen, type MainMenuEntryId } from './features/menu'
 import { useHashRoute } from './shared/navigation'
 
 function App() {
   const { route, navigate } = useHashRoute()
-  const firstLesson = lessons[0]
-  const firstCard = firstLesson ? cardsById[firstLesson.cardId] : undefined
+  const firstTome = cards[0]
+  const firstUnlockedCard = lessons
+    .map((lesson) => cardsById[lesson.cardId])
+    .find((card) => Boolean(card))
+
+  if (route.name === 'tome') {
+    const cardsInTome = cards.filter((card) => card.tomeId === route.tomeId)
+    const unlockedCards = cardsInTome.flatMap((card) => {
+      const lesson = lessons.find((item) => item.cardId === card.id)
+
+      return lesson ? [{ card, lessonId: lesson.id }] : []
+    })
+
+    if (cardsInTome.length > 0) {
+      return (
+        <TomeGridScreen
+          tomeTitle={cardsInTome[0].tomeTitle}
+          cards={unlockedCards}
+          onHome={() => navigate({ name: 'menu' })}
+          onOpenCard={(lessonId) => navigate({ name: 'lesson', lessonId })}
+        />
+      )
+    }
+  }
 
   if (route.name === 'lesson') {
     const lesson = lessons.find((item) => item.id === route.lessonId)
@@ -23,14 +45,14 @@ function App() {
   }
 
   const menuEntries = mainMenuEntries.map((entry) =>
-    entry.id === 'lessons' && firstCard
-      ? { ...entry, image: { src: firstCard.image.localPath, alt: '' } }
+    entry.id === 'lessons' && firstUnlockedCard
+      ? { ...entry, image: { src: firstUnlockedCard.image.localPath, alt: '' } }
       : entry,
   )
 
   const openMenuEntry = (id: MainMenuEntryId) => {
-    if (id === 'lessons' && firstLesson) {
-      navigate({ name: 'lesson', lessonId: firstLesson.id })
+    if (id === 'lessons' && firstTome) {
+      navigate({ name: 'tome', tomeId: firstTome.tomeId })
     }
   }
 

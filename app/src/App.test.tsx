@@ -8,17 +8,23 @@ beforeEach(() => {
 
 afterEach(cleanup)
 
-function openFoolLesson() {
+function openLessonsGrid() {
   fireEvent.click(screen.getByRole('button', { name: /lecciones/i }))
 }
 
+function openFoolLesson() {
+  openLessonsGrid()
+  fireEvent.click(screen.getByRole('button', { name: /abrir el loco/i }))
+}
+
 describe('Menú principal', () => {
-  it('es la pantalla inicial y abre la lección existente', () => {
+  it('es la pantalla inicial y abre la grilla de cartas del tomo', () => {
     render(<App />)
 
     expect(screen.getByRole('heading', { name: /aprende tarot/i })).toBeTruthy()
-    openFoolLesson()
-    expect(screen.getByRole('heading', { name: /conoce al loco/i })).toBeTruthy()
+    openLessonsGrid()
+    expect(screen.getByRole('heading', { name: /arcanos mayores/i })).toBeTruthy()
+    expect(screen.getByRole('img', { name: /el loco.*pamela colman smith/i })).toBeTruthy()
   })
 
   it('abre directamente una lección desde su ruta hash', () => {
@@ -28,9 +34,16 @@ describe('Menú principal', () => {
     expect(screen.getByRole('heading', { name: /conoce al loco/i })).toBeTruthy()
   })
 
-  it('vuelve al menú al pulsar la marca desde una lección', () => {
+  it('abre directamente un tomo desde su ruta hash', () => {
+    window.history.replaceState(null, '', '#/tomos/major-arcana')
     render(<App />)
-    openFoolLesson()
+
+    expect(screen.getByRole('heading', { name: /arcanos mayores/i })).toBeTruthy()
+  })
+
+  it('vuelve al menú al pulsar la marca desde la grilla', () => {
+    render(<App />)
+    openLessonsGrid()
 
     fireEvent.click(screen.getByRole('link', { name: /arcania/i }))
 
@@ -59,7 +72,11 @@ describe('Lección del Loco', () => {
     fireEvent.click(screen.getByRole('button', { name: /a\. un viaje hacia lo desconocido/i }))
     expect(screen.getByRole('status').textContent).toMatch(/correcto/i)
     expect(screen.getByText(/espíritu en busca de experiencia/i)).toBeTruthy()
-    expect(screen.getByRole('link', { name: /consultar la fuente original: A\. E\. Waite, La clave pictórica del tarot, parte II/i })).toBeTruthy()
+    expect(
+      screen.getByRole('link', {
+        name: /consultar la fuente original: A\. E\. Waite, La clave pictórica del tarot, parte II/i,
+      }),
+    ).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /siguiente/i }))
     expect(screen.getByText(/pregunta 2 de 5/i)).toBeTruthy()
