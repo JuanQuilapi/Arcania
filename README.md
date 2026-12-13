@@ -98,4 +98,12 @@ El desbloqueo es por carta: el nivel 1 de cada carta está disponible desde el i
 - [ ] Al completar un nivel se desbloquea el siguiente y se suma una estrella a la carta.
 - [ ] Las estrellas y los niveles completados se conservan al recargar; las lecciones se pueden repetir.
 
-La aplicación actual es un piloto local. La instalación de PWA, el uso sin conexión, la exportación de progreso y el despliegue siguen pendientes; no forman parte de los pasos anteriores.
+La aplicación actual es un piloto. La instalación de PWA, el uso sin conexión y la exportación de progreso siguen pendientes; no forman parte de los pasos anteriores.
+
+## Despliegue
+
+El sitio se publica en GitHub Pages desde `main` con el workflow `.github/workflows/deploy-pages.yml`, que se ejecuta al hacer merge o push a `main` (también puede lanzarse a mano con `workflow_dispatch`). El flujo instala dependencias en `app/`, ejecuta los tests, compila con `base: '/Arcania/'` y publica `app/dist`.
+
+- URL: https://juanquilapi.github.io/Arcania/
+- En **Settings → Pages**, la fuente debe ser **GitHub Actions**. Las rutas usan `#/`, así que no hace falta un `404.html` para el enrutado.
+- El build local ya genera rutas bajo `/Arcania/`; `npm run dev` sigue sirviendo en `/`.
