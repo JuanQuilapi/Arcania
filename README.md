@@ -47,10 +47,14 @@ La compilación genera los archivos en `app/dist/`. `npm run preview` sirve esa 
 
 ## Dónde hacer cambios
 
-- `app/src/App.tsx`: interfaz y recorrido de la lección.
-- `app/src/content/foolLesson.ts`: preguntas, opciones, explicaciones y referencias de contenido; conserva fuentes verificables y sus enlaces al editar.
-- `app/src/App.test.tsx` y `app/src/content/foolLesson.test.ts`: pruebas de interfaz y contenido. Añade o ajusta pruebas junto con cada comportamiento o pregunta nueva.
-- `app/src/App.css` y `app/src/index.css`: estilos.
+- `app/src/App.tsx`: composición de la aplicación; elige la lección y monta su pantalla.
+- `app/src/features/lessons/`: todo el feature de lecciones (datos, lógica, hook, componentes, estilos y tests).
+  - `data/cards/fool/`: contenido de la carta del Loco. `card.ts` guarda identidad, imagen y atribución; `lesson.ts`, las preguntas, opciones, explicaciones y fuentes. Conserva fuentes verificables y sus enlaces al editar.
+  - `domain/`: reducer puro y selectores del recorrido de la lección.
+  - `components/`: vistas presentacionales que reciben la lección y la carta por props.
+  - `lessons.css`: estilos de la lección; `app/src/index.css` mantiene tokens y estilos globales.
+- `app/src/shared/components/`: header y footer compartidos.
+- `app/src/App.test.tsx` y `app/src/features/lessons/**/*.test.*`: pruebas de integración, dominio, contenido y vistas. Añade o ajusta pruebas junto con cada comportamiento o pregunta nueva.
 
 La carta usada en el piloto conserva su ficha y referencia de derechos junto a la atribución en la aplicación. No presupongas una licencia general del proyecto: no se especifica una licencia de repositorio en esta guía.
 

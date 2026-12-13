@@ -307,17 +307,17 @@ h1 {
   font-weight: 700;
 }
 
-.answer-choice.is-correct {
+.answer-choice[data-state='correct'] {
   border-color: #8b9a7d;
   background: #f0f4ea;
 }
 
-.answer-choice.is-incorrect {
+.answer-choice[data-state='incorrect'] {
   border-color: #b5817d;
   background: #f8eeeb;
 }
 
-.answer-choice.is-muted {
+.answer-choice[data-state='muted'] {
   opacity: 0.55;
 }
 
