@@ -1,49 +1,25 @@
-import { useState } from 'react'
 import { foolCard, foolLesson } from './features/lessons/data/cards/fool'
+import { useLesson } from './features/lessons/useLesson'
 import './App.css'
 
 const foolImageAttribution = foolCard.image
 const foolQuestions = foolLesson.questions
 
 function App() {
-  const [started, setStarted] = useState(false)
-  const [questionIndex, setQuestionIndex] = useState(0)
-  const [selectedChoice, setSelectedChoice] = useState<number | null>(null)
-  const [score, setScore] = useState(0)
-
-  const question = foolQuestions[questionIndex] ?? foolQuestions[0]
-  const isComplete = started && questionIndex >= foolQuestions.length
-  const selectedAnswerIsCorrect = selectedChoice !== null && question?.choices[selectedChoice]?.correct
-
-  function beginLesson() {
-    setStarted(true)
-    setQuestionIndex(0)
-    setSelectedChoice(null)
-    setScore(0)
-  }
-
-  function chooseAnswer(choiceIndex: number) {
-    if (selectedChoice !== null) return
-    setSelectedChoice(choiceIndex)
-    if (question.choices[choiceIndex].correct) setScore((currentScore) => currentScore + 1)
-  }
-
-  function continueLesson() {
-    setQuestionIndex((currentIndex) => currentIndex + 1)
-    setSelectedChoice(null)
-  }
+  const { state, question, progress, selectedAnswerIsCorrect, begin, answer, next, home } = useLesson(foolLesson)
+  const { status, questionIndex, selectedChoice, score } = state
 
   return (
     <main className="app-shell">
       <header className="site-header" aria-label="Arcania">
-        <a className="brand-mark" href="#home" onClick={() => setStarted(false)}>
+        <a className="brand-mark" href="#home" onClick={home}>
           <span className="brand-symbol" aria-hidden="true">✳</span>
           <span>Arcania</span>
         </a>
         <span className="header-note">Un estudio sereno de las cartas</span>
       </header>
 
-      {!started ? (
+      {status === 'welcome' ? (
         <section className="welcome-layout" id="home" aria-labelledby="welcome-title">
           <div className="welcome-copy-block">
             <p className="eyebrow">Primera lección · Arcanos Mayores</p>
@@ -51,7 +27,7 @@ function App() {
             <p className="welcome-description">
               Comienza en cero con cinco preguntas sobre la imagen, el simbolismo y los significados recogidos en el texto clásico de A. E. Waite.
             </p>
-            <button className="primary-button" onClick={beginLesson}>Comenzar la lección <span aria-hidden="true">→</span></button>
+            <button className="primary-button" onClick={begin}>Comenzar la lección <span aria-hidden="true">→</span></button>
             <p className="lesson-length">5 preguntas <span aria-hidden="true">·</span> Unos 3 minutos</p>
           </div>
           <figure className="welcome-artwork">
@@ -63,16 +39,16 @@ function App() {
             </figcaption>
           </figure>
         </section>
-      ) : isComplete ? (
+      ) : status === 'complete' ? (
         <section className="completion-card" aria-labelledby="completion-title">
           <span className="completion-symbol" aria-hidden="true">✳</span>
           <p className="eyebrow">Lección completada</p>
           <h1 id="completion-title">Un comienzo bien considerado.</h1>
           <p className="completion-score">Respondiste correctamente <strong>{score} de {foolQuestions.length}</strong>.</p>
           <p className="completion-copy">El Loco admite lecturas de distintas tradiciones. Ten presente la fuente mientras desarrollas tu propia interpretación.</p>
-          <button className="primary-button" onClick={beginLesson}>Volver a empezar <span aria-hidden="true">↻</span></button>
+          <button className="primary-button" onClick={begin}>Volver a empezar <span aria-hidden="true">↻</span></button>
         </section>
-      ) : (
+      ) : question ? (
         <section className="lesson-layout" aria-labelledby="lesson-title">
           <aside className="lesson-visual">
             <p className="eyebrow">Rider–Waite–Smith · 1910</p>
@@ -94,10 +70,10 @@ function App() {
           <div className="question-panel">
             <div className="progress-row">
               <span>PREGUNTA {questionIndex + 1} DE {foolQuestions.length}</span>
-              <span>{Math.round(((questionIndex + 1) / foolQuestions.length) * 100)}%</span>
+              <span>{progress}%</span>
             </div>
             <div className="progress-track" aria-label={`Pregunta ${questionIndex + 1} de ${foolQuestions.length}`}>
-              <span style={{ width: `${((questionIndex + 1) / foolQuestions.length) * 100}%` }} />
+              <span style={{ width: `${progress}%` }} />
             </div>
             <p className="eyebrow question-kicker">Lee la fuente y elige una respuesta</p>
             <h1 id="lesson-title">{question.prompt}</h1>
@@ -109,7 +85,7 @@ function App() {
                   <button
                     className={`answer-choice${answerClass}`}
                     key={choice.label}
-                    onClick={() => chooseAnswer(index)}
+                    onClick={() => answer(index)}
                     disabled={selectedChoice !== null}
                     aria-pressed={selected}
                     aria-label={`${String.fromCharCode(65 + index)}. ${choice.label}`}
@@ -132,11 +108,11 @@ function App() {
 
             <div className="question-footer">
               <span>Tómate un momento para observar los detalles.</span>
-              {selectedChoice !== null && <button className="continue-button" onClick={continueLesson}>Siguiente <span aria-hidden="true">→</span></button>}
+              {selectedChoice !== null && <button className="continue-button" onClick={next}>Siguiente <span aria-hidden="true">→</span></button>}
             </div>
           </div>
         </section>
-      )}
+      ) : null}
 
       <footer className="site-footer">
         <span>Una guía para aprender, no para predecir.</span>
