@@ -14,7 +14,7 @@ A beginner needs a structured, approachable way to learn tarot meanings without 
 - **Curriculum:** 22 RWS Major Arcana, with approximately 110 reviewed questions. Verify provenance and the individual license for every card/image before inclusion. Do not use AI-generated reference cards.
 - **Privacy:** no server, accounts, monetization, social features, or AI services. Progress stays local; export/import is user-initiated.
 - **Publishing:** target GitHub Pages. Proposed URL `https://juanquilapi.github.io/Arcania/` is **unverified and not deployed**; do not imply a live site until confirmed.
-- **Language:** UI and project documentation default to English unless the user asks otherwise.
+- **Language:** All learner-facing app text, quiz content, accessibility labels, page metadata and feedback must be in neutral Spanish (explicit user requirement). Set the document language to Spanish. Internal code identifiers and technical documentation remain English.
 - **Delivery:** progressive Conventional Commits, one coherent behavior or setup unit at a time; tests and relevant docs travel with the behavior. No PR creation is authorized by this plan.
 - **TDD:** enabled by the user's explicit approval for this plan. For behavior tasks, observe a failing test before implementation, make it pass, then refactor while keeping checks green. A setup task that establishes a previously absent test harness has no pre-existing harness for a meaningful RED step; record that honestly and begin RED/GREEN/REFACTOR for the first behavior test. Visual inspection complements, but never replaces, behavioral tests.
 - **TDD source:** explicit user approval in the current session. Planned test commands (not yet configured or run): `npm test -- --run` (Vitest via the `test` script), `npm run build`, and `npm run test:e2e` (Playwright).
@@ -30,7 +30,7 @@ All tasks are **unchecked**. Each implementation task is delegated because the w
 
 ### T01 — Establish the app shell and test harness
 
-- [ ] Create the React + TypeScript + Vite application shell, project scripts, Vitest configuration, and a minimal app smoke test; keep project-owned CSS as the styling basis.
+- [x] Create the React + TypeScript + Vite application shell, project scripts, Vitest configuration, and a minimal app smoke test; keep project-owned CSS as the styling basis.
 - **Acceptance:** app starts and builds; `npm test -- --run` runs the smoke test; no product behavior is implied by scaffolding.
 - **Checks:** `npm test -- --run`; `npm run build`. Harness bootstrap has no pre-existing test runner, so RED is N/A for harness creation; capture RED before implementing the first behavior in T02/T03.
 - **Commit intent:** `feat(setup): establish the React app and test harness`.
@@ -84,10 +84,11 @@ All tasks are **unchecked**. Each implementation task is delegated because the w
 
 ## Progress and evidence
 
-- Plan created before any source write; all six tasks remain pending.
-- Local integration branch selected; no implementation, test, build, runtime scenario, commit, or deployment verified yet.
-- Required checks are planned commands only; do not report them as configured or passing until observed.
+- T01 complete: `0e4b3ed` on the integration branch. Vitest: 1 pass; build and lint passed; local server returned the app; user confirmed the welcome screen. Medium-risk reliability review acknowledged, no findings.
+- T02 pilot slice on `codex/fool-pilot`: source the RWS Fool image from Commons, verify its rights, write original wiki-grounded questions (one correct answer and two plausible distractors), and expose a small playable sample. Preserve the broader curriculum target. Route: one delegated writer; content, asset records, UI and tests span multiple files.
+- Pilot implemented: one Commons illustration (Pamela Colman Smith, 1910), five sourced Spanish questions with 15 choices. Three tests passed; lint, production build and /Arcania/ build passed. Chrome rendered the Spanish welcome screen locally. Remaining T02: 21 cards and their questions.
+- No remote operations authorized for delivery. No local progress, backup, offline support, or completed 22-card course yet.
 
 ## Next step
 
-Begin T01 on the selected feature-branch chain; record verified slice boundaries as work lands. Before remote operation, obtain explicit authorization for the destination, operation, and credential/session. Keep the local task file authoritative until the Engram mirror can be written and read back successfully.
+Verify the pilot in the running app before expanding the deck. Keep the local task file authoritative while the Engram mirror is pending.
