@@ -65,7 +65,7 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
 
 - `app/src/App.tsx`: composición de la aplicación; resuelve rutas, progreso y pantallas de menú, lecciones y repaso.
 - `app/src/features/lessons/`: todo el feature de lecciones (datos, lógica, hook, componentes, estilos y tests).
-  - `data/cards/`: una carpeta por carta de los Arcanos Mayores. El Loco conserva tres niveles (`basicLesson.ts`, `intermediateLesson.ts` y `advancedLesson.ts`); el resto de las cartas usa `index.ts` con un nivel básico de cinco preguntas. `createBasicLesson.ts` arma la lección y `data/sources.ts` centraliza las fuentes de Waite. `card.ts` y `majorArcanaCards.ts` conservan identidad, imagen y atribución. Mantén las fuentes verificables al editar.
+  - `data/cards/`: una carpeta por carta de los Arcanos Mayores. El Loco conserva tres niveles (`basicLesson.ts`, `intermediateLesson.ts` y `advancedLesson.ts`); el resto de las cartas usa `index.ts` con un nivel básico de cinco preguntas. `createBasicLesson.ts` arma la lección y `data/sources.ts` centraliza las fuentes de Waite. `card.ts` y `majorArcanaCards.ts` conservan identidad, imagen, atribución y las secciones `discover` (resumen y palabras clave) y `observe` (símbolos y significados) que alimentan las pestañas Descubrir y Observar. Mantén las fuentes verificables al editar.
   - `domain/`: reducer puro, selectores, estados de desbloqueo por carta, estrellas y etiquetas de dificultad.
   - `components/`: menú de lecciones, grilla con estrellas y vistas presentacionales que reciben los datos por props.
   - `lessons.css`: estilos de la lección; `app/src/index.css` mantiene tokens y estilos globales.
@@ -77,6 +77,10 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
 
 La carta usada en el piloto conserva su ficha y referencia de derechos junto a la atribución en la aplicación. No presupongas una licencia general del proyecto: no se especifica una licencia de repositorio en esta guía.
 
+## Secciones de cada carta
+
+Antes de empezar el cuestionario, cada carta muestra tres pestañas: **Descubrir** (resumen y palabras clave), **Observar** (símbolos de la imagen y su significado) y **Lección** (introducción y botón para continuar). Si una carta no tuviera símbolos propios, la pestaña Observar recurre a la primera pregunta como punto de atención.
+
 ## Progreso y estrellas
 
 La grilla de los Arcanos Mayores muestra, para cada carta, su número, su nombre, el nivel disponible y hasta tres estrellas. Cada nivel completado suma una estrella; una carta de un solo nivel obtiene las tres estrellas al completarlo. El progreso se guarda en `localStorage` (`arcania.lesson-progress.v1`), de modo que las estrellas se conservan al recargar.
@@ -86,6 +90,7 @@ El desbloqueo es por carta: el nivel 1 de cada carta está disponible desde el i
 ## Prueba manual del piloto
 
 - [ ] El menú principal abre la grilla con las 22 cartas, su número, su nombre y sus estrellas.
+- [ ] Cada carta muestra las pestañas Descubrir, Observar y Lección con su resumen, palabras clave y símbolos.
 - [ ] El nivel 1 de cada carta está disponible al empezar; los niveles 2 y 3 de El Loco aparecen bloqueados.
 - [ ] Cada nivel tiene cinco preguntas y muestra retroalimentación, explicación y enlace a la fuente.
 - [ ] Al completar un nivel se desbloquea el siguiente y se suma una estrella a la carta.

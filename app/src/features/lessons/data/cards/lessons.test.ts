@@ -11,6 +11,19 @@ describe('Major Arcana lesson content', () => {
     }
   })
 
+  it('gives every card Descubrir and Observar content', () => {
+    for (const card of cards) {
+      expect(card.discover?.summary).toBeTruthy()
+      expect(card.discover?.keywords.length).toBeGreaterThanOrEqual(3)
+      expect(card.observe?.length).toBeGreaterThanOrEqual(3)
+
+      for (const item of card.observe ?? []) {
+        expect(item.symbol).toBeTruthy()
+        expect(item.meaning).toBeTruthy()
+      }
+    }
+  })
+
   it('keeps lesson ids unique and ordered by level within each card', () => {
     expect(new Set(lessons.map((lesson) => lesson.id)).size).toBe(lessons.length)
 

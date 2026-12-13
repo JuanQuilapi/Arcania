@@ -92,12 +92,28 @@ describe('Lección del Loco', () => {
     expect(screen.getAllByRole('button', { name: /^[a-c]\./i })).toHaveLength(3)
   })
 
+  it('muestra las secciones Descubrir y Observar de cada carta', () => {
+    render(<App />)
+    openLessons()
+
+    fireEvent.click(screen.getByRole('button', { name: /abrir el mago nivel 1/i }))
+
+    expect(screen.getByText(/voluntad consciente/i)).toBeTruthy()
+    expect(screen.getByRole('list', { name: /palabras clave/i }).textContent).toMatch(/manifestación/i)
+
+    fireEvent.click(screen.getByRole('tab', { name: /observar/i }))
+
+    expect(screen.getByRole('heading', { name: /símbolos observables/i })).toBeTruthy()
+    expect(screen.getByText(/vara alzada/i)).toBeTruthy()
+  })
+
   it('permite completar una carta de un solo nivel y le otorga tres estrellas', () => {
     render(<App />)
     openLessons()
 
     fireEvent.click(screen.getByRole('button', { name: /abrir el mago nivel 1/i }))
-    fireEvent.click(screen.getByRole('button', { name: /^comenzar/i }))
+    fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
+    fireEvent.click(screen.getByRole('button', { name: /continuar/i }))
 
     for (let index = 0; index < 5; index += 1) {
       fireEvent.click(screen.getAllByRole('button', { name: /^[a-c]\./i })[0])
