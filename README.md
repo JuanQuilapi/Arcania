@@ -63,12 +63,13 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
 
 ## Dónde hacer cambios
 
-- `app/src/App.tsx`: composición de la aplicación; elige la lección y monta su pantalla.
+- `app/src/App.tsx`: composición de la aplicación; resuelve rutas, progreso y pantallas de menú, lecciones y repaso.
 - `app/src/features/lessons/`: todo el feature de lecciones (datos, lógica, hook, componentes, estilos y tests).
-  - `data/cards/fool/`: contenido de la carta del Loco. `card.ts` guarda identidad, imagen y atribución; `lesson.ts`, las preguntas, opciones, explicaciones y fuentes. Conserva fuentes verificables y sus enlaces al editar.
-  - `domain/`: reducer puro y selectores del recorrido de la lección.
-  - `components/`: vistas presentacionales que reciben la lección y la carta por props.
+  - `data/cards/fool/`: contenido de la carta del Loco en tres niveles. `basicLesson.ts`, `intermediateLesson.ts` y `advancedLesson.ts` guardan las preguntas, opciones, explicaciones y fuentes; `card.ts` conserva identidad, imagen y atribución. Mantén las fuentes verificables al editar.
+  - `domain/`: reducer puro, selectores, estados de desbloqueo y etiquetas de dificultad.
+  - `components/`: menú de lecciones, recorrido y vistas presentacionales que reciben los datos por props.
   - `lessons.css`: estilos de la lección; `app/src/index.css` mantiene tokens y estilos globales.
+  - `useLessonProgress.ts`: guarda en `localStorage` los niveles completados.
 - `app/src/shared/components/`: header y footer compartidos.
 - `app/content/major-arcana/`: contenido generado desde Wikimedia Commons y Wikisource; no edites las imágenes a mano.
 - `app/scripts/fetch-wiki-content.mjs`: script de desarrollo que obtiene imágenes, licencias y textos fuente.
@@ -78,9 +79,10 @@ La carta usada en el piloto conserva su ficha y referencia de derechos junto a l
 
 ## Prueba manual del piloto
 
-- [ ] La página inicial presenta la lección «El Loco» y la atribución de la imagen.
-- [ ] Se puede comenzar y avanzar por las cinco preguntas.
-- [ ] Cada respuesta muestra retroalimentación, explicación y enlace a la fuente.
-- [ ] Al terminar, se muestra la conclusión y se puede reiniciar la lección.
+- [ ] El menú principal abre la lista de los tres niveles de El Loco.
+- [ ] Solo el nivel 1 está disponible al empezar; los niveles 2 y 3 aparecen bloqueados.
+- [ ] Cada nivel tiene cinco preguntas y muestra retroalimentación, explicación y enlace a la fuente.
+- [ ] Al completar un nivel se desbloquea el siguiente y el progreso se conserva al recargar.
+- [ ] Los niveles 1, 2 y 3 comparten el mismo estilo visual y se pueden repetir.
 
 La aplicación actual es un piloto local. La instalación de PWA, el uso sin conexión, el guardado de progreso, un mazo completo y el despliegue siguen pendientes; no forman parte de los pasos anteriores.

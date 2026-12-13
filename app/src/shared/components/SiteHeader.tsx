@@ -2,13 +2,19 @@ import './site.css'
 
 type SiteHeaderProps = {
   onHome?: () => void
+  onBack?: () => void
+  backLabel?: string
 }
 
-export function SiteHeader({ onHome }: SiteHeaderProps) {
+export function SiteHeader({
+  onHome,
+  onBack,
+  backLabel = 'Volver',
+}: SiteHeaderProps) {
   return (
     <header className="site-header" aria-label="Arcania">
-      {onHome ? (
-        <button className="app-bar-button" type="button" onClick={onHome} aria-label="Volver al menú">
+      {onBack ? (
+        <button className="app-bar-button" type="button" onClick={onBack} aria-label={backLabel}>
           <span aria-hidden="true">‹</span>
         </button>
       ) : (
