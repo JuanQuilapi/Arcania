@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+﻿import { useEffect } from 'react'
 import { ArcaneBook } from '../../../shared/components/ArcaneBook'
+import { lessonBookPageImage } from '../../../shared/components/bookAssets'
 import '../../../shared/components/arcane.css'
 import { SiteHeader } from '../../../shared/components/SiteHeader'
 import type { Card, Lesson } from '../data/types'
@@ -45,8 +46,8 @@ export function LessonsScreen({
         onHome={onHome}
       />
 
-      <section className="lesson-stage" aria-label="Lección de tarot">
-        <ArcaneBook className="lesson-book">
+      <section className="lesson-stage" aria-label="LecciÃ³n de tarot">
+        <ArcaneBook className="lesson-book" backgroundSrc={lessonBookPageImage}>
           <div className={`lesson-page lesson-page--${state.status}`}>
             {state.status === 'welcome' ? (
               <WelcomeView lesson={lesson} card={card} onBegin={begin} />
@@ -79,3 +80,4 @@ export function LessonsScreen({
     </main>
   )
 }
+

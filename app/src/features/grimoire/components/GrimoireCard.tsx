@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+﻿import type { CSSProperties } from 'react'
 import { cardBackImage } from '../data/assets'
 import type { GrimoireCard as GrimoireCardModel, GrimoireCardStatus } from '../data/types'
 
@@ -30,6 +30,7 @@ export function GrimoireCard({
       ? `Abrir lección de ${card.name}`
       : `${card.name}, revelada, ${statusLabel}`
     : `Revelar ${card.name}${card.status === 'available' ? '' : `, ${statusLabel}`}`
+
   const metaParts: string[] = []
   if (card.levelLabel) {
     metaParts.push(`${card.status === 'completed' ? '✓ ' : ''}${card.levelLabel}`)
@@ -65,11 +66,6 @@ export function GrimoireCard({
             <span className="grimoire-card-caption">
               <strong>{card.name}</strong>
               {metaLabel && <small>{metaLabel}</small>}
-              {revealed && canOpenLesson && (
-                <span className="grimoire-card-open">
-                  Abrir lección <span aria-hidden="true">→</span>
-                </span>
-              )}
             </span>
           </span>
         </span>

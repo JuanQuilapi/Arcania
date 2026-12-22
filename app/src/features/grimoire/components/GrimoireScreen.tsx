@@ -1,6 +1,7 @@
-import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+﻿import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import '../../../shared/components/arcane.css'
 import { ArcaneBook } from '../../../shared/components/ArcaneBook'
+import { lessonBookPageImage } from '../../../shared/components/bookAssets'
 import { SiteHeader } from '../../../shared/components/SiteHeader'
 import type { GrimoireCard as GrimoireCardModel } from '../data/types'
 import { paginate } from '../domain/pagination'
@@ -8,8 +9,8 @@ import { useGrimoirePager } from '../useGrimoirePager'
 import { GrimoireCard } from './GrimoireCard'
 import '../grimoire.css'
 
-const cardsPerPage = 4
 const swipeThreshold = 42
+const cardsPerPage = 12
 
 type GrimoireScreenProps = {
   cards: GrimoireCardModel[]
@@ -24,6 +25,12 @@ export function GrimoireScreen({ cards, onHome, onOpenLesson }: GrimoireScreenPr
   const [revealedIds, setRevealedIds] = useState<ReadonlySet<string>>(() => new Set())
   const swipeStart = useRef<{ x: number; y: number } | null>(null)
   const suppressClickUntil = useRef(0)
+
+  const discoveredCount = useMemo(
+    () => cards.filter((card) => revealedIds.has(card.id)).length,
+    [cards, revealedIds],
+  )
+  const progressPercent = cards.length > 0 ? Math.round((discoveredCount / cards.length) * 100) : 0
 
   const currentPage = pages[pageIndex] ?? []
 
@@ -85,83 +92,95 @@ export function GrimoireScreen({ cards, onHome, onOpenLesson }: GrimoireScreenPr
 
       <section className="grimoire-layout" aria-labelledby="grimoire-title">
         <div className="grimoire-heading">
-          <p className="eyebrow">Tu colección</p>
           <h1 id="grimoire-title">Mi Grimorio</h1>
         </div>
 
         {pages.length > 0 ? (
-          <>
-            <div className="grimoire-stage">
-              <ArcaneBook
-                className="grimoire-book"
-                role="group"
-                aria-roledescription="carrusel"
-                aria-label="Cartas del grimorio"
-                tabIndex={0}
-                onKeyDown={handleKeyDown}
-                onPointerDown={handlePointerDown}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={() => {
-                  swipeStart.current = null
-                }}
-              >
-                <ol
-                  key={pageIndex}
-                  className={`grimoire-page grimoire-page--${direction}`}
-                  aria-label={`Página ${pageIndex + 1}`}
-                >
-                  {currentPage.map((card, index) => (
-                    <GrimoireCard
-                      key={card.id}
-                      card={card}
-                      revealed={revealedIds.has(card.id)}
-                      canOpenLesson={Boolean(card.lessonId && onOpenLesson)}
-                      dealIndex={index}
-                      onActivate={() => activateCard(card)}
+          <div className="grimoire-stage">
+            <ArcaneBook
+              className="grimoire-book"
+              backgroundSrc={lessonBookPageImage}
+              role="group"
+              aria-roledescription="carrusel"
+              aria-label="Cartas del grimorio"
+              tabIndex={0}
+              onKeyDown={handleKeyDown}
+              onPointerDown={handlePointerDown}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={() => {
+                swipeStart.current = null
+              }}
+            >
+              <header className="grimoire-book-header" aria-label="Resumen del tomo">
+                <p className="grimoire-book-subtitle">Tomo del Aprendiz</p>
+                <h2 className="grimoire-book-title">Arcanos Mayores</h2>
+                <div className="grimoire-progress" aria-label="Progreso del tomo">
+                  <div className="grimoire-progress-track" aria-hidden="true">
+                    <span
+                      className="grimoire-progress-fill"
+                      style={{ width: `${progressPercent}%` }}
+                    />
+                  </div>
+                  <p className="grimoire-progress-text" aria-live="polite">
+                    {discoveredCount}/{cards.length} descubiertas
+                  </p>
+                </div>
+              </header>
+
+              <ol key={pageIndex} className={`grimoire-page grimoire-page--${direction}`} aria-label={`Página ${pageIndex + 1}`}>
+                {currentPage.map((card, index) => (
+                  <GrimoireCard
+                    key={card.id}
+                    card={card}
+                    revealed={revealedIds.has(card.id)}
+                    canOpenLesson={Boolean(card.lessonId && onOpenLesson)}
+                    dealIndex={index}
+                    onActivate={() => activateCard(card)}
+                  />
+                ))}
+              </ol>
+
+              <footer className="grimoire-book-footer">
+                <div className="grimoire-controls">
+                  <button
+                    className="grimoire-nav"
+                    type="button"
+                    onClick={prev}
+                    disabled={isFirstPage}
+                    aria-label="Página anterior"
+                  >
+                    <span aria-hidden="true">‹</span>
+                  </button>
+                  <p className="grimoire-page-label" aria-live="polite">
+                    Página {pageIndex + 1} de {pages.length}
+                  </p>
+                  <button
+                    className="grimoire-nav"
+                    type="button"
+                    onClick={next}
+                    disabled={isLastPage}
+                    aria-label="Página siguiente"
+                  >
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </div>
+
+                <div className="grimoire-dots" role="group" aria-label="Páginas del grimorio">
+                  {pages.map((_, index) => (
+                    <button
+                      key={index}
+                      className="grimoire-dot"
+                      type="button"
+                      data-active={index === pageIndex}
+                      aria-label={`Ir a la página ${index + 1}`}
+                      aria-current={index === pageIndex ? 'page' : undefined}
+                      onClick={() => goTo(index)}
                     />
                   ))}
-                </ol>
-              </ArcaneBook>
-            </div>
-
-            <div className="grimoire-controls">
-              <button
-                className="grimoire-nav"
-                type="button"
-                onClick={prev}
-                disabled={isFirstPage}
-                aria-label="Página anterior"
-              >
-                <span aria-hidden="true">‹</span>
-              </button>
-              <p className="grimoire-page-label" aria-live="polite">
-                Página {pageIndex + 1} de {pages.length}
-              </p>
-              <button
-                className="grimoire-nav"
-                type="button"
-                onClick={next}
-                disabled={isLastPage}
-                aria-label="Página siguiente"
-              >
-                <span aria-hidden="true">›</span>
-              </button>
-            </div>
-
-            <div className="grimoire-dots" role="group" aria-label="Páginas del grimorio">
-              {pages.map((_, index) => (
-                <button
-                  key={index}
-                  className="grimoire-dot"
-                  type="button"
-                  data-active={index === pageIndex}
-                  aria-label={`Ir a la página ${index + 1}`}
-                  aria-current={index === pageIndex ? 'page' : undefined}
-                  onClick={() => goTo(index)}
-                />
-              ))}
-            </div>
-          </>
+                </div>
+              </footer>
+            </ArcaneBook>
+          </div>
         ) : (
           <p className="grimoire-empty">Aún no hay cartas en tu grimorio.</p>
         )}
@@ -169,3 +188,5 @@ export function GrimoireScreen({ cards, onHome, onOpenLesson }: GrimoireScreenPr
     </main>
   )
 }
+
+

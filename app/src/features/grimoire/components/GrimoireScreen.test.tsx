@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+﻿import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { GrimoireCard, GrimoireCardStatus } from '../data/types'
 import { GrimoireScreen } from './GrimoireScreen'
@@ -16,12 +16,20 @@ const names = [
   'El Carro',
   'La Fuerza',
   'El Ermitaño',
+  'La Rueda',
+  'La Justicia',
+  'El Colgado',
+  'La Muerte',
 ]
 
 const statuses: GrimoireCardStatus[] = [
   'available',
   'completed',
   'locked',
+  'upcoming',
+  'upcoming',
+  'upcoming',
+  'upcoming',
   'upcoming',
   'upcoming',
   'upcoming',
@@ -60,12 +68,12 @@ function getBook() {
 }
 
 describe('GrimoireScreen', () => {
-  it('deals four face-down cards per page', () => {
+  it('deals twelve face-down cards per page when there is room', () => {
     renderScreen()
 
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
-    expect(screen.getByText(/página 1 de 3/i)).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(4)
+    expect(screen.getByText(/página 1 de 2/i)).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(12)
 
     for (const label of [
       /revelar el loco$/i,
@@ -125,7 +133,7 @@ describe('GrimoireScreen', () => {
     expect(screen.getByText('Bloqueada')).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /revelar la emperatriz/i }))
-    expect(screen.getByText('Próximamente')).toBeTruthy()
+    expect(screen.getAllByText('Próximamente').length).toBeGreaterThan(0)
   })
 
   it('moves between pages with the arrows, dots and keyboard', () => {
@@ -135,16 +143,16 @@ describe('GrimoireScreen', () => {
     expect((previous as HTMLButtonElement).disabled).toBe(true)
 
     fireEvent.click(screen.getByRole('button', { name: /página siguiente/i }))
-    expect(screen.getByText(/página 2 de 3/i)).toBeTruthy()
-    expect(screen.getByRole('button', { name: /revelar el emperador/i })).toBeTruthy()
+    expect(screen.getByText(/página 2 de 2/i)).toBeTruthy()
+    expect(screen.getByRole('button', { name: /revelar el colgado/i })).toBeTruthy()
 
-    fireEvent.keyDown(getBook(), { key: 'ArrowRight' })
-    expect(screen.getByText(/página 3 de 3/i)).toBeTruthy()
+    fireEvent.keyDown(getBook(), { key: 'ArrowLeft' })
+    expect(screen.getByText(/página 1 de 2/i)).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: /ir a la página 2/i }))
+    expect(screen.getByText(/página 2 de 2/i)).toBeTruthy()
     expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(2)
     expect((screen.getByRole('button', { name: /página siguiente/i }) as HTMLButtonElement).disabled).toBe(true)
-
-    fireEvent.click(screen.getByRole('button', { name: /ir a la página 1/i }))
-    expect(screen.getByText(/página 1 de 3/i)).toBeTruthy()
   })
 
   it('changes pages when swiping horizontally', () => {
@@ -153,10 +161,11 @@ describe('GrimoireScreen', () => {
 
     fireEvent.pointerDown(book, { pointerType: 'touch', clientX: 300, clientY: 120, button: 0 })
     fireEvent.pointerUp(book, { pointerType: 'touch', clientX: 180, clientY: 124, button: 0 })
-    expect(screen.getByText(/página 2 de 3/i)).toBeTruthy()
+    expect(screen.getByText(/página 2 de 2/i)).toBeTruthy()
 
     fireEvent.pointerDown(book, { pointerType: 'touch', clientX: 160, clientY: 120, button: 0 })
     fireEvent.pointerUp(book, { pointerType: 'touch', clientX: 280, clientY: 118, button: 0 })
-    expect(screen.getByText(/página 1 de 3/i)).toBeTruthy()
+    expect(screen.getByText(/página 1 de 2/i)).toBeTruthy()
   })
 })
+
