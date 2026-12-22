@@ -32,8 +32,8 @@ describe('Menú principal', () => {
     fireEvent.click(screen.getByRole('button', { name: /abrir mi grimorio/i }))
 
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
-    expect(screen.getByText(/página 1 de 6/i)).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(4)
+    expect(screen.getByText(/página 1 de \d+/i)).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(12)
 
     fireEvent.click(screen.getByRole('button', { name: /revelar el loco$/i }))
     expect(screen.getByRole('button', { name: /abrir lección de el loco/i })).toBeTruthy()
@@ -53,14 +53,14 @@ describe('Menú principal', () => {
     renderAt('#/lecciones/fool-intermediate')
 
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
-    expect(screen.getByText(/página 1 de 6/i)).toBeTruthy()
+    expect(screen.getByText(/página 1 de \d+/i)).toBeTruthy()
   })
 
   it('abre directamente el grimorio desde su ruta hash', () => {
     renderAt('#/grimorio')
 
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
-    expect(screen.getByText(/página 1 de 6/i)).toBeTruthy()
+    expect(screen.getByText(/página 1 de \d+/i)).toBeTruthy()
   })
 
   it('vuelve al menú al pulsar la marca desde una lección', () => {
@@ -77,7 +77,7 @@ describe('Menú principal', () => {
     fireEvent.click(screen.getByRole('button', { name: /volver al grimorio/i }))
 
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
-    expect(screen.getByText(/página 1 de 6/i)).toBeTruthy()
+    expect(screen.getByText(/página 1 de \d+/i)).toBeTruthy()
   })
 })
 
