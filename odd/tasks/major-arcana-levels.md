@@ -22,7 +22,7 @@ All delegated direct: mapping required 4+ files; content work requires research,
 - [x] T05 The Emperor
 - [x] T06 The Hierophant
 - [x] T07 The Lovers
-- [ ] T08 The Chariot
+- [x] T08 The Chariot
 - [ ] T09 Strength
 - [ ] T10 The Hermit
 - [ ] T11 Wheel of Fortune
@@ -50,4 +50,5 @@ All delegated direct: mapping required 4+ files; content work requires research,
 - T04: RED completeness expected Empress levels [1,2,3], observed [1]. GREEN focused 12/12, full 59/59, lint, build and diff check passed. Added three original levels and extracted Empress metadata from the shared seed list. Used Bunning's card-specific page and Waite's description. Rollback: remove Empress modules and restore prior lesson/seed registration. 318c36a (+144/-87; 231 authored lines). Next: T05.
 - T05: RED completeness expected Emperor levels [1,2,3], observed [1]. A first GREEN run exposed incomplete answer-position coverage; reordered an advanced answer and reran. GREEN focused 13/13, full 60/60, lint, build and diff check passed. Added three levels, extracted card metadata and verified Bunning/Waite. Rollback: remove Emperor modules and restore prior seed/lesson. 3bea13e (+140/-87; 227 authored lines). Next: T06.
 - T06: RED completeness expected Hierophant levels [1,2,3], observed [1]. First implementation check caught answer-position coverage missing two positions; diversified correct-choice placement and reran. GREEN focused 14/14, full 61/61, lint, build and diff check passed. Added original card metadata and three lessons grounded in Bunning/Waite. Rollback: remove Hierophant modules and restore its prior lesson/seed registration. b8941e5 (+140/-88; 228 authored lines). Next: T07.
-- T07: RED completeness expected Lovers levels [1,2,3], observed [1]. First implementation check found correct-choice placement lacked the third position; diversified and reran. GREEN focused 15/15, full 62/62, lint, build and diff check passed. Added original levels grounded in Bunning/Waite. Rollback: remove Lovers modules and restore prior lesson/seed. Commit/hash and count to be recorded next. Next: T08.
+- T07: RED completeness expected Lovers levels [1,2,3], observed [1]. First implementation check found correct-choice placement lacked the third position; diversified and reran. GREEN focused 15/15, full 62/62, lint, build and diff check passed. Added original levels grounded in Bunning/Waite. Rollback: remove Lovers modules and restore prior lesson/seed. b8c3cd4 (+140/-88; 228 authored lines). Next: T08.
+- T08: RED completeness expected Chariot levels [1,2,3], observed [1]. GREEN focused 16/16, full 63/63, lint, build and diff check passed. Added card-specific visual meanings and three original reading lessons; verified Bunning and Waite references. Rollback: remove Chariot modules and restore prior lesson/seed. Commit/hash and count to be recorded by next task. Next: T09.

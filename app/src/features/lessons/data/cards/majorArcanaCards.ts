@@ -18,22 +18,6 @@ type MajorArcanaCardSeed = {
 
 const majorArcanaCardSeeds: MajorArcanaCardSeed[] = [
   {
-    id: 'chariot',
-    name: 'El Carro',
-    number: 7,
-    file: '07-the-chariot.png',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_07_The_Chariot.png',
-    summary:
-      'El Carro representa el triunfo de la voluntad que aprende a conducir fuerzas opuestas.',
-    keywords: ['Triunfo', 'Impulso', 'Control', 'Determinación'],
-    observe: [
-      { symbol: 'Espada desenvainada', meaning: 'Decisión y claridad para abrir camino.' },
-      { symbol: 'Dos esfinges', meaning: 'Fuerzas contrarias que avanzan cuando se las dirige.' },
-      { symbol: 'Coraza y piedra cúbica', meaning: 'Disciplina y estructura interior del conductor.' },
-      { symbol: 'Ciudad al fondo', meaning: 'La meta conquistada tras el esfuerzo.' },
-    ],
-  },
-  {
     id: 'strength',
     name: 'La Fuerza',
     number: 8,

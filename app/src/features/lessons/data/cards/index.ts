@@ -1,5 +1,5 @@
 import type { Card, Lesson } from '../types'
-import { chariotLesson } from './chariot'
+import { chariotCard, chariotLessons } from './chariot'
 import { deathLesson } from './death'
 import { devilLesson } from './devil'
 import { empressCard, empressLessons } from './empress'
@@ -23,7 +23,7 @@ import { towerLesson } from './tower'
 import { wheelOfFortuneLesson } from './wheel-of-fortune'
 import { worldLesson } from './world'
 
-export const cards: Card[] = [foolCard, magicianCard, highPriestessCard, empressCard, emperorCard, hierophantCard, loversCard, ...majorArcanaCards]
+export const cards: Card[] = [foolCard, magicianCard, highPriestessCard, empressCard, emperorCard, hierophantCard, loversCard, chariotCard, ...majorArcanaCards]
 
 export const lessons: Lesson[] = [
   ...foolLessons,
@@ -33,7 +33,7 @@ export const lessons: Lesson[] = [
   ...emperorLessons,
   ...hierophantLessons,
   ...loversLessons,
-  chariotLesson,
+  ...chariotLessons,
   strengthLesson,
   hermitLesson,
   wheelOfFortuneLesson,
