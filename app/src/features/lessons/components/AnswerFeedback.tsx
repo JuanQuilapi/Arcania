@@ -1,15 +1,17 @@
+import type { RefObject } from 'react'
 import type { CardExercise } from '../data/types'
 
 type AnswerFeedbackProps = {
   exercise: CardExercise
   selectedChoice: number
+  verdictRef: RefObject<HTMLParagraphElement | null>
 }
 
-export function AnswerFeedback({ exercise, selectedChoice }: AnswerFeedbackProps) {
+export function AnswerFeedback({ exercise, selectedChoice, verdictRef }: AnswerFeedbackProps) {
   const correct = exercise.choices[selectedChoice]?.correct === true
   return (
     <section aria-label="Revisión de respuestas" className={`answer-feedback ${correct ? 'feedback-correct' : 'feedback-incorrect'}`}>
-      <p className="feedback-verdict" role="status">{correct ? 'Correcto.' : 'No exactamente.'}</p>
+      <p ref={verdictRef} tabIndex={-1} className="feedback-verdict" role="status">{correct ? 'Correcto.' : 'No exactamente.'}</p>
       <ul className="feedback-interpretations" aria-label="Interpretaciones">
         {exercise.choices.map((choice, index) => (
           <li key={choice.label} data-correct={choice.correct} data-selected={index === selectedChoice}>

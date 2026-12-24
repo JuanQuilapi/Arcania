@@ -614,3 +614,24 @@
 .lesson-shell .feedback-letter {
   color: var(--card-heading-color);
 }
+
+/* Use opaque paper for answer tiles; the book artwork should not show through. */
+.lesson-shell .answer-choice {
+  background: #fff0d8;
+}
+
+.lesson-shell .answer-choice[data-state='correct'] {
+  background: #f0f4ea;
+}
+
+.lesson-shell .answer-choice[data-state='incorrect'] {
+  background: #f8eeeb;
+}
+
+.lesson-shell .feedback-verdict {
+  scroll-margin-top: 1rem;
+}
+
+.lesson-shell .lesson-layout {
+  scroll-margin-top: .75rem;
+}

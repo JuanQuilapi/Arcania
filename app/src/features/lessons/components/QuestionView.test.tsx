@@ -44,6 +44,34 @@ describe('QuestionView', () => {
     expect(screen.queryByText(reordered.choices[selected]!.rationale!)).toBeNull()
   })
 
+  it('moves focus to the verdict after answering and to the next question when advancing', () => {
+    const view = render(<QuestionView {...props} exercise={exercise} selectedChoice={null} />)
+    view.rerender(<QuestionView {...props} exercise={exercise} selectedChoice={0} />)
+    expect(document.activeElement).toBe(screen.getByRole('status'))
+    view.rerender(<QuestionView {...props} exercise={getSingleCardExercises('fool')[0]!} selectedChoice={null} />)
+    expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Ronda de práctica' }))
+  })
+
+  it('scrolls hidden feedback without animation when reduced motion is requested', () => {
+    const scroll = vi.fn()
+    const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView')
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: scroll })
+    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })))
+    const bounds = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      top: window.innerHeight + 10, bottom: window.innerHeight + 30,
+    } as DOMRect)
+    try {
+      const view = render(<QuestionView {...props} exercise={exercise} selectedChoice={null} />)
+      view.rerender(<QuestionView {...props} exercise={exercise} selectedChoice={0} />)
+      expect(scroll).toHaveBeenCalledWith({ block: 'start', behavior: 'auto' })
+    } finally {
+      bounds.mockRestore()
+      vi.unstubAllGlobals()
+      if (original) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', original)
+      else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView')
+    }
+  })
+
   it('keeps multi-card choices hidden until revealed and explains after selection', () => {
     const multi = getCelticExercises('justice', 2)[0]!
     const view = render(<QuestionView {...props} exercise={multi} selectedChoice={null} />)

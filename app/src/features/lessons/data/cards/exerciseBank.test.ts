@@ -139,7 +139,7 @@ describe('Major Arcana exercise banks', () => {
   it('uses distinct Chariot, Hermit and Temperance responses to a rejected application', () => {
     const exercise = getSingleCardExercises('chariot')[13]!
     expect(exercise.context).toContain('Sofía')
-    expect(exercise.question).toBe('¿Qué consejo darías a Sofía después del rechazo?')
+    expect(exercise.question).toBe('¿Qué le aconseja esta carta a Sofía tras el rechazo?')
     expect(exercise.choices.find((choice) => choice.correct)?.label).toMatch(/estrategia|meta/)
     expect(exercise.choices.filter((choice) => !choice.correct).map((choice) => choice.rationale).join(' ')).toMatch(/Ermitaño/)
     expect(exercise.choices.filter((choice) => !choice.correct).map((choice) => choice.rationale).join(' ')).toMatch(/Templanza/)
@@ -201,6 +201,36 @@ describe('Major Arcana exercise banks', () => {
               const namedCards = exercise.cards.filter((item) => choice.rationale!.includes(cardNameFor(item.cardId)))
               expect(namedCards.length).toBeGreaterThanOrEqual(2)
             }
+          }
+        }
+      }
+    }
+  })
+
+  it('asks about the drawn card and distinguishes the focus in every answer', () => {
+    for (const card of cards) {
+      for (const exercise of getSingleCardExercises(card.id)) {
+        expect(exercise.question).toMatch(/carta|lectura/i)
+      }
+      const reading = lexiconsById[card.id]!.reading
+      for (const position of targetPositions) {
+        const focus = position === 'past' ? reading.past : position === 'present' ? reading.present : reading.future
+        for (const exercise of getTemporalExercises(card.id, position)) {
+          for (const choice of exercise.choices) {
+            const clause = choice.label.split(/; |\. (?=Más adelante)/)[targetPositions.indexOf(position)]
+            expect(clause?.includes(focus)).toBe(choice.correct)
+          }
+        }
+      }
+      for (let position = 1; position <= 10; position += 1) {
+        const focus = position === 2 ? reading.challenge : position === 4 ? reading.past
+          : position === 6 || position === 10 ? reading.future
+          : position === 5 || position === 7 || position === 9 ? reading.resource : reading.theme
+        for (const exercise of getCelticExercises(card.id, position)) {
+          for (const choice of exercise.choices) {
+            const clause = choice.label.split('. A la vez,')[0]
+            expect(clause?.includes(focus)).toBe(choice.correct)
+            expect(choice.label).not.toMatch(/se busca los|se desea los/i)
           }
         }
       }

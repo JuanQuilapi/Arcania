@@ -62,20 +62,20 @@ const singleFormats: readonly ExerciseFormat[] = [
 
 const singleQuestions = [
   '¿Qué orientación ofrece la carta para empezar el huerto?',
-  '¿Qué consejo darías a la pareja sobre su nueva rutina?',
-  '¿Qué paso podría dar Marta antes de aceptar?',
-  '¿Qué mensaje transmitirías a Iván sobre su dibujo?',
+  '¿Qué consejo darías a la pareja a partir de esta carta?',
+  '¿Qué paso sugiere la carta a Marta antes de aceptar?',
+  '¿Qué mensaje de la carta transmitirías a Iván?',
   '¿Qué lectura propone la carta para el desacuerdo?',
-  '¿Qué consejo darías a Elena para sostener la preparación?',
-  '¿Qué acción podría tomar Raúl al terminar el contrato?',
-  '¿Qué mensaje transmitirías a Nora sobre la invitación?',
+  '¿Qué consejo ofrece la carta a Elena para sostener la preparación?',
+  '¿Qué acción sugiere la carta a Raúl al terminar el contrato?',
+  '¿Qué mensaje de la carta transmitirías a Nora?',
   '¿Qué orientación ofrece la carta ante el mensaje?',
-  '¿Qué consejo darías a los dos compañeros?',
-  '¿Qué paso podría dar el grupo al perder el local?',
-  '¿Qué mensaje transmitirías a Clara sobre su práctica?',
-  '¿Qué criterio propone la carta para la decisión?',
-  '¿Qué consejo darías a Sofía después del rechazo?',
-  '¿Qué paso podría dar Valeria antes de la mudanza?',
+  '¿Qué consejo darías a los compañeros según la carta?',
+  '¿Qué paso sugiere la carta al grupo tras perder el local?',
+  '¿Qué mensaje de la carta transmitirías a Clara?',
+  '¿Qué criterio destaca la carta para la decisión?',
+  '¿Qué le aconseja esta carta a Sofía tras el rechazo?',
+  '¿Qué paso sugiere la carta a Valeria antes de la mudanza?',
 ]
 
 // Rotate the contrasting archetypes across scenes rather than repeating one pair.
@@ -92,7 +92,7 @@ export function getSingleCardExercises(cardId: string): CardExercise[] {
       const other = lexicon(id).singleAnswers[index]!
       return {
         label: other.label,
-        rationale: `Esta lectura se acerca a «${cardName(id)}». ${other.rationale}`,
+        rationale: `«${cardName(id)}» pone el acento en ${reading(id).theme}; «${cardName(cardId)}», en ${own.reading.theme}. ${other.rationale}`,
       }
     })
     return compose({
@@ -126,13 +126,13 @@ function celticClause(role: number, cardId: string): string {
   switch (role) {
     case 1: return `La situación se centra en ${theme}`
     case 2: return `El reto es ${challenge}`
-    case 3: return `La raíz remite a ${theme}`
+    case 3: return `La raíz apunta hacia ${theme}`
     case 4: return `Antes, ${past}`
-    case 5: return `Se busca ${resource}`
+    case 5: return `El objetivo prioriza ${resource}`
     case 6: return `En el próximo paso, ${future}`
     case 7: return `La postura prioriza ${resource}`
     case 8: return `El entorno pone el foco en ${theme}`
-    case 9: return `Se desea ${resource}, pero preocupa ${risk}`
+    case 9: return `La esperanza se centra en ${resource}, pero preocupa ${risk}`
     default: return `Como resultado posible, ${future}`
   }
 }
@@ -153,7 +153,7 @@ function narrativeAnswers(positions: ReadingPosition[], spread: 'temporal' | 'ce
   const render = (role: number, id: string) => spread === 'temporal' ? temporalClause(role, id) : celticClause(role, id)
   return [0, 1, 2].map((mode) => {
     const assigned = positions.map((item) => item.cardId)
-    const swap = mode === 1 ? otherIndices : mode === 2 ? [targetIndex, otherIndices[0]!] : []
+    const swap = mode === 0 ? [] : [targetIndex, otherIndices[mode - 1]!]
     if (swap.length) {
       const [a, b] = swap as [number, number]
       ;[assigned[a], assigned[b]] = [assigned[b]!, assigned[a]!]
@@ -193,10 +193,9 @@ function narrativeAnswers(positions: ReadingPosition[], spread: 'temporal' | 'ce
         rationale = `${purpose}. «${cardName(linked.cardId)}» matiza la lectura desde «${linked.position}»: ${reading(linked.cardId).theme}.`
       }
     } else {
-      const wrong = swap[0]!
-      const actual = positions[wrong]!
-      const misplaced = positions.find((item) => item.cardId === assigned[wrong])!
-      rationale = `En «${actual.position}» está ${cardName(actual.cardId)}; ${cardName(misplaced.cardId)} está en «${misplaced.position}». ${render(actual.role, actual.cardId)}.`
+      const focus = positions[targetIndex]!
+      const misplaced = positions.find((item) => item.cardId === assigned[targetIndex])!
+      rationale = `«${cardName(misplaced.cardId)}» está en «${misplaced.position}»; en «${focus.position}» está «${cardName(focus.cardId)}». ${render(focus.role, focus.cardId)}.`
     }
     return { label, rationale }
   })

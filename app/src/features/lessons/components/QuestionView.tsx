@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import type { Card, CardExercise } from '../data/types'
 import { AnswerFeedback } from './AnswerFeedback'
 import { AnswerList } from './AnswerList'
@@ -19,8 +20,34 @@ type QuestionViewProps = {
 export function QuestionView({
   card, cardsById, exercise, questionIndex, selectedChoice, roundLabel, onAnswer, onNext,
 }: QuestionViewProps) {
+  const layoutRef = useRef<HTMLElement>(null)
+  const verdictRef = useRef<HTMLParagraphElement>(null)
+  const previousId = useRef(exercise.id)
+
+  useEffect(() => {
+    const advanced = previousId.current !== exercise.id
+    previousId.current = exercise.id
+    const behavior = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
+    if (selectedChoice !== null) {
+      const verdict = verdictRef.current
+      if (!verdict) return
+      verdict.focus({ preventScroll: true })
+      const rect = verdict.getBoundingClientRect()
+      const feedbackBottom = verdict.closest('.answer-feedback')?.getBoundingClientRect().bottom ?? rect.bottom
+      if (rect.top < 0 || (feedbackBottom > window.innerHeight && rect.top > 24)) {
+        verdict.scrollIntoView?.({ block: 'start', behavior })
+      }
+    } else if (advanced) {
+      const layout = layoutRef.current
+      if (!layout) return
+      layout.focus({ preventScroll: true })
+      if (layout.getBoundingClientRect().top < 0) layout.scrollIntoView?.({ block: 'start', behavior })
+    }
+  }, [exercise.id, selectedChoice])
+
   return (
-    <section className="lesson-layout" aria-label="Ronda de práctica">
+    <section ref={layoutRef} tabIndex={-1} className="lesson-layout" aria-label="Ronda de práctica">
       <div className="lesson-top">
         {exercise.spread === 'single' && <CardArtwork card={card} variant="lesson" />}
         <div className="lesson-progress">
@@ -42,7 +69,7 @@ export function QuestionView({
             <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
           </details>
         )}
-        {selectedChoice !== null && <AnswerFeedback exercise={exercise} selectedChoice={selectedChoice} />}
+        {selectedChoice !== null && <AnswerFeedback exercise={exercise} selectedChoice={selectedChoice} verdictRef={verdictRef} />}
       </div>
       {selectedChoice !== null && (
         <button className="continue-button" onClick={onNext}>
