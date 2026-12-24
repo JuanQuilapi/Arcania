@@ -1,6 +1,7 @@
 import { singleScenes } from './exerciseScenes'
 import { temporalScenes, celticScenes } from './spreadScenes'
-import { cardsById, lexiconsById } from './cards/cardRegistry'
+import { cardsById, lexiconsById, reversedPracticeById } from './cards/cardRegistry'
+import { reversedSingleScenes, reversedTemporalScenes } from './reversedScenes'
 import type { CardExercise, CardReading, ExerciseFormat, Lesson, LessonDifficulty, TemporalPosition } from './types'
 
 const temporalPositions: TemporalPosition[] = ['past', 'present', 'possible-future']
@@ -49,7 +50,7 @@ function compose(input: ExerciseInput, answers: Answer[]): CardExercise {
   return {
     ...input,
     choices: [...choices.slice(rotation), ...choices.slice(0, rotation)],
-    sources: [source(input.targetCardId), ...supportingIds.map(source), ...(input.spread === 'celtic' ? [{ title: 'Las diez posiciones de la Cruz Celta — Joan Bunning', url: 'https://www.learntarot.com/chcc.htm' }] : [])],
+    sources: [source(input.targetCardId), ...supportingIds.map(source), ...(input.orientation === 'reversed' ? [{ title: 'Lecturas de cartas invertidas — Labyrinthos', url: 'https://labyrinthos.co/blogs/learn-tarot-with-labyrinthos-academy/how-to-interpret-reversed-tarot-cards' }] : []), ...(input.spread === 'celtic' ? [{ title: 'Las diez posiciones de la Cruz Celta — Joan Bunning', url: 'https://www.learntarot.com/chcc.htm' }] : [])],
   }
 }
 
@@ -264,9 +265,68 @@ function createCelticSpread(
   throw new Error(`Could not vary Celtic links for ${cardId} at position ${targetPosition}`)
 }
 
+function reversedProfile(cardId: string) {
+  const profile = reversedPracticeById[cardId]
+  if (!profile) throw new Error(`Missing reversed practice profile: ${cardId}`)
+  return profile
+}
+
+function reversedSingles(cardId: string): CardExercise[] {
+  const profile = reversedProfile(cardId)
+  const pool = [...new Set([...lexicon(cardId).contrasts, ...lexicon(cardId).companions])].filter((id) => id !== cardId)
+  return reversedSingleScenes.map((scene, index) => {
+    const alternatives = [pool[index % pool.length]!, pool[(index + 1) % pool.length]!].map((id) => {
+      const other = reversedProfile(id).answers[index]!
+      return { label: other.label, rationale: `La carta «${cardName(id)}» invertida propone otro matiz: ${other.rationale}` }
+    })
+    return compose({
+      id: `${cardId}-single-reversed-${index + 1}`, scenarioId: `single-reversed-${index + 1}`,
+      scopeId: `${cardId}-basic`, spread: 'single', targetCardId: cardId, orientation: 'reversed',
+      targetPosition: 1, cards: [{ position: 1, cardId, orientation: 'reversed' }], linkedPositions: [],
+      context: `${scene.context} En la lectura aparece la carta «${cardName(cardId)}» invertida.`,
+      question: scene.question, format: scene.format,
+    }, [profile.answers[index]!, ...alternatives])
+  })
+}
+
+function reversedTemporal(cardId: string, target: TemporalPosition): CardExercise[] {
+  const profile = reversedProfile(cardId)
+  return reversedTemporalScenes[target].map((scene, index) => {
+    const cards = temporalCards(cardId, index, target).map((card) => card.cardId === cardId ? { ...card, orientation: 'reversed' as const } : card)
+    const targetIndex = temporalPositions.indexOf(target)
+    const ids = cards.map((card) => card.cardId)
+    const others = ids.map((_, i) => i).filter((i) => i !== targetIndex)
+    const render = (role: number, id: string) => {
+      const value = id === cardId ? profile : reading(id)
+      return role === 0 ? `Lo vivido indica que ${value.past}` : role === 1 ? `Hoy, ${value.present}` : `Más adelante, ${value.future}`
+    }
+    const answers = [0, 1, 2].map((mode) => {
+      const assigned = [...ids]
+      if (mode > 0) {
+        const other = others[mode - 1]!
+        ;[assigned[targetIndex], assigned[other]] = [assigned[other]!, assigned[targetIndex]!]
+      }
+      const clauses = assigned.map((id, role) => render(role, id))
+      const label = `${clauses[0]}; ${lowerFirst(clauses[1]!)}. ${clauses[2]}.`
+      const misplaced = ids.indexOf(assigned[targetIndex]!)
+      const rationale = mode === 0
+        ? `En «${positionNames[target]}», la carta «${cardName(cardId)}» invertida señala que ${profile[target === 'past' ? 'past' : target === 'present' ? 'present' : 'future']}. Las otras cartas aportan contexto, no sustituyen esa posición.`
+        : `«${cardName(assigned[targetIndex]!)}» está en «${positionNames[temporalPositions[misplaced]!]}»; la carta «${cardName(cardId)}» invertida está en «${positionNames[target]}». ${render(targetIndex, cardId)}.`
+      return { label, rationale }
+    })
+    return compose({
+      id: `${cardId}-temporal-${target}-reversed-${index + 1}`, scenarioId: `${target}-reversed-${index + 1}`,
+      scopeId: `${cardId}-intermediate`, spread: 'temporal', targetCardId: cardId, orientation: 'reversed',
+      targetPosition: target, cards, linkedPositions: others.map((i) => i + 1),
+      context: `${scene.context} En «${positionNames[target]}» aparece la carta «${cardName(cardId)}» invertida.`,
+      question: scene.question, format: scene.format,
+    }, answers)
+  })
+}
+
 export function getLessonExerciseBank(cardId: string, difficulty: LessonDifficulty): CardExercise[] {
-  if (difficulty === 'basic') return getSingleCardExercises(cardId)
-  if (difficulty === 'intermediate') return temporalPositions.flatMap((position) => getTemporalExercises(cardId, position))
+  if (difficulty === 'basic') return [...getSingleCardExercises(cardId), ...reversedSingles(cardId)]
+  if (difficulty === 'intermediate') return temporalPositions.flatMap((position) => [...getTemporalExercises(cardId, position), ...reversedTemporal(cardId, position)])
   return Array.from({ length: 10 }, (_, index) => index + 1).flatMap((position) => getCelticExercises(cardId, position))
 }
 

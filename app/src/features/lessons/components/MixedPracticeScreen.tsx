@@ -1,6 +1,7 @@
 import { GrimoirePage } from '../../../shared/components/GrimoirePage'
 import { SiteHeader } from '../../../shared/components/SiteHeader'
 import type { Card, Lesson } from '../data/types'
+import { questionsPerRound } from '../domain/practiceRules'
 import type { PracticeRoundResult, PracticeState } from '../domain/smartPractice'
 import { usePracticeSession, type RoundInput } from '../usePracticeSession'
 import { QuestionView } from './QuestionView'
@@ -41,7 +42,7 @@ export function MixedPracticeScreen({ studied, cardsById, practiceState, onRecor
               <section className="completion-card">
                 <p className="eyebrow">Práctica libre</p>
                 <h1>Resultado de la ronda</h1>
-                <p className="completion-score"><strong>{session.answers.filter((item) => item.correct).length} de 5</strong> correctas</p>
+                <p className="completion-score"><strong>{session.answers.filter((item) => item.correct).length} de {questionsPerRound}</strong> correctas</p>
                 <p>Tus estrellas y niveles se conservan.</p>
                 <button className="primary-button" onClick={() => startMixed(studied)}>Nueva ronda</button>
                 <button className="text-button" onClick={onBack}>Volver al grimorio</button>

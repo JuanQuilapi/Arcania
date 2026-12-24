@@ -1,4 +1,4 @@
-import type { Card, CardSymbol } from '../data/types'
+import type { Card, CardOrientation, CardSymbol } from '../data/types'
 import { getSymbolId } from '../domain/observation'
 import { InteractiveTarotCard } from './InteractiveTarotCard'
 import { SymbolSheet } from './SymbolSheet'
@@ -6,6 +6,7 @@ import '../observe.css'
 
 type ObserveViewProps = {
   card: Card
+  orientation: CardOrientation
   symbols: CardSymbol[]
   explored: string[]
   selected: CardSymbol | null
@@ -14,9 +15,13 @@ type ObserveViewProps = {
   onContinue: () => void
 }
 
-export function ObserveView({ card, symbols, explored, selected, onSelect, onClose, onContinue }: ObserveViewProps) {
-  const positioned = symbols.filter((symbol) => symbol.position)
-  const unpositioned = symbols.filter((symbol) => !symbol.position)
+export function ObserveView({ card, orientation, symbols, explored, selected, onSelect, onClose, onContinue }: ObserveViewProps) {
+  const displayedSymbols = symbols.map((symbol) => orientation === 'reversed' && symbol.reversedMeaning
+    ? { ...symbol, meaning: symbol.reversedMeaning, additionalInfo: undefined } : symbol)
+  const displayedSelection = selected && orientation === 'reversed' && selected.reversedMeaning
+    ? { ...selected, meaning: selected.reversedMeaning, additionalInfo: undefined } : selected
+  const positioned = displayedSymbols.filter((symbol) => symbol.position)
+  const unpositioned = displayedSymbols.filter((symbol) => !symbol.position)
   const exploredCount = symbols.filter((symbol) => explored.includes(getSymbolId(symbol))).length
   const allExplored = symbols.length > 0 && exploredCount === symbols.length
 
@@ -29,6 +34,7 @@ export function ObserveView({ card, symbols, explored, selected, onSelect, onClo
       <figure className="card-detail-artwork observe-artwork">
         <InteractiveTarotCard
           card={card}
+          orientation={orientation}
           symbols={positioned}
           explored={explored}
           selectedId={selected ? getSymbolId(selected) : null}
@@ -48,7 +54,7 @@ export function ObserveView({ card, symbols, explored, selected, onSelect, onClo
             const visited = explored.includes(getSymbolId(symbol))
             return (
               <li key={getSymbolId(symbol)}>
-                <button type="button" className="observe-list-button" aria-label={`Consultar ${symbol.symbol}${visited ? ', explorado' : ''}`} aria-haspopup="dialog" onClick={() => onSelect(symbol)}>
+                <button type="button" className="observe-list-button" aria-label={`Consultar ${symbol.symbol}${orientation === 'reversed' ? ', carta invertida' : ''}${visited ? ', explorado' : ''}`} aria-haspopup="dialog" onClick={() => onSelect(symbol)}>
                   <strong>{symbol.symbol}</strong>
                   <span aria-hidden="true">{visited ? '✓' : '›'}</span>
                 </button>
@@ -80,7 +86,7 @@ export function ObserveView({ card, symbols, explored, selected, onSelect, onClo
         Continuar <span aria-hidden="true">›</span>
       </button>
 
-      {selected && <SymbolSheet symbol={selected} onClose={onClose} />}
+      {displayedSelection && <SymbolSheet symbol={displayedSelection} onClose={onClose} />}
     </div>
   )
 }

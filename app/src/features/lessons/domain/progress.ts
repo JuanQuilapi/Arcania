@@ -7,13 +7,8 @@ export function getLessonStatus(
   lessonId: string,
   completedLessonIds: readonly string[],
 ): LessonUnlockStatus {
-  const index = lessons.findIndex((lesson) => lesson.id === lessonId)
-  if (index === -1) return 'locked'
-  if (completedLessonIds.includes(lessonId)) return 'completed'
-  if (index === 0) return 'available'
-
-  const previousLesson = lessons[index - 1]
-  return previousLesson && completedLessonIds.includes(previousLesson.id) ? 'available' : 'locked'
+  if (!lessons.some((lesson) => lesson.id === lessonId)) return 'locked'
+  return completedLessonIds.includes(lessonId) ? 'completed' : 'available'
 }
 
 export function getCardLessonStatus(
@@ -21,16 +16,7 @@ export function getCardLessonStatus(
   lessonId: string,
   completedLessonIds: readonly string[],
 ): LessonUnlockStatus {
-  const lesson = lessons.find((item) => item.id === lessonId)
-  if (!lesson) return 'locked'
-  if (completedLessonIds.includes(lessonId)) return 'completed'
-
-  const cardLessons = lessons.filter((item) => item.cardId === lesson.cardId)
-  const index = cardLessons.findIndex((item) => item.id === lessonId)
-  if (index <= 0) return 'available'
-
-  const previousLesson = cardLessons[index - 1]
-  return previousLesson && completedLessonIds.includes(previousLesson.id) ? 'available' : 'locked'
+  return getLessonStatus(lessons, lessonId, completedLessonIds)
 }
 
 export function getNextLesson(lessons: Lesson[], lessonId: string): Lesson | null {

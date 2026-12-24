@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { getLessonExerciseBank } from './data/exerciseBank'
 import type { CardExercise, Lesson } from './data/types'
+import { questionsPerRound } from './domain/practiceRules'
 import { planMixedLessons, selectMixedExercises } from './domain/mixedPractice'
 import {
   selectPracticeExercises, type PracticeAnswer, type PracticeRoundResult,
@@ -39,7 +40,7 @@ export function usePracticeSession(state: PracticeState, onRecord: (round: Round
   const recorded = useRef(false)
 
   const start = (exercises: CardExercise[], scopeId: string, type: PracticeRoundType) => {
-    if (exercises.length !== 5) return false
+    if (exercises.length !== questionsPerRound) return false
     recorded.current = false
     setResult(null)
     setSession({
@@ -78,7 +79,7 @@ export function usePracticeSession(state: PracticeState, onRecord: (round: Round
 
   const next = () => {
     if (!session || session.selected === null || recorded.current) return
-    if (session.index < 4) {
+    if (session.index < questionsPerRound - 1) {
       setSession({ ...session, index: session.index + 1, selected: null })
       return
     }

@@ -157,14 +157,14 @@ describe('Major Arcana exercise banks', () => {
   it('keeps lesson metadata independent from exercise generation', () => {
     const lesson = createCardLesson('fool', 'intermediate')
     expect(lesson).not.toHaveProperty('questions')
-    expect(getLessonExerciseBank(lesson.cardId, lesson.difficulty)).toHaveLength(30)
+    expect(getLessonExerciseBank(lesson.cardId, lesson.difficulty)).toHaveLength(45)
   })
 
   it('provides five-question sampling pools through one stable lesson scope', () => {
     for (const card of cards) {
       for (const [difficulty, expectedCount, spread] of [
-        ['basic', 15, 'single'],
-        ['intermediate', 30, 'temporal'],
+        ['basic', 20, 'single'],
+        ['intermediate', 45, 'temporal'],
         ['advanced', 40, 'celtic'],
       ] as const) {
         const lesson = createCardLesson(card.id, difficulty)
@@ -181,7 +181,7 @@ describe('Major Arcana exercise banks', () => {
       const exercises = (['basic', 'intermediate', 'advanced'] as const)
         .flatMap((difficulty) => getLessonExerciseBank(card.id, difficulty))
       const correct = exercises.map((exercise) => exercise.choices.find((choice) => choice.correct)?.label)
-      expect(new Set(correct).size).toBe(85)
+      expect(new Set(correct).size).toBe(105)
     }
   })
 
@@ -249,22 +249,22 @@ describe('Major Arcana exercise banks', () => {
     expect(celtic.linkedPositions).toEqual([1, 6])
   })
 
-  it('supports practice and two disjoint qualifying rounds for every lesson', () => {
+  it('supports practice and one qualifying round for every lesson', () => {
     for (const card of cards) {
       for (const difficulty of ['basic', 'intermediate', 'advanced'] as const) {
         const scopeId = `${card.id}-${difficulty}`
         const exercises = getLessonExerciseBank(card.id, difficulty)
         let state = createPracticeState()
-        for (const [index, roundType] of (['practice', 'qualification', 'qualification'] as const).entries()) {
+        for (const [index, roundType] of (['practice', 'qualification'] as const).entries()) {
           const selected = selectPracticeExercises({ exercises, state, scopeId, roundType, now: index, random: () => 0.5 })
-          expect(selected).toHaveLength(5)
+          expect(selected).toHaveLength(7)
           const result = recordPracticeRound(state, {
             roundId: `round-${index}`, scopeId, roundType, now: index,
             answers: selected.map((exercise) => ({ exerciseId: exercise.id, scenarioId: exercise.scenarioId, correct: true })),
           })
           state = result.state
         }
-        expect(state.scopes[scopeId]?.masteredAt).toBe(2)
+        expect(state.scopes[scopeId]?.masteredAt).toBe(1)
       }
     }
   })

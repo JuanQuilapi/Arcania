@@ -38,7 +38,6 @@ export function GrimoireScreen({ cards, discoveredCardIds, onDiscoverCard, onHom
   const progressPercent = cards.length > 0 ? Math.round((discoveredCount / cards.length) * 100) : 0
 
   const currentPage = pages[pageIndex] ?? []
-
   const activateCard = (card: GrimoireCardModel) => {
     if (Date.now() < suppressClickUntil.current) return
 
@@ -192,6 +191,7 @@ export function GrimoireScreen({ cards, discoveredCardIds, onDiscoverCard, onHom
         ) : (
           <p className="grimoire-empty">Aún no hay cartas en tu grimorio.</p>
         )}
+
       </section>
     </main>
   )

@@ -1,6 +1,7 @@
+import { shuffled } from './shuffle'
+import { questionsPerRound } from './practiceRules'
 import type { CardExercise, Lesson } from '../data/types'
 import type { PracticeState } from './smartPractice'
-import { getCardLessonStatus } from './progress'
 
 function exerciseScope(id: string): string | null {
   const match = /^(.*)-(single|temporal|celtic)-/.exec(id)
@@ -11,8 +12,7 @@ function exerciseScope(id: string): string | null {
 
 export function getStudiedLessons(lessons: Lesson[], completed: readonly string[], state: PracticeState): Lesson[] {
   return lessons.filter((lesson) =>
-    (completed.includes(lesson.id) || state.scopes[lesson.id]?.practiceCompleted) &&
-    getCardLessonStatus(lessons, lesson.id, completed) !== 'locked',
+    (completed.includes(lesson.id) || state.scopes[lesson.id]?.practiceCompleted),
   )
 }
 
@@ -46,7 +46,7 @@ export function planMixedLessons(
     .sort((a, b) => a.score - b.score || a.tie - b.tie)
   const cards = new Set<string>()
   return ordered.flatMap(({ lesson }) => {
-    if (cards.has(lesson.cardId) || cards.size >= 5) return []
+    if (cards.has(lesson.cardId) || cards.size >= questionsPerRound) return []
     cards.add(lesson.cardId)
     return [lesson]
   })
@@ -62,19 +62,25 @@ export function selectMixedExercises(
   const selected: CardExercise[] = []
   const ids = new Set<string>()
   const scenarios = new Set<string>()
-  while (selected.length < 5) {
+  while (selected.length < questionsPerRound) {
     let added = false
     for (const pool of pools) {
-      const index = pool.findIndex((item) => !ids.has(item.id) && !scenarios.has(item.scenarioId))
+      const available = (item: CardExercise) => !ids.has(item.id) && !scenarios.has(item.scenarioId)
+      const preferred = selected.length % 2 === 1 ? 'reversed' : 'upright'
+      const preferredIndex = pool.findIndex((item) => available(item) && (item.orientation ?? 'upright') === preferred)
+      const firstIndex = pool.findIndex(available)
+      const index = preferredIndex >= 0 && firstIndex >= 0 &&
+        priority(pool[preferredIndex]!.id, state, now) === priority(pool[firstIndex]!.id, state, now)
+        ? preferredIndex : firstIndex
       if (index < 0) continue
       const item = pool[index]!
       selected.push(item)
       ids.add(item.id)
       scenarios.add(item.scenarioId)
       added = true
-      if (selected.length === 5) break
+      if (selected.length === questionsPerRound) break
     }
     if (!added) break
   }
-  return selected
+  return shuffled(selected, random)
 }

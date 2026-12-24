@@ -2,7 +2,7 @@
 
 Arcania es un prototipo educativo en español. Sigue estos pasos para instalar las herramientas, ejecutar la aplicación y verificar el piloto localmente.
 
-El menú principal abre **Mi Grimorio**: un libro interactivo con las 22 cartas de los Arcanos Mayores, hasta doce por página. Las cartas empiezan boca abajo y se voltean al pulsarlas; una vez reveladas no vuelven al dorso, y un segundo toque abre su lección cuando existe. Puedes cambiar de página deslizando, con las flechas o con las teclas `←`/`→`.
+El menú principal abre **Mi Grimorio**: un libro interactivo con las 22 cartas de los Arcanos Mayores, doce por página. Las cartas empiezan boca abajo y se voltean al pulsarlas; una vez reveladas no vuelven al dorso, y un segundo toque abre su lección. Las estrellas de cada carta revelada aparecen en la esquina superior izquierda de la carta. Puedes cambiar de página deslizando, con las flechas o con las teclas `←`/`→`.
 
 Cada carta ofrece **Descubrir**, **Observar** y **Lección** dentro del libro abierto. Las rondas incluyen lecturas de una carta, tiradas temporales y la Cruz Celta; el contenido se desplaza verticalmente cuando es necesario.
 
@@ -76,7 +76,8 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
 - `app/src/features/lessons/`: todo el feature de lecciones (datos, lógica, hook, componentes, estilos y tests).
   - `data/cards/`: cada carta conserva sus datos, atribución, símbolos y léxico de interpretación.
   - `data/exerciseBank.ts`: compone ejercicios bajo demanda a partir de esos datos.
-  - `domain/`: reglas de desbloqueo, muestreo, dominio, repaso y práctica libre.
+  - `data/cards/<id>/lexicon.ts` y `reversedPractice.ts`: respuestas y lecturas de práctica por carta. `data/cards/<id>/reversal.ts` contiene el resumen y los significados invertidos de los símbolos.
+  - `domain/`: reglas de selección de nivel, muestreo, evaluación, repaso y práctica libre.
   - `components/`: pestañas, tiradas, retroalimentación y resultados.
   - `observe.css`: ilustración interactiva, indicadores, progreso y ventana de significado.
   - `useSmartPractice.ts`, `usePracticeSession.ts` y `useLessonProgress.ts`: estado de las rondas y progreso local.
@@ -92,11 +93,11 @@ La ficha de autoría, fuente y licencia de cada imagen se conserva en los datos 
 
 ## Estudiar y repasar
 
-1. Revela una carta y consulta **Descubrir** y **Observar**.
-2. En **Lección**, completa una práctica de cinco ejercicios. Después aprueba dos evaluaciones distintas con al menos 4 de 5 respuestas correctas cada una.
-3. Cada nivel dominado concede una estrella y habilita el siguiente nivel de esa carta. Los niveles anteriores se pueden repasar sin perder estrellas.
+1. Revela una carta y consulta **Descubrir** y **Observar**. Alterna **Al derecho** e **Invertida**: la imagen gira, pero los nombres y las características físicas de los símbolos no cambian. Sus interpretaciones sí cambian; son lecturas posibles, no predicciones.
+2. Abre la ficha de una carta revelada y elige cualquiera de sus tres niveles. No necesitas completar niveles anteriores. Cambiar de nivel durante una ronda la abandona.
+3. En **Lección**, pulsa **Practicar**. Una sesión completa habilita **Evaluación** para ese nivel. Ambas rondas tienen siete preguntas; una evaluación con al menos 6 de 7 correctas concede solo la estrella de ese nivel. Puedes repetir ambas sin perder estrellas.
 
-Cada carta tiene bancos de 15 ejercicios de una carta, 30 de tirada temporal y 40 de Cruz Celta. Las rondas seleccionan cinco ejercicios; la práctica libre combina cartas ya estudiadas y no concede estrellas ni desbloqueos. El aviso **Repaso pendiente** señala ejercicios cuya revisión corresponde; los intervalos son de 1, 3, 7, 14 y 30 días.
+Cada una de las 22 cartas tiene 20 ejercicios de una carta, 45 de tirada temporal y 40 de Cruz Celta: **2.310 ejercicios** en total. Las dos primeras modalidades incluyen casos invertidos; la Cruz Celta permanece al derecho. Las rondas mezclan el orden y evitan repetir escenarios. **Práctica libre** combina cartas estudiadas sin conceder estrellas. El aviso **Repaso pendiente** indica ejercicios que ya corresponde revisar en la práctica; los intervalos son de 1, 3, 7, 14 y 30 días.
 
 ## Escalar Observar a otras cartas
 
@@ -105,8 +106,8 @@ Cada carta tiene bancos de 15 ejercicios de una carta, 30 de tirada temporal y 4
 ### Dónde editar
 
 - [El Loco: `card.ts`](app/src/features/lessons/data/cards/fool/card.ts): ejemplo completo de símbolos con `id` y `position`.
-- Las demás cartas tienen su propio `card.ts` en `app/src/features/lessons/data/cards/<id>/`. Edita únicamente su arreglo `observe` y conserva los textos educativos existentes.
-- [Modelo `CardSymbol`](app/src/features/lessons/data/types.ts): admite `id?`, `symbol`, `meaning`, `additionalInfo?` y `position?`. `additionalInfo` es opcional y solo debe usarse si la información ya existe y corresponde al símbolo; no se debe inventar.
+- Las demás cartas tienen su propio `card.ts` en `app/src/features/lessons/data/cards/<id>/`. Conserva los nombres y textos físicos de `observe`; añade las interpretaciones invertidas correspondientes en `reversal.ts`.
+- [Modelo `CardSymbol`](app/src/features/lessons/data/types.ts): admite `id?`, `symbol`, `meaning`, `reversedMeaning?`, `additionalInfo?` y `position?`. `additionalInfo` es opcional y solo debe usarse si la información ya existe y corresponde al símbolo; no se debe inventar.
 - [Lógica de exploración](app/src/features/lessons/domain/observation.ts): si un símbolo no tiene `id`, usa el nombre existente como identificador de respaldo. Al añadir un `id`, usa un valor estable y único dentro de esa carta, por ejemplo `white-dog`; no cambies el nombre visible ni reutilices un identificador para otro símbolo.
 
 Ejemplo real de El Loco (no copies estas coordenadas a otras cartas):
@@ -126,7 +127,7 @@ Ejemplo real de El Loco (no copies estas coordenadas a otras cartas):
 2. Inspecciona visualmente esa imagen y localiza cada símbolo del arreglo `observe`. Usa las dimensiones originales y calcula `x = (pixelX / ancho) * 100` e `y = (pixelY / alto) * 100`. El origen `(0, 0)` es la esquina superior izquierda y `(100, 100)` la inferior derecha. No bases las posiciones solo en el texto ni en otras versiones de la carta.
 3. Añade `position: { x, y }` al símbolo correspondiente; no uses coordenadas en píxeles ni inventes posiciones. Si no puedes inspeccionar visualmente la imagen, deja `position` ausente e informa qué queda pendiente de revisión manual. Si solo identificas algunos símbolos, añade solo esos y deja los demás en la lista.
 4. Para zonas amplias (como un precipicio), elige un punto reconocible dentro del símbolo y registra el criterio en la entrega si hay ambigüedad. Si dos indicadores quedan demasiado cerca, revisa sus centros con la imagen real: el círculo visible es de 22 px y el área táctil de 44 × 44 px.
-5. No cambies `Descubrir`, `Lección`, las reglas de desbloqueo, el progreso global ni la experiencia (XP). El progreso de Observar cuenta los símbolos de la carta una única vez y no bloquea Continuar.
+5. No cambies las reglas de los niveles ni el progreso global para añadir coordenadas. Al invertir, los indicadores se reflejan sobre ambos ejes. El progreso de Observar cuenta los símbolos de la carta una única vez y no bloquea Continuar.
 
 ### Validación de cada nueva carta
 
@@ -148,7 +149,7 @@ No se requiere una cuenta ni un servidor para guardar el progreso. Esto **no** g
 ## Verificación manual
 
 - [ ] Revela una carta, recarga y comprueba que permanece revelada.
-- [ ] Completa una práctica y dos evaluaciones aprobadas; verifica la estrella y el siguiente nivel.
+- [ ] Elige el nivel 3 sin completar los anteriores. Practica, aprueba una evaluación con 6/7 y comprueba que solo se ilumina su estrella.
 - [ ] Repasa un nivel dominado sin perder estrellas y comprueba los avisos de repaso.
 - [ ] Tras estudiar dos cartas, inicia **Práctica libre** y verifica que no desbloquea niveles.
 - [ ] En una pantalla estrecha, revisa las posiciones de la tirada, las opciones y la retroalimentación.

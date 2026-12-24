@@ -24,7 +24,7 @@ const symbols = foolCard.observe!
 function screenFor(card: Card) {
   const currentLesson = { ...lesson, cardId: card.id }
   return <LessonsScreen card={card} lesson={currentLesson} cardsById={{ [card.id]: card }}
-    cardLessons={[{ lesson: currentLesson, unlocked: true, mastered: false }]}
+    cardLessons={[{ lesson: currentLesson, mastered: false }]}
     mastered={false} practiceState={createPracticeState()}
     onRecord={(round) => recordPracticeRound(createPracticeState(), { ...round, now: 1 })}
     onOpenLesson={() => {}} onHome={() => {}} onBackToGrimoire={() => {}} />

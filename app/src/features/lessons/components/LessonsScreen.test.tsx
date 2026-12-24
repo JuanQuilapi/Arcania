@@ -10,7 +10,7 @@ afterEach(cleanup)
 const lesson = lessons.find((item) => item.id === 'fool-basic')!
 const card = cardsById[lesson.cardId]!
 const cardLessons = lessons.filter((item) => item.cardId === card.id).map((item) => ({
-  lesson: item, unlocked: item.level === 1, mastered: false,
+  lesson: item, mastered: false,
 }))
 
 function renderLesson() {
@@ -25,13 +25,13 @@ function renderLesson() {
 }
 
 describe('LessonsScreen', () => {
-  it('supports keyboard tabs and keeps locked levels unavailable', () => {
+  it('supports keyboard tabs and independent level selection', () => {
     const { onOpenLesson } = renderLesson()
     fireEvent.keyDown(screen.getByRole('tab', { name: /descubrir/i }), { key: 'ArrowRight' })
     expect(screen.getByRole('heading', { name: /explora sus símbolos/i })).toBeTruthy()
-    expect((screen.getByRole('button', { name: /nivel 2/i }) as HTMLButtonElement).disabled).toBe(true)
+    expect((screen.getByRole('button', { name: /nivel 2/i }) as HTMLButtonElement).disabled).toBe(false)
     fireEvent.click(screen.getByRole('button', { name: /nivel 2/i }))
-    expect(onOpenLesson).not.toHaveBeenCalled()
+    expect(onOpenLesson).toHaveBeenCalledWith('fool-intermediate')
   })
 
   it('keeps navigation and attribution accessible', () => {

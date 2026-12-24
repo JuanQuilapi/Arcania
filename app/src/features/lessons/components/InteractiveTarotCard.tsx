@@ -1,18 +1,19 @@
-import type { Card, CardSymbol } from '../data/types'
+import type { Card, CardOrientation, CardSymbol } from '../data/types'
 import { getSymbolId } from '../domain/observation'
 
 type InteractiveTarotCardProps = {
   card: Card
+  orientation: CardOrientation
   symbols: CardSymbol[]
   explored: string[]
   selectedId: string | null
   onSelect: (symbol: CardSymbol) => void
 }
 
-export function InteractiveTarotCard({ card, symbols, explored, selectedId, onSelect }: InteractiveTarotCardProps) {
+export function InteractiveTarotCard({ card, orientation, symbols, explored, selectedId, onSelect }: InteractiveTarotCardProps) {
   return (
-    <div className="interactive-tarot-card">
-      <img src={card.image.localPath} alt={`${card.name}, carta del tarot`} />
+    <div className="interactive-tarot-card" data-orientation={orientation}>
+      <img src={card.image.localPath} alt={`${card.name}, carta del tarot${orientation === 'reversed' ? ', invertida' : ''}`} />
       {symbols.map((symbol) => {
         if (!symbol.position) return null
         const id = getSymbolId(symbol)
@@ -24,8 +25,11 @@ export function InteractiveTarotCard({ card, symbols, explored, selectedId, onSe
             key={id}
             type="button"
             className="observe-hotspot"
-            style={{ left: `${symbol.position.x}%`, top: `${symbol.position.y}%` }}
-            aria-label={`${symbol.symbol}${visited ? ', explorado' : ''}`}
+            style={{
+              left: `${orientation === 'reversed' ? 100 - symbol.position.x : symbol.position.x}%`,
+              top: `${orientation === 'reversed' ? 100 - symbol.position.y : symbol.position.y}%`,
+            }}
+            aria-label={`${symbol.symbol}${orientation === 'reversed' ? ', carta invertida' : ''}${visited ? ', explorado' : ''}`}
             aria-haspopup="dialog"
             aria-pressed={selected}
             data-state={selected ? 'selected' : visited ? 'explored' : 'unexplored'}
