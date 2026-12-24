@@ -59,3 +59,26 @@ export type Lesson = {
   completionCopy: string
   questions: LessonQuestion[]
 }
+
+export type ExerciseSpread = 'single' | 'temporal' | 'celtic'
+export type TemporalPosition = 'past' | 'present' | 'possible-future'
+
+export type ExerciseCard = {
+  position: TemporalPosition | number
+  cardId: string
+}
+
+export type CardExercise = {
+  id: string
+  scenarioId: string
+  scopeId: string
+  spread: ExerciseSpread
+  targetCardId: string
+  targetPosition: TemporalPosition | number
+  cards: ExerciseCard[]
+  linkedPositions: number[]
+  prompt: string
+  choices: LessonChoice[]
+  explanation: string
+  sources: LessonSource[]
+}
