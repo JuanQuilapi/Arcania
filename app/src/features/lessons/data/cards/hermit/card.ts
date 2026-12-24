@@ -10,9 +10,9 @@ export const card = createMajorArcanaCard({
     'El Ermitaño representa la búsqueda interior, la prudencia y la luz que se comparte desde la experiencia.',
   keywords: ['Introspección', 'Prudencia', 'Soledad', 'Guía'],
   observe: [
-    { symbol: 'Linterna con estrella', meaning: 'La luz interior que orienta en la oscuridad.' },
-    { symbol: 'Faro en la eminencia', meaning: 'La experiencia que sirve de referencia a otros.' },
-    { symbol: 'Manto y bastón', meaning: 'Retiro, protección y apoyo para el camino.' },
-    { symbol: 'Cumbre nevada', meaning: 'La altura que se alcanza tras la renuncia.' },
+    { id: 'star-lantern', position: { x: 14, y: 23 }, symbol: 'Linterna con estrella', meaning: 'La luz interior que orienta en la oscuridad.' },
+    { id: 'beacon-on-the-height', symbol: 'Faro en la eminencia', meaning: 'La experiencia que sirve de referencia a otros.' },
+    { id: 'cloak-and-staff', position: { x: 41, y: 55 }, symbol: 'Manto y bastón', meaning: 'Retiro, protección y apoyo para el camino.' },
+    { id: 'snowy-summit', position: { x: 66, y: 86 }, symbol: 'Cumbre nevada', meaning: 'La altura que se alcanza tras la renuncia.' },
   ],
 })

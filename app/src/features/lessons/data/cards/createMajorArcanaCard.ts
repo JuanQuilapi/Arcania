@@ -1,4 +1,4 @@
-import type { Card, ReversedCardContent } from '../types'
+import type { Card, CardSymbol, ReversedCardContent } from '../types'
 
 type MajorArcanaCardSeed = {
   id: string
@@ -8,7 +8,7 @@ type MajorArcanaCardSeed = {
   sourceUrl: string
   summary: string
   keywords: string[]
-  observe: Array<{ symbol: string; meaning: string }>
+  observe: CardSymbol[]
 }
 
 export function createMajorArcanaCard(seed: MajorArcanaCardSeed): Card {

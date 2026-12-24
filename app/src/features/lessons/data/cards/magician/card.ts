@@ -14,10 +14,10 @@ export const card: Card = {
     keywords: ['Voluntad', 'Habilidad', 'Manifestación', 'Poder'],
   },
   observe: [
-    { symbol: 'Vara alzada', meaning: 'Conecta la voluntad con lo alto y dirige la energía hacia la manifestación.' },
-    { symbol: 'Símbolos de los cuatro palos', meaning: 'Los elementos de la vida natural quedan a disposición del adepto.' },
-    { symbol: 'Lemniscata sobre la cabeza', meaning: 'Signo de vida y eternidad del espíritu que se renueva.' },
-    { symbol: 'Rosas y lirios', meaning: 'Cultivo de la aspiración y equilibrio entre deseo y pureza.' },
+    { id: 'raised-wand', position: { x: 17, y: 8 }, symbol: 'Vara alzada', meaning: 'Conecta la voluntad con lo alto y dirige la energía hacia la manifestación.' },
+    { id: 'four-suits', position: { x: 23, y: 56 }, symbol: 'Símbolos de los cuatro palos', meaning: 'Los elementos de la vida natural quedan a disposición del adepto.' },
+    { id: 'magician-lemniscate', position: { x: 45, y: 20 }, symbol: 'Lemniscata sobre la cabeza', meaning: 'Signo de vida y eternidad del espíritu que se renueva.' },
+    { id: 'roses-and-lilies', position: { x: 49, y: 77 }, symbol: 'Rosas y lirios', meaning: 'Cultivo de la aspiración y equilibrio entre deseo y pureza.' },
   ],
   image: {
     alt: 'El Mago, carta del tarot Rider-Waite-Smith ilustrada por Pamela Colman Smith',

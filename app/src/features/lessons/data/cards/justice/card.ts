@@ -10,9 +10,9 @@ export const card = createMajorArcanaCard({
     'La Justicia representa el equilibrio, la verdad y la responsabilidad de cada acto.',
   keywords: ['Equilibrio', 'Verdad', 'Responsabilidad', 'Claridad'],
   observe: [
-    { symbol: 'Balanza', meaning: 'Pesar los actos y sus consecuencias.' },
-    { symbol: 'Espada', meaning: 'Decisión firme y corte con lo que no es justo.' },
-    { symbol: 'Columnas', meaning: 'El umbral entre dos mundos que la figura custodia.' },
-    { symbol: 'Corona y manto', meaning: 'Autoridad moral que no se impone por la fuerza.' },
+    { id: 'scales', position: { x: 89, y: 56 }, symbol: 'Balanza', meaning: 'Pesar los actos y sus consecuencias.' },
+    { id: 'sword', position: { x: 16, y: 24 }, symbol: 'Espada', meaning: 'Decisión firme y corte con lo que no es justo.' },
+    { id: 'justice-columns', position: { x: 86, y: 21 }, symbol: 'Columnas', meaning: 'El umbral entre dos mundos que la figura custodia.' },
+    { id: 'crown-and-mantle', position: { x: 49, y: 29 }, symbol: 'Corona y manto', meaning: 'Autoridad moral que no se impone por la fuerza.' },
   ],
 })
