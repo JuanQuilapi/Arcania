@@ -10,9 +10,9 @@ export const card = createMajorArcanaCard({
     'La Muerte representa el cierre de una etapa y la transformación que abre paso a lo que sigue.',
   keywords: ['Cierre', 'Transformación', 'Renacimiento', 'Desapego'],
   observe: [
-    { symbol: 'Jinete con estandarte negro', meaning: 'El cambio que avanza sin detenerse.' },
-    { symbol: 'Rosa mística', meaning: 'La vida que persiste dentro de la transformación.' },
-    { symbol: 'Sol entre las columnas', meaning: 'La inmortalidad que se asoma al final del ciclo.' },
-    { symbol: 'Figuras que caen', meaning: 'Todo lo que debe dejar su lugar para que lo nuevo nazca.' },
+    { id: 'black-standard-rider', position: { x: 21, y: 28 }, symbol: 'Jinete con estandarte negro', meaning: 'El cambio que avanza sin detenerse.' },
+    { id: 'mystic-rose', position: { x: 62, y: 16 }, symbol: 'Rosa mística', meaning: 'La vida que persiste dentro de la transformación.' },
+    { id: 'sun-between-pillars', position: { x: 85, y: 41 }, symbol: 'Sol entre las columnas', meaning: 'La inmortalidad que se asoma al final del ciclo.' },
+    { id: 'fallen-figures', position: { x: 19, y: 81 }, symbol: 'Figuras que caen', meaning: 'Todo lo que debe dejar su lugar para que lo nuevo nazca.' },
   ],
 })

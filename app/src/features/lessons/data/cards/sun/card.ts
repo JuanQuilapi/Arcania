@@ -10,9 +10,9 @@ export const card = createMajorArcanaCard({
     'El Sol representa la claridad, la alegría y la confianza que brota de la sencillez.',
   keywords: ['Claridad', 'Alegría', 'Vitalidad', 'Sencillez'],
   observe: [
-    { symbol: 'Niño desnudo', meaning: 'Inocencia y sabiduría que no necesitan defensas.' },
-    { symbol: 'Caballo blanco', meaning: 'Impulso vital limpio y disponible.' },
-    { symbol: 'Estandarte rojo', meaning: 'Valor y deseo de vivir con plenitud.' },
-    { symbol: 'Girasoles', meaning: 'La orientación natural hacia la luz.' },
+    { id: 'naked-child', position: { x: 38, y: 60 }, symbol: 'Niño desnudo', meaning: 'Inocencia y sabiduría que no necesitan defensas.' },
+    { id: 'white-horse', position: { x: 61, y: 72 }, symbol: 'Caballo blanco', meaning: 'Impulso vital limpio y disponible.' },
+    { id: 'red-banner', position: { x: 83, y: 39 }, symbol: 'Estandarte rojo', meaning: 'Valor y deseo de vivir con plenitud.' },
+    { id: 'sunflowers', position: { x: 25, y: 45 }, symbol: 'Girasoles', meaning: 'La orientación natural hacia la luz.' },
   ],
 })

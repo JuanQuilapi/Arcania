@@ -10,9 +10,9 @@ export const card = createMajorArcanaCard({
     'El Colgado representa la pausa fecunda, el cambio de perspectiva y el sacrificio que abre otra mirada.',
   keywords: ['Pausa', 'Perspectiva', 'Sacrificio', 'Revelación'],
   observe: [
-    { symbol: 'Cruz Tau', meaning: 'El árbol del sacrificio que está vivo y florece.' },
-    { symbol: 'Postura invertida', meaning: 'La mirada que se transforma al cambiar de posición.' },
-    { symbol: 'Nimbo sobre la cabeza', meaning: 'Iluminación que llega en la suspensión.' },
-    { symbol: 'Cuerda y piernas cruzadas', meaning: 'Aceptación voluntaria del límite.' },
+    { id: 'tau-cross', position: { x: 21, y: 9 }, symbol: 'Cruz Tau', meaning: 'El árbol del sacrificio que está vivo y florece.' },
+    { id: 'inverted-posture', position: { x: 46, y: 56 }, symbol: 'Postura invertida', meaning: 'La mirada que se transforma al cambiar de posición.' },
+    { id: 'halo', position: { x: 57, y: 74 }, symbol: 'Nimbo sobre la cabeza', meaning: 'Iluminación que llega en la suspensión.' },
+    { id: 'rope-and-crossed-legs', position: { x: 55, y: 19 }, symbol: 'Cuerda y piernas cruzadas', meaning: 'Aceptación voluntaria del límite.' },
   ],
 })

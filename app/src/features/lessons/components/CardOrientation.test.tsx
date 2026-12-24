@@ -35,11 +35,12 @@ describe('Orientación de las cartas', () => {
   })
 
   it('updates unpositioned symbol interpretations and labels without inventing coordinates', async () => {
-    const { card, onRecord } = openCard('chariot')
+    const { card, onRecord } = openCard('hermit')
     fireEvent.click(screen.getByRole('button', { name: 'Invertida' }))
     fireEvent.click(screen.getByRole('tab', { name: /observar/i }))
-    const symbol = card.observe![0]!
-    const button = screen.getByRole('button', { name: /consultar conductor erguido, carta invertida/i })
+    const symbol = card.observe!.find((item) => item.id === 'beacon-on-the-height')!
+    expect(symbol.position).toBeUndefined()
+    const button = screen.getByRole('button', { name: /consultar faro en la eminencia, carta invertida/i })
     fireEvent.click(button)
     expect(within(screen.getByRole('dialog')).getByText(symbol.reversedMeaning!)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /cerrar significado/i }))

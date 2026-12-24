@@ -10,9 +10,9 @@ export const card = createMajorArcanaCard({
     'La Estrella representa la esperanza, la sanación y la confianza que vuelve después de la tormenta.',
   keywords: ['Esperanza', 'Sanación', 'Inspiración', 'Confianza'],
   observe: [
-    { symbol: 'Gran estrella de ocho rayos', meaning: 'La luz que guía y renueva la fe.' },
-    { symbol: 'Dos jarras de agua', meaning: 'La energía que se reparte entre lo consciente y lo profundo.' },
-    { symbol: 'Desnudez serena', meaning: 'Autenticidad y transparencia después de la crisis.' },
-    { symbol: 'Siete estrellas menores', meaning: 'Los ciclos y las promesas que acompañan la esperanza.' },
+    { id: 'eight-rayed-star', position: { x: 51, y: 17 }, symbol: 'Gran estrella de ocho rayos', meaning: 'La luz que guía y renueva la fe.' },
+    { id: 'two-pitchers', position: { x: 22, y: 58 }, symbol: 'Dos jarras de agua', meaning: 'La energía que se reparte entre lo consciente y lo profundo.' },
+    { id: 'serene-nude', position: { x: 57, y: 48 }, symbol: 'Desnudez serena', meaning: 'Autenticidad y transparencia después de la crisis.' },
+    { id: 'seven-small-stars', position: { x: 18, y: 21 }, symbol: 'Siete estrellas menores', meaning: 'Los ciclos y las promesas que acompañan la esperanza.' },
   ],
 })
