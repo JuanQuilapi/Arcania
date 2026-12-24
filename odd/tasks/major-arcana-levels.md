@@ -16,7 +16,7 @@ Authorized: lesson data, folder structure, sources, relevant tests and necessary
 All delegated direct: mapping required 4+ files; content work requires research, multiple modules and tests. Each card unit includes structure, content, registry and applicable checks. Rollback by card with its registration and tests, in reverse dependency order.
 
 - [x] T01 Review The Fool and establish reusable three-level checks
-- [ ] T02 The Magician
+- [x] T02 The Magician
 - [ ] T03 The High Priestess
 - [ ] T04 The Empress
 - [ ] T05 The Emperor
@@ -44,4 +44,5 @@ All delegated direct: mapping required 4+ files; content work requires research,
 - Branch codex/extend-info at be66ffb. Forecast: 2,500–4,000+ authored changed lines. Strategy: single-pr, size:exception explicitly approved by the user for the entire change. One PR holds T01 → T02–T22 → T23, with tests and docs alongside each change. No chain or remote operations. Use test-first development per the approved plan.
 - Record commit IDs, counts, proof, slice membership and native assessment per unit. RDD on by default; candidate consent separate.
 - Checks per unit from app/: focused = npm test -- --run src/features/lessons/data/cards; full = npm test -- --run && npm run lint && npm run build; also git diff --check. Runtime harness: App.test.tsx during full suite.
-- T01: RED missing contextual question and answer positions. GREEN focused 6/6, full 53/53, lint, build and diff check passed. Updated all 15 questions, explanatory links and app flow. Next: T02.
+- T01: RED missing contextual question and answer positions. GREEN focused 6/6, full 53/53, lint, build and diff check passed. Updated all 15 questions, explanatory links and app flow. 5662b59 (+229/-119, cumulative 348), medium under_budget; boundary be66ffb.
+- T02: RED [1] instead of [1,2,3]. GREEN focused 9/9, full 56/56, lint, build and diff check passed. Saved magician-basic opens the intermediate lesson; rollback includes card metadata, levels, registration and app tests. Next: T03.

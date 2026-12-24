@@ -81,7 +81,7 @@ describe('Menú principal', () => {
   })
 })
 
-describe('Lección del Loco', () => {
+describe('Lecciones de Arcanos mayores', () => {
   it('muestra las secciones Descubrir y Observar del Mago', () => {
     renderAt('#/grimorio')
 
@@ -99,7 +99,7 @@ describe('Lección del Loco', () => {
     expect(screen.getByText(/vara alzada/i)).toBeTruthy()
   })
 
-  it('completa una carta de un solo nivel y le otorga tres estrellas', () => {
+  it('guarda el nivel básico del Mago y desbloquea el siguiente nivel', () => {
     renderAt('#/grimorio')
 
     fireEvent.click(screen.getByRole('button', { name: /revelar el mago$/i }))
@@ -107,8 +107,9 @@ describe('Lección del Loco', () => {
     fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
     fireEvent.click(screen.getByRole('button', { name: /continuar/i }))
 
-    for (let index = 0; index < 5; index += 1) {
-      fireEvent.click(screen.getAllByRole('button', { name: /^[a-c]\./i })[0])
+    const magicianBasicCorrectIndexes = [0, 1, 2, 1, 1]
+    for (const choiceIndex of magicianBasicCorrectIndexes) {
+      fireEvent.click(screen.getAllByRole('button', { name: /^[a-c]\./i })[choiceIndex])
       fireEvent.click(screen.getByRole('button', { name: /siguiente/i }))
     }
 
@@ -120,9 +121,15 @@ describe('Lección del Loco', () => {
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /revelar el mago/i }))
     expect(
-      screen.getByRole('img', { name: /progreso de el mago: 3 de 3 estrellas/i }),
+      screen.getByRole('img', { name: /progreso de el mago: 1 de 3 estrellas/i }),
     ).toBeTruthy()
     expect(window.localStorage.getItem('arcania.lesson-progress.v1')).toContain('magician-basic')
+
+    fireEvent.click(screen.getByRole('button', { name: /abrir lección de el mago/i }))
+    fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
+    expect(screen.getByRole('heading', { name: /pon la intención en práctica/i })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /continuar/i }))
+    expect(window.location.hash).toContain('magician-intermediate')
   })
 
   it('inicia un cuestionario con la imagen de la carta como protagonista', () => {
