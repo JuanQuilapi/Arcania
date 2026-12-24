@@ -18,22 +18,6 @@ type MajorArcanaCardSeed = {
 
 const majorArcanaCardSeeds: MajorArcanaCardSeed[] = [
   {
-    id: 'hierophant',
-    name: 'El Hierofante',
-    number: 5,
-    file: '05-the-hierophant.png',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_05_The_Hierophant.png',
-    summary:
-      'El Hierofante representa la tradición, la enseñanza formal y los vínculos que ordenan la vida en comunidad.',
-    keywords: ['Tradición', 'Enseñanza', 'Fe', 'Comunidad'],
-    observe: [
-      { symbol: 'Corona triple', meaning: 'Los planos del conocimiento y la autoridad doctrinal.' },
-      { symbol: 'Llaves cruzadas', meaning: 'Acceso al conocimiento y poder de interpretar la doctrina.' },
-      { symbol: 'Signo de esoterismo', meaning: 'Distingue lo manifiesto de lo oculto en la enseñanza.' },
-      { symbol: 'Dos ministros arrodillados', meaning: 'La transmisión de la fe dentro de una jerarquía.' },
-    ],
-  },
-  {
     id: 'lovers',
     name: 'Los Enamorados',
     number: 6,

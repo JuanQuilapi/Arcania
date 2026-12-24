@@ -20,7 +20,7 @@ All delegated direct: mapping required 4+ files; content work requires research,
 - [x] T03 The High Priestess
 - [x] T04 The Empress
 - [x] T05 The Emperor
-- [ ] T06 The Hierophant
+- [x] T06 The Hierophant
 - [ ] T07 The Lovers
 - [ ] T08 The Chariot
 - [ ] T09 Strength
@@ -48,4 +48,5 @@ All delegated direct: mapping required 4+ files; content work requires research,
 - T02: RED [1] instead of [1,2,3]. GREEN focused 9/9, full 56/56, lint, build and diff check passed. Saved magician-basic opens the intermediate lesson; rollback includes card metadata, levels, registration and app tests. 9b8ec20 (+339/-91; cumulative 778; net diff 774). Medium slice_budget_reached; user disabled review before consent. Next: T03.
 - T03: RED completeness expected High Priestess levels [1,2,3], observed [1]. GREEN focused 11/11, full 58/58, lint, build and diff check passed. Added card-owned metadata and three original lessons; preserved image attribution, order and stable IDs. Bunning/Waite verified. Rollback: remove high-priestess modules and restore prior lesson/seed registration. 2e34f0e (+183/-95; 278 authored lines). Next: T04.
 - T04: RED completeness expected Empress levels [1,2,3], observed [1]. GREEN focused 12/12, full 59/59, lint, build and diff check passed. Added three original levels and extracted Empress metadata from the shared seed list. Used Bunning's card-specific page and Waite's description. Rollback: remove Empress modules and restore prior lesson/seed registration. 318c36a (+144/-87; 231 authored lines). Next: T05.
-- T05: RED completeness expected Emperor levels [1,2,3], observed [1]. A first GREEN run exposed incomplete answer-position coverage; reordered an advanced answer and reran. GREEN focused 13/13, full 60/60, lint, build and diff check passed. Added three levels, extracted card metadata and verified Bunning/Waite. Rollback: remove Emperor modules and restore prior seed/lesson. Commit/hash and authored count to be recorded in next unit. Next: T06.
+- T05: RED completeness expected Emperor levels [1,2,3], observed [1]. A first GREEN run exposed incomplete answer-position coverage; reordered an advanced answer and reran. GREEN focused 13/13, full 60/60, lint, build and diff check passed. Added three levels, extracted card metadata and verified Bunning/Waite. Rollback: remove Emperor modules and restore prior seed/lesson. 3bea13e (+140/-87; 227 authored lines). Next: T06.
+- T06: RED completeness expected Hierophant levels [1,2,3], observed [1]. First implementation check caught answer-position coverage missing two positions; diversified correct-choice placement and reran. GREEN focused 14/14, full 61/61, lint, build and diff check passed. Added original card metadata and three lessons grounded in Bunning/Waite. Rollback: remove Hierophant modules and restore its prior lesson/seed registration. Commit/hash and count to be recorded next. Next: T07.
