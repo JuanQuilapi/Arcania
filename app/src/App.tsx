@@ -81,6 +81,7 @@ function App() {
 
       return (
         <LessonsScreen
+          key={lesson.id}
           lesson={lesson}
           card={card}
           onHome={openMenu}

@@ -10,9 +10,9 @@ export function CardArtwork({ card, variant }: CardArtworkProps) {
 
   if (variant === 'welcome') {
     return (
-      <figure className="welcome-artwork">
+      <div className="welcome-artwork">
         <img src={card.image.localPath} alt={imageAlt} />
-      </figure>
+      </div>
     )
   }
 

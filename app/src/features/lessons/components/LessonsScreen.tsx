@@ -1,13 +1,12 @@
-﻿import { useEffect } from 'react'
-import { ArcaneBook } from '../../../shared/components/ArcaneBook'
-import { lessonBookPageImage } from '../../../shared/components/bookAssets'
+﻿import { useEffect, useState } from 'react'
+import { GrimoirePage } from '../../../shared/components/GrimoirePage'
 import '../../../shared/components/arcane.css'
 import { SiteHeader } from '../../../shared/components/SiteHeader'
 import type { Card, Lesson } from '../data/types'
 import { useLesson } from '../useLesson'
 import { CompletionView } from './CompletionView'
 import { QuestionView } from './QuestionView'
-import { WelcomeView } from './WelcomeView'
+import { WelcomeView, type WelcomeTab } from './WelcomeView'
 import '../lessons.css'
 import '../lesson-book.css'
 
@@ -33,10 +32,18 @@ export function LessonsScreen({
   onBackToGrimoire,
 }: LessonsScreenProps) {
   const { state, question, progress, selectedAnswerIsCorrect, begin, answer, next, home } = useLesson(lesson)
+  const [tabState, setTabState] = useState<{ lessonId: string; tab: WelcomeTab }>({
+    lessonId: lesson.id,
+    tab: 'discover',
+  })
+  const activeTab = tabState.lessonId === lesson.id ? tabState.tab : 'discover'
+  const setActiveTab = (tab: WelcomeTab) => setTabState({ lessonId: lesson.id, tab })
 
   useEffect(() => {
     if (state.status === 'complete') onComplete?.(lesson.id)
   }, [state.status, lesson.id, onComplete])
+
+  const currentStage = state.status === 'welcome' ? activeTab : 'lesson'
 
   return (
     <main className="app-shell arcane-shell lesson-shell">
@@ -46,11 +53,29 @@ export function LessonsScreen({
         onHome={onHome}
       />
 
-      <section className="lesson-stage" aria-label="LecciÃ³n de tarot">
-        <ArcaneBook className="lesson-book" backgroundSrc={lessonBookPageImage}>
+      <section className="lesson-stage" aria-label="Lección de tarot">
+        <header className="card-detail-header">
+          {card.tomeTitle && <p>Tomo · {card.tomeTitle}</p>}
+          <ol className="card-detail-stages" aria-label="Etapas de la carta">
+            {(['discover', 'observe', 'lesson'] as const).map((stage, index) => (
+              <li key={stage} aria-current={stage === currentStage ? 'step' : undefined}>
+                <span aria-hidden="true" />
+                <span className="card-detail-stage-name">{['Descubrir', 'Observar', 'Lección'][index]}</span>
+              </li>
+            ))}
+          </ol>
+        </header>
+
+        <GrimoirePage className="card-detail-book">
           <div className={`lesson-page lesson-page--${state.status}`}>
             {state.status === 'welcome' ? (
-              <WelcomeView lesson={lesson} card={card} onBegin={begin} />
+              <WelcomeView
+                lesson={lesson}
+                card={card}
+                activeTab={activeTab}
+                onTabChange={setActiveTab}
+                onBegin={begin}
+              />
             ) : state.status === 'complete' ? (
               <CompletionView
                 lesson={lesson}
@@ -75,7 +100,7 @@ export function LessonsScreen({
               />
             ) : null}
           </div>
-        </ArcaneBook>
+        </GrimoirePage>
       </section>
     </main>
   )
