@@ -40,13 +40,13 @@ describe('Menú principal', () => {
     expect(screen.queryByRole('button', { name: /ocultar/i })).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: /abrir lección de el loco/i }))
-    expect(screen.getByRole('heading', { name: /conoce al loco/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /reconoce el comienzo/i })).toBeTruthy()
   })
 
   it('abre directamente el primer nivel desde su ruta hash', () => {
     renderAt('#/lecciones/fool-basic')
 
-    expect(screen.getByRole('heading', { name: /conoce al loco/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /reconoce el comienzo/i })).toBeTruthy()
   })
 
   it('si una lección está bloqueada, vuelve al grimorio', () => {
@@ -128,7 +128,7 @@ describe('Lección del Loco', () => {
   it('inicia un cuestionario con la imagen de la carta como protagonista', () => {
     beginBasicLessonQuiz()
 
-    expect(screen.getByRole('heading', { name: /qué número asigna/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /qué tensión sugiere/i })).toBeTruthy()
     expect(screen.getByRole('img', { name: /el loco, carta del tarot/i })).toBeTruthy()
     expect(screen.getAllByRole('button', { name: /^[a-c]\./i })).toHaveLength(3)
   })
@@ -136,17 +136,20 @@ describe('Lección del Loco', () => {
   it('muestra feedback, completa el nivel y desbloquea el siguiente en el grimorio', () => {
     beginBasicLessonQuiz()
 
-    fireEvent.click(screen.getByRole('button', { name: /b\. cero/i }))
+    fireEvent.click(screen.getByRole('button', { name: /b\. la apertura al camino nuevo/i }))
     expect(screen.getByRole('status').textContent).toMatch(/correcto/i)
-    expect(screen.getByText(/titula esta carta/i)).toBeTruthy()
-    expect(screen.getByRole('link', { name: /consultar la fuente original: A\. E\. Waite, La clave pictórica del tarot, parte II/i })).toBeTruthy()
+    expect(screen.getByText(/la carta no garantiza un resultado/i)).toBeTruthy()
+    expect(screen.getByRole('link', { name: /consultar la fuente original: Joan Bunning, El Loco/i })).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: /siguiente/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^siguiente$/i }))
     expect(screen.getByText(/pregunta 2 de 5/i)).toBeTruthy()
 
+    const laterAnswerIndexes = [1, 2, 1, 2]
     for (let index = 1; index < 5; index += 1) {
-      fireEvent.click(screen.getAllByRole('button', { name: /^[a-c]\./i })[0])
-      fireEvent.click(screen.getByRole('button', { name: /siguiente/i }))
+      fireEvent.click(
+        screen.getAllByRole('button', { name: /^[a-c]\./i })[laterAnswerIndexes[index - 1]],
+      )
+      fireEvent.click(screen.getByRole('button', { name: /^siguiente$/i }))
     }
 
     expect(screen.getByText(/lección completada/i)).toBeTruthy()
@@ -154,7 +157,7 @@ describe('Lección del Loco', () => {
     expect(window.localStorage.getItem('arcania.lesson-progress.v1')).toContain('fool-basic')
 
     fireEvent.click(screen.getByRole('button', { name: /repetir lección/i }))
-    expect(screen.getByRole('heading', { name: /qué número asigna/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /qué tensión sugiere/i })).toBeTruthy()
     expect(screen.getByText(/pregunta 1 de 5/i)).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /volver al grimorio/i }))
@@ -162,6 +165,6 @@ describe('Lección del Loco', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /revelar el loco$/i }))
     fireEvent.click(screen.getByRole('button', { name: /abrir lección de el loco/i }))
-    expect(screen.getByRole('heading', { name: /descifra sus símbolos/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /sitúa su mensaje/i })).toBeTruthy()
   })
 })

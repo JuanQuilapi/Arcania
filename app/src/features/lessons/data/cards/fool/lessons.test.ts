@@ -3,6 +3,15 @@ import { foolCard } from './card'
 import { foolLessons } from './lessons'
 
 describe('Fool lesson content', () => {
+  it('moves from visible symbols to situated readings and then card combinations', () => {
+    const intermediatePrompts = foolLessons[1].questions.map((question) => question.prompt)
+    const advancedPrompts = foolLessons[2].questions.map((question) => question.prompt)
+
+    expect(intermediatePrompts.some((prompt) => /lectura|posición|pregunta/i.test(prompt))).toBe(true)
+    expect(advancedPrompts.some((prompt) => /lectura|posición|pregunta/i.test(prompt))).toBe(true)
+    expect(advancedPrompts.some((prompt) => /y el (?:Hierofante|Diablo|Ocho de Oros)|y la (?:Muerte|Justicia)/i.test(prompt))).toBe(true)
+  })
+
   it('contains fifteen sourced questions across three difficulty levels', () => {
     expect(foolLessons).toHaveLength(3)
     expect(foolLessons.map((lesson) => lesson.level)).toEqual([1, 2, 3])
@@ -31,6 +40,7 @@ describe('Fool lesson content', () => {
         expect(question.explanation).toBeTruthy()
         expect(question.source.url).toMatch(/^https:\/\//)
       }
+
     }
 
     const correctIndexes = allQuestions.map((question) =>

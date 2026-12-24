@@ -33,6 +33,24 @@ describe('Major Arcana lesson content', () => {
 
       expect(levels).toEqual([...levels].sort((a, b) => a - b))
       expect(new Set(levels).size).toBe(levels.length)
+      if (levels.length === 3) {
+        expect(levels).toEqual([1, 2, 3])
+        expect(cardLessons.map((lesson) => lesson.difficulty)).toEqual([
+          'basic',
+          'intermediate',
+          'advanced',
+        ])
+
+        for (const lesson of cardLessons) {
+          expect(
+            new Set(
+              lesson.questions.map((question) =>
+                question.choices.findIndex((choice) => choice.correct),
+              ),
+            ),
+          ).toEqual(new Set([0, 1, 2]))
+        }
+      }
     }
   })
 

@@ -1,0 +1,47 @@
+# Major Arcana — three levels
+File: odd/tasks/major-arcana-levels.md
+
+## Outcome and scope
+Only The Fool has all three levels. Expand the other 21 cards and revise weak questions, including The Fool's, so learners can interpret a reading rather than memorize lists. Baseline: 24 lessons and 120 questions. Target: 22 × 3 ordered lessons × 5 questions = 330 questions (+210).
+
+Authorized: lesson data, folder structure, sources, relevant tests and necessary integration under app/src/features/lessons and existing app flow tests. Keep saved lesson IDs, image credits, card order and unlocking behavior. No unrelated UI, persistence, remote operations or publication.
+
+## Acceptance for each card
+- Mirror fool/{card,basicLesson,intermediateLesson,advancedLesson,lessons,index}.ts and register lessons in level order. Keep the feature boundary intact.
+- Basic: connect visible RWS cues to core meaning. Intermediate: apply the meaning to a specific question and spread position. Advanced: weigh plausible readings using context, contrasts and companion cards. No guaranteed predictions.
+- Write original neutral Spanish. Each question has three distinct plausible options, one best-supported answer, an explanation of why it fits, and a relevant HTTPS source. Vary answer placement and scenarios. Check attribution and distinguish historical from contemporary interpretations.
+- Research starting points: [recognition](https://tarostarot.com/practice/meaning-match), [single-card exercises](https://learntarot.com/exer11.htm), [card pairs](https://learntarot.com/exer15.htm), [major arcana](https://www.learntarot.com/journey.htm). Verify per-card material, not just indexes.
+
+## Work units
+All delegated direct: mapping required 4+ files; content work requires research, multiple modules and tests. Each card unit includes structure, content, registry and applicable checks. Rollback by card with its registration and tests, in reverse dependency order.
+
+- [x] T01 Review The Fool and establish reusable three-level checks
+- [ ] T02 The Magician
+- [ ] T03 The High Priestess
+- [ ] T04 The Empress
+- [ ] T05 The Emperor
+- [ ] T06 The Hierophant
+- [ ] T07 The Lovers
+- [ ] T08 The Chariot
+- [ ] T09 Strength
+- [ ] T10 The Hermit
+- [ ] T11 Wheel of Fortune
+- [ ] T12 Justice
+- [ ] T13 The Hanged Man
+- [ ] T14 Death
+- [ ] T15 Temperance
+- [ ] T16 The Devil
+- [ ] T17 The Tower
+- [ ] T18 The Star
+- [ ] T19 The Moon
+- [ ] T20 The Sun
+- [ ] T21 Judgement
+- [ ] T22 The World
+- [ ] T23 Enforce catalog-wide completeness, remove obsolete scaffolding and verify navigation and saved progress
+
+## Checks and delivery
+- Follow the existing MVP test-first approach (odd/tasks/arcania-mvp.md; explicit TDD approval there was plan-scoped). For behavioral changes observe RED → GREEN → REFACTOR. Run focused tests and, from app/, npm test -- --run, npm run lint and npm run build. Check lesson progression through the app flow tests. No test:e2e script identified.
+- Branch codex/extend-info at be66ffb. Forecast: 2,500–4,000+ authored changed lines. Strategy: single-pr, size:exception explicitly approved by the user for the entire change. One PR holds T01 → T02–T22 → T23, with tests and docs alongside each change. No chain or remote operations. Use test-first development per the approved plan.
+- Record commit IDs, counts, proof, slice membership and native assessment per unit. RDD on by default; candidate consent separate.
+- Checks per unit from app/: focused = npm test -- --run src/features/lessons/data/cards; full = npm test -- --run && npm run lint && npm run build; also git diff --check. Runtime harness: App.test.tsx during full suite.
+- T01: RED missing contextual question and answer positions. GREEN focused 6/6, full 53/53, lint, build and diff check passed. Updated all 15 questions, explanatory links and app flow. Next: T02.
