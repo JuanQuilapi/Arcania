@@ -1,6 +1,6 @@
 import type { Card } from '../../types'
 
-export const empressCard: Card = {
+export const card: Card = {
   id: 'empress', name: 'La Emperatriz', number: '3', numberLabel: '3', tomeId: 'major-arcana',
   tomeTitle: 'Arcanos mayores', edition: 'Rider-Waite-Smith · 1910',
   discover: { summary: 'La Emperatriz representa el cuidado creativo, la fertilidad y la abundancia que se sostiene al nutrir la vida.', keywords: ['Creatividad', 'Cuidado', 'Abundancia', 'Naturaleza'] },

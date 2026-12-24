@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['moon', 'hermit'],
+  companions: ['moon', 'star', 'fool', 'empress', 'world', 'judgement', 'lovers', 'strength', 'chariot'],
+  facets: [
+    'reconocer con claridad lo que está presente',
+    'dejar que la vitalidad sostenga la acción',
+    'compartir confianza y apertura',
+    'ver un logro sin exagerar su alcance',
+    'recibir alegría con sencillez',
+    'hacer visible una verdad que permite avanzar',
+  ],
+  symbol: 'un niño cabalga bajo el sol frente a un muro con girasoles',
+  action: 'nombrar lo que ya está claro y disfrutarlo con sencillez',
+  tension: 'la claridad da confianza, aunque no elimina todo esfuerzo futuro',
+  reflection: '¿qué se ve con claridad sin prometer más de la cuenta?',
+  cautions: ['la confianza no elimina las condiciones difíciles', 'celebrar un avance no significa que todo esté resuelto'],
+  singleAnswers: [
+    'Reconocería lo que ya se sabe y celebraría el primer avance.',
+    'Expresaría con sencillez la alegría del vínculo sin prometer perfección.',
+    'Nombraría con claridad qué responsabilidad puede asumir.',
+    'Mostraría la idea con confianza y aceptaría observaciones concretas.',
+    'Aclararía el malentendido y conversaría con apertura.',
+    'Celebraría el progreso visible y mantendría un ritmo sostenible.',
+    'Reconocería qué se cumplió y qué aprendizaje queda por integrar.',
+    'Examinaría la propuesta con confianza y leería también sus condiciones.',
+    'Pondría en claro qué hechos ayudan a aliviar la confusión.',
+    'Compartiría honestamente qué compromiso puede ofrecer cada parte.',
+    'Usaría la claridad recién obtenida para ajustar el plan.',
+    'Disfrutaría del aprendizaje y seguiría practicando con constancia.',
+    'Elegiría con confianza después de nombrar sus prioridades.',
+    'Reconocería una mejora sin exigir que la recuperación sea lineal.',
+    'Vería con claridad qué posibilidad está abierta en esta transición.',
+  ],
+}

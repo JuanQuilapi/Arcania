@@ -1,5 +1,2 @@
-export { magicianCard } from './card'
-export { magicianBasicLesson } from './basicLesson'
-export { magicianIntermediateLesson } from './intermediateLesson'
-export { magicianAdvancedLesson } from './advancedLesson'
-export { magicianLessons } from './lessons'
+export { card } from './card'
+export { lexicon } from './lexicon'

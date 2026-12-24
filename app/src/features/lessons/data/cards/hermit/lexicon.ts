@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['lovers', 'chariot'],
+  companions: ['high-priestess', 'hanged-man', 'magician', 'hierophant', 'star', 'moon', 'judgement', 'world', 'chariot'],
+  facets: [
+    'retirarse para reflexionar con propósito',
+    'buscar una respuesta dentro de la experiencia',
+    'tomarse tiempo antes de decidir',
+    'aprender de la soledad sin aislarse',
+    'compartir orientación nacida de la experiencia',
+    'reconocer cuándo volver al encuentro',
+  ],
+  symbol: 'una lámpara ilumina el tramo cercano mientras la figura avanza sola',
+  action: 'crear un espacio de reflexión y luego compartir lo aprendido',
+  tension: 'la soledad puede aclarar una pregunta o alejar del apoyo disponible',
+  reflection: '¿qué experiencia puede orientar el siguiente paso?',
+  cautions: ['retirarse no resuelve por sí solo una conversación', 'buscar calma no requiere aislarse de toda ayuda'],
+  singleAnswers: [
+    'Buscaría un momento de reflexión y después pediría orientación concreta.',
+    'Tomaría distancia para distinguir lo que necesita de lo que espera la otra persona.',
+    'Revisaría en silencio qué experiencia previa orienta su decisión.',
+    'Trabajaría a solas un borrador y luego compartiría lo aprendido.',
+    'Pediría tiempo para reflexionar y volvería a la conversación.',
+    'Estudiaría la meta con paciencia antes de decidir cómo avanzar.',
+    'Integraría el aprendizaje de la etapa antes de iniciar otra.',
+    'Tomaría distancia para evaluar la oferta a la luz de su experiencia.',
+    'Buscaría una perspectiva confiable en vez de alimentar una sospecha.',
+    'Reflexionaría sobre su parte del compromiso y luego la comunicaría.',
+    'Se apartaría del ruido para identificar qué necesita revisar.',
+    'Practicaría en privado y buscaría mentoría cuando surja una duda.',
+    'Escucharía su criterio con calma antes de elegir una prioridad.',
+    'Se daría espacio y también aceptaría apoyo durante la recuperación.',
+    'Tomaría el tiempo necesario para comprender qué transición desea.',
+  ],
+}

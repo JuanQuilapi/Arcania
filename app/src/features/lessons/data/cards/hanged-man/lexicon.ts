@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['chariot', 'magician'],
+  companions: ['hermit', 'high-priestess', 'chariot', 'death', 'temperance', 'moon', 'star', 'world', 'fool'],
+  facets: [
+    'suspender una respuesta para mirar distinto',
+    'soltar una expectativa rígida',
+    'aceptar una pausa voluntaria',
+    'cambiar de perspectiva antes de actuar',
+    'reconocer qué sacrificio tiene sentido',
+    'distinguir espera fértil de demora impuesta',
+  ],
+  symbol: 'la figura cuelga invertida y conserva una expresión serena',
+  action: 'probar otra perspectiva antes de comprometerse',
+  tension: 'una pausa puede aclarar algo o convertirse en espera que ya no se elige',
+  reflection: '¿qué expectativa puede dejarse en suspenso?',
+  cautions: ['la espera no debe ser indefinida por obligación', 'mirar distinto no significa renunciar a toda acción'],
+  singleAnswers: [
+    'Suspendería la prisa para descubrir qué perspectiva falta.',
+    'Dejaría en pausa una expectativa y preguntaría qué necesita el vínculo.',
+    'Esperaría a comprender la responsabilidad desde otro ángulo.',
+    'Soltaría el primer enfoque para encontrar otra forma de crear.',
+    'Haría una pausa para escuchar el conflicto sin defenderse de inmediato.',
+    'Revisaría si una espera voluntaria ayuda o solo posterga la meta.',
+    'Aceptaría que el cierre requiere soltar algo que ya no puede sostener.',
+    'Dejaría reposar la propuesta antes de asumir un costo que no comprende.',
+    'Tomaría distancia y cuestionaría la interpretación nacida del temor.',
+    'Reconsideraría qué sacrificio compartido tiene sentido para el compromiso.',
+    'Miraría el plan desde el lugar de quien vive sus consecuencias.',
+    'Cambiaría de método antes de insistir en una práctica que no funciona.',
+    'Pondría en pausa una opción para reconocer qué valor está sacrificando.',
+    'Dejaría de exigir rapidez y cuidaría el ritmo real de recuperación.',
+    'Aceptaría una transición gradual sin quedar atrapada en la espera.',
+  ],
+}

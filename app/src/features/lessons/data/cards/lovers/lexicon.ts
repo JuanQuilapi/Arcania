@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['hierophant', 'hermit'],
+  companions: ['hierophant', 'empress', 'justice', 'devil', 'hermit', 'star', 'temperance', 'world', 'fool'],
+  facets: [
+    'elegir de acuerdo con los propios valores',
+    'reconocer la conexión y sus diferencias',
+    'conversar con honestidad en un vínculo',
+    'integrar deseo y responsabilidad',
+    'tomar una decisión significativa',
+    'respetar la libertad de la otra persona',
+  ],
+  symbol: 'dos figuras se encuentran bajo una presencia que ilumina la escena',
+  action: 'nombrar valores y escuchar la elección de cada persona',
+  tension: 'una conexión profunda no elimina diferencias ni asegura reciprocidad',
+  reflection: '¿qué elección refleja los valores de cada persona?',
+  cautions: ['la carta no permite decidir por otra persona', 'la armonía requiere atender a las diferencias'],
+  singleAnswers: [
+    'Elegiría con honestidad, sin confundir entusiasmo con compatibilidad.',
+    'Conversaría sobre expectativas y escucharía la decisión de la otra persona.',
+    'Compararía la responsabilidad con los valores que quiere sostener.',
+    'Conectaría dos ideas creativas y decidiría cuál expresa mejor su intención.',
+    'Buscaría un diálogo honesto en vez de imponer una reconciliación.',
+    'Aclararía qué compromisos personales acompañan la meta.',
+    'Aceptaría que el vínculo o etapa puede cambiar sin borrar lo vivido.',
+    'Evaluaría si la propuesta está alineada con lo que valora.',
+    'Preguntaría qué siente cada parte antes de interpretar la relación.',
+    'Revisaría si el compromiso se elige libremente por ambas partes.',
+    'Nombraría los valores que el plan dejó de considerar.',
+    'Elegiría con quién aprender y qué habilidades quiere practicar.',
+    'Decidiría según sus principios, no por evitar la incomodidad de elegir.',
+    'Aceptaría apoyo y mantendría sus propios límites al recuperarse.',
+    'Conversaría sobre qué forma de cambio puede elegir cada persona.',
+  ],
+}

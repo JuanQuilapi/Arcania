@@ -1,5 +1,2 @@
-export { loversCard } from './card'
-export { loversBasicLesson } from './basicLesson'
-export { loversIntermediateLesson } from './intermediateLesson'
-export { loversAdvancedLesson } from './advancedLesson'
-export { loversLessons } from './lessons'
+export { card } from './card'
+export { lexicon } from './lexicon'

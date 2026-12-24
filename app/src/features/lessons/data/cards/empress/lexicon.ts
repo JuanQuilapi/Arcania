@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['emperor', 'hermit'],
+  companions: ['high-priestess', 'emperor', 'lovers', 'strength', 'temperance', 'star', 'sun', 'world', 'fool'],
+  facets: [
+    'nutrir algo para que pueda crecer',
+    'crear condiciones fértiles y sostenibles',
+    'atender al cuerpo y a los sentidos',
+    'dar y recibir cuidado con generosidad',
+    'permitir que una idea tome forma',
+    'reconocer la abundancia sin ignorar límites',
+  ],
+  symbol: 'la figura se sienta rodeada de vegetación y lleva una corona de estrellas',
+  action: 'cuidar las condiciones que permiten sostener el crecimiento',
+  tension: 'dar cuidado puede nutrir un proyecto y también exigir límites propios',
+  reflection: '¿qué necesita atención para crecer?',
+  cautions: ['el cuidado no exige abandonar las propias necesidades', 'la abundancia no significa que todo crezca sin esfuerzo'],
+  singleAnswers: [
+    'Cuidaría las condiciones del proyecto antes de exigir resultados rápidos.',
+    'Mostraría afecto de una forma que respete las necesidades de ambas personas.',
+    'Aseguraría los recursos que hacen sostenible la responsabilidad.',
+    'Daría tiempo y atención a la idea para que tome una forma concreta.',
+    'Intentaría reparar el vínculo con escucha y cuidado, no solo con palabras.',
+    'Alimentaría la meta con constancia y descanso suficiente.',
+    'Agradecería lo que dio fruto y conservaría lo que aún merece cuidado.',
+    'Valoraría si la propuesta ofrece recursos reales para desarrollarse.',
+    'Buscaría recuperar bienestar mediante prácticas cotidianas de cuidado.',
+    'Repartiría el cuidado para que el compromiso no recaiga en una sola persona.',
+    'Reconocería qué parte del plan necesita mejores condiciones para crecer.',
+    'Aprendería haciendo y atendería al proceso además del resultado.',
+    'Consideraría qué elección nutre sus valores a largo plazo.',
+    'Se daría tiempo para restaurar energía antes de retomar la meta.',
+    'Prepararía un entorno que permita atravesar la transición con apoyo.',
+  ],
+}

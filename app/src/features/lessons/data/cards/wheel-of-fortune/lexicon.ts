@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['emperor', 'hanged-man'],
+  companions: ['fool', 'chariot', 'justice', 'hanged-man', 'tower', 'death', 'temperance', 'sun', 'world'],
+  facets: [
+    'reconocer un ciclo que está cambiando',
+    'adaptarse a un giro de circunstancias',
+    'percibir una oportunidad en movimiento',
+    'distinguir el azar de la respuesta propia',
+    'revisar qué patrón se repite',
+    'actuar cuando el contexto ofrece una apertura',
+  ],
+  symbol: 'una rueda gira rodeada de figuras que permanecen en movimiento',
+  action: 'identificar qué cambió y responder a la parte que puede elegir',
+  tension: 'un giro puede traer oportunidades y desafíos sin prometer un resultado favorable',
+  reflection: '¿qué patrón cambia y qué decisión sigue en sus manos?',
+  cautions: ['el cambio no asegura buena fortuna', 'un ciclo no elimina la capacidad de responder'],
+  singleAnswers: [
+    'Reconocería el cambio y buscaría qué respuesta está todavía en sus manos.',
+    'Observaría cómo el ciclo del vínculo cambia sin darlo por terminado.',
+    'Revisaría qué circunstancia nueva modifica la responsabilidad.',
+    'Aprovecharía la apertura del momento para probar una idea.',
+    'Notaría qué patrón se repite antes de repetir la reacción.',
+    'Ajustaría la meta a las condiciones que están cambiando.',
+    'Aceptaría que una etapa cumple su ciclo y prepararía la siguiente.',
+    'Tomaría el giro como oportunidad para indagar, no como garantía.',
+    'Reconocería la incertidumbre y esperaría información verificable.',
+    'Revisaría cómo el cambio afecta el compromiso de ambas partes.',
+    'Identificaría el patrón que hizo girar el plan en la misma dirección.',
+    'Aprovecharía el momento para avanzar en el aprendizaje.',
+    'Consideraría qué parte de la elección depende de circunstancias cambiantes.',
+    'Aceptaría un ritmo gradual y ajustaría el plan de recuperación.',
+    'Se prepararía para el cambio sin asumir que el desenlace está escrito.',
+  ],
+}

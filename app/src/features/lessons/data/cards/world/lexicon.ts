@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['fool', 'hermit'],
+  companions: ['fool', 'magician', 'death', 'judgement', 'sun', 'temperance', 'hermit', 'lovers', 'wheel-of-fortune'],
+  facets: [
+    'integrar aprendizajes de una etapa',
+    'reconocer un logro con perspectiva',
+    'cerrar un ciclo de forma satisfactoria',
+    'compartir una experiencia ya comprendida',
+    'sentir pertenencia a un conjunto más amplio',
+    'prepararse para un comienzo nuevo después del cierre',
+  ],
+  symbol: 'una figura danza dentro de una corona rodeada por cuatro seres',
+  action: 'reunir lo aprendido, celebrar el cierre y prepararse para otro ciclo',
+  tension: 'completar una etapa permite avanzar, pero no significa que ya no quede nada por aprender',
+  reflection: '¿qué aprendizaje puede llevarse al siguiente ciclo?',
+  cautions: ['un logro no elimina todo trabajo futuro', 'cerrar bien no significa aferrarse a lo que ya terminó'],
+  singleAnswers: [
+    'Integraría lo aprendido y cerraría el proyecto con una visión amplia.',
+    'Reconocería lo que el vínculo ha completado y qué puede continuar.',
+    'Reuniría los aprendizajes antes de asumir la siguiente responsabilidad.',
+    'Concluiría una etapa creativa y compartiría lo que llegó a realizar.',
+    'Buscaría cerrar el desacuerdo con una comprensión más completa.',
+    'Celebraría lo alcanzado y diseñaría una meta para el siguiente ciclo.',
+    'Reconocería el ciclo completo y abriría espacio para el siguiente.',
+    'Evaluaría la propuesta dentro del recorrido que ya ha completado.',
+    'Integraría las señales observadas antes de cerrar una interpretación.',
+    'Concluiría el compromiso de forma clara y equitativa.',
+    'Tomaría el logro del plan como cierre y punto de partida.',
+    'Integraría las habilidades practicadas y compartiría su experiencia.',
+    'Consideraría el conjunto de sus valores antes de completar la decisión.',
+    'Reconocería el avance sin exigir que ya no quede nada por cuidar.',
+    'Cerraría el ciclo con gratitud y disponibilidad para aprender otra vez.',
+  ],
+}

@@ -1,5 +1,2 @@
-export { highPriestessCard } from './card'
-export { highPriestessBasicLesson } from './basicLesson'
-export { highPriestessIntermediateLesson } from './intermediateLesson'
-export { highPriestessAdvancedLesson } from './advancedLesson'
-export { highPriestessLessons } from './lessons'
+export { card } from './card'
+export { lexicon } from './lexicon'

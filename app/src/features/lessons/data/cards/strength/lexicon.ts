@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['chariot', 'emperor'],
+  companions: ['chariot', 'temperance', 'hermit', 'devil', 'empress', 'hanged-man', 'star', 'moon', 'emperor'],
+  facets: [
+    'responder con paciencia y compasión',
+    'integrar los impulsos en lugar de reprimirlos',
+    'sostener la valentía sin agresión',
+    'regular una reacción con cuidado',
+    'confiar en una fuerza serena',
+    'poner límites sin recurrir a la violencia',
+  ],
+  symbol: 'una figura acompaña al león con calma y lleva un signo de continuidad',
+  action: 'regular la respuesta con firmeza amable y límites',
+  tension: 'la paciencia puede dar espacio al diálogo, pero no exige tolerar daño',
+  reflection: '¿cómo responder con firmeza sin imponer?',
+  cautions: ['la compasión no obliga a aceptar maltrato', 'la serenidad no equivale a callar una necesidad'],
+  singleAnswers: [
+    'Respondería con valentía serena y pondría un límite concreto.',
+    'Escucharía con compasión sin ocultar una necesidad importante.',
+    'Regularía la reacción antes de asumir una responsabilidad compleja.',
+    'Daría tiempo al proceso creativo sin abandonar la constancia.',
+    'Sostendría el desacuerdo con calma y protegería un límite necesario.',
+    'Mantendría el esfuerzo sin tratar el cansancio como debilidad.',
+    'Aceptaría la emoción del cierre y buscaría responder con serenidad.',
+    'Evaluaría la propuesta sin dejarse llevar por la presión del momento.',
+    'Atendería al temor con compasión y comprobaría los hechos.',
+    'Afrontaría una conversación difícil con paciencia y claridad.',
+    'Aceptaría que revisar el plan requiere valor, no dureza.',
+    'Practicaría con paciencia hasta ganar confianza en la habilidad.',
+    'Sostendría sus valores aunque la elección sea incómoda.',
+    'Se daría apoyo y tiempo sin confundir paciencia con pasividad.',
+    'Atravesaría el cambio con valentía y cuidado personal.',
+  ],
+}

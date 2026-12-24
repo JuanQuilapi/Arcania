@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['emperor', 'hermit'],
+  companions: ['magician', 'high-priestess', 'empress', 'lovers', 'chariot', 'wheel-of-fortune', 'death', 'judgement', 'world'],
+  facets: [
+    'abrirse a una experiencia nueva',
+    'avanzar con confianza sin conocer todo el camino',
+    'probar una posibilidad antes de dominarla',
+    'recibir lo inesperado con curiosidad',
+    'dar un primer paso con atención',
+    'aprender mientras se recorre el camino',
+  ],
+  symbol: 'la figura mira hacia arriba mientras se acerca al borde',
+  action: 'dar un paso pequeño y observar sus condiciones',
+  tension: 'la confianza puede acercar a una experiencia y también dejar riesgos fuera de vista',
+  reflection: '¿qué conviene mirar antes de avanzar?',
+  cautions: ['el entusiasmo no vuelve seguro cualquier paso', 'empezar no significa renunciar al criterio'],
+  singleAnswers: [
+    'Probaría una posibilidad nueva y revisaría el terreno antes de comprometerse.',
+    'Mantendría la curiosidad, pero dejaría espacio para hablar de los límites del vínculo.',
+    'Exploraría la responsabilidad paso a paso, sin fingir que ya domina todo.',
+    'Daría lugar al ensayo creativo y observaría qué aprende al probarlo.',
+    'Escucharía el desacuerdo como parte de una experiencia todavía abierta.',
+    'Empezaría con una meta concreta y aprendería durante el recorrido.',
+    'Reconocería que cerrar una etapa puede abrir una experiencia distinta.',
+    'Recibiría la propuesta con curiosidad antes de dar una respuesta definitiva.',
+    'Separaría una impresión inicial de los hechos que aún necesita conocer.',
+    'Probaría una forma nueva de colaborar sin dar por resuelto el compromiso.',
+    'Preguntaría qué supuesto dejó de servir antes de volver a empezar.',
+    'Aprendería la habilidad practicando, no esperando sentirse experto.',
+    'Exploraría una prioridad nueva sin negar lo que deja en segundo plano.',
+    'Se permitiría volver a intentar, tomando en cuenta lo aprendido.',
+    'Consideraría el cambio como posibilidad, no como promesa de éxito.',
+  ],
+}

@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['fool', 'lovers'],
+  companions: ['fool', 'lovers', 'emperor', 'justice', 'hermit', 'hanged-man', 'judgement', 'world', 'magician'],
+  facets: [
+    'aprender dentro de una tradición compartida',
+    'buscar guía en una comunidad',
+    'transmitir conocimientos y valores',
+    'revisar qué normas se aceptan',
+    'crear un acuerdo con sentido común',
+    'contrastar la costumbre con la propia experiencia',
+  ],
+  symbol: 'una figura enseña entre dos pilares ante dos personas que escuchan',
+  action: 'preguntar qué aprendizaje o acuerdo compartido resulta útil',
+  tension: 'una tradición puede ofrecer apoyo y también limitar preguntas necesarias',
+  reflection: '¿qué norma merece conservarse y cuál revisar?',
+  cautions: ['la costumbre no es automáticamente justa', 'seguir una guía no elimina el juicio personal'],
+  singleAnswers: [
+    'Buscaría orientación en alguien con experiencia y contrastaría sus consejos.',
+    'Conversaría sobre qué valores compartidos dan forma al vínculo.',
+    'Consultaría las normas del grupo antes de aceptar la responsabilidad.',
+    'Aprendería una técnica probada y luego la adaptaría a la idea.',
+    'Recurriría a un acuerdo común sin asumir que todos lo viven igual.',
+    'Seguiría una práctica constante que pueda sostener junto a otras personas.',
+    'Reconocería qué tradición termina con esta etapa y qué aprendizaje queda.',
+    'Preguntaría qué expectativas y acuerdos incluye la propuesta.',
+    'Buscaría una perspectiva confiable para comprender mejor los hechos.',
+    'Definiría un compromiso compartido a partir de valores conversados.',
+    'Revisaría qué regla heredada ya no responde al problema actual.',
+    'Aprendería con una guía y pondría en práctica lo recibido.',
+    'Elegiría según sus valores, no solo para cumplir con la expectativa del grupo.',
+    'Aceptaría apoyo comunitario sin delegar su propio cuidado.',
+    'Usaría un acuerdo como punto de partida para una etapa distinta.',
+  ],
+}

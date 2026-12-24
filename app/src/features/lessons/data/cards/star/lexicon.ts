@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['moon', 'tower'],
+  companions: ['moon', 'tower', 'sun', 'temperance', 'hermit', 'high-priestess', 'world', 'judgement', 'empress'],
+  facets: [
+    'recuperar esperanza después de una dificultad',
+    'recibir inspiración con serenidad',
+    'compartir recursos con generosidad',
+    'confiar en una posibilidad mientras se actúa',
+    'dar espacio a la renovación',
+    'orientarse hacia un propósito que inspira',
+  ],
+  symbol: 'una figura vierte agua en tierra y bajo un cielo abierto',
+  action: 'recuperar confianza y dar un paso posible hacia la renovación',
+  tension: 'la esperanza inspira, pero no garantiza la respuesta del entorno',
+  reflection: '¿qué posibilidad puede cuidar sin darla por segura?',
+  cautions: ['tener esperanza no significa negar una dificultad', 'un deseo valioso también necesita acciones posibles'],
+  singleAnswers: [
+    'Recuperaría confianza con un paso pequeño y concreto.',
+    'Compartiría lo que siente sin exigir que la otra persona responda igual.',
+    'Mantendría una visión esperanzadora y definiría cómo sostener la tarea.',
+    'Daría aire a la idea y probaría una posibilidad que la inspire.',
+    'Ofrecería una conversación generosa sin prometer reconciliación.',
+    'Recuperaría motivación y convertiría la meta en pasos alcanzables.',
+    'Reconocería la promesa de renovación que puede nacer tras el cierre.',
+    'Consideraría la oferta con apertura, sin confundir potencial con certeza.',
+    'Buscaría serenidad y esperanza mientras verifica sus impresiones.',
+    'Aportaría generosidad al compromiso sin abandonar su propio bienestar.',
+    'Imaginaría una alternativa posible después de reconocer el obstáculo.',
+    'Encontraría inspiración en el aprendizaje y seguiría practicando.',
+    'Elegiría lo que inspira confianza sin ignorar las consecuencias.',
+    'Recuperaría esperanza con hábitos de cuidado que pueda sostener.',
+    'Se abriría a una renovación sin exigir un cambio inmediato.',
+  ],
+}

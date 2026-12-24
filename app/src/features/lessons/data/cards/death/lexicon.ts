@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['tower', 'world'],
+  companions: ['tower', 'fool', 'judgement', 'world', 'temperance', 'hermit', 'wheel-of-fortune', 'sun', 'empress'],
+  facets: [
+    'cerrar una forma que ya cumplió su función',
+    'dejar ir lo que impide el cambio',
+    'atravesar una transformación real',
+    'despejar espacio para una etapa distinta',
+    'aceptar el final simbólico de una rutina',
+    'elegir qué aprendizaje conservar',
+  ],
+  symbol: 'un estandarte avanza mientras el sol aparece entre dos columnas',
+  action: 'nombrar qué termina y qué aprendizaje puede continuar',
+  tension: 'cerrar una etapa permite cambiar, pero no dicta qué debe abandonarse',
+  reflection: '¿qué ya cumplió su función y qué permanece?',
+  cautions: ['la carta no predice una muerte literal', 'el cambio no elimina el duelo ni sus matices'],
+  singleAnswers: [
+    'Nombraría qué etapa concluye y qué aprendizaje conserva para el paso siguiente.',
+    'Aceptaría que un vínculo puede cambiar de forma y hablaría de ese cierre.',
+    'Dejaría una obligación que ya cumplió su función y aclararía sus efectos.',
+    'Retiraría una idea agotada para abrir espacio a otra forma de crear.',
+    'Reconocería el final de una dinámica antes de construir un nuevo acuerdo.',
+    'Cambiaría un hábito que ya no ayuda a sostener la meta.',
+    'Cerraría la etapa con respeto y conservaría lo aprendido.',
+    'Preguntaría qué aspecto de la oferta exige dejar atrás.',
+    'Soltaría una interpretación antigua y revisaría lo que muestran los hechos.',
+    'Reformularía el compromiso si la forma anterior ya no es viable.',
+    'Eliminaría una parte del plan que ya no cumple su función.',
+    'Dejaría un método ineficaz y aprendería una práctica nueva.',
+    'Aceptaría que elegir una prioridad implica dejar otra en segundo plano.',
+    'Dejaría atrás una exigencia que dificulta recuperarse.',
+    'Despediría una etapa simbólica y prepararía espacio para lo nuevo.',
+  ],
+}

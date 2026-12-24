@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cards } from './cardRegistry'
+import { cards, lexiconsById } from './cardRegistry'
 import { createPracticeState, recordPracticeRound, selectPracticeExercises } from '../../domain/smartPractice'
 import {
   createCardLesson,
@@ -37,6 +37,15 @@ function cardNameFor(cardId: string) {
 
 describe('Major Arcana exercise banks', () => {
   const cardIds = new Set(cards.map((card) => card.id))
+
+  it('registers card-owned learning content and links sources by the printed number', () => {
+    expect(Object.keys(lexiconsById).sort()).toEqual([...cardIds].sort())
+    for (const card of cards) {
+      expect(lexiconsById[card.id]?.singleAnswers).toHaveLength(15)
+      const source = getSingleCardExercises(card.id)[0]!.sources[0]!
+      expect(source.url).toBe(`https://www.learntarot.com/maj${card.number.padStart(2, '0')}.htm`)
+    }
+  })
 
   it('composes 15 unique single-card exercises per Major', () => {
     for (const card of cards) {

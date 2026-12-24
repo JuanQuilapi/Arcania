@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['sun', 'justice'],
+  companions: ['high-priestess', 'star', 'sun', 'devil', 'hermit', 'hanged-man', 'judgement', 'fool', 'strength'],
+  facets: [
+    'explorar temores que deforman la percepción',
+    'imaginar sin confundir imágenes con hechos',
+    'aceptar que la información está incompleta',
+    'escuchar emociones que necesitan ser nombradas',
+    'avanzar con cuidado en un terreno incierto',
+    'verificar una impresión antes de creerla',
+  ],
+  symbol: 'un sendero atraviesa entre torres mientras un perro y un lobo miran la luna',
+  action: 'nombrar el temor y comprobar la información disponible',
+  tension: 'la imaginación puede revelar emociones o amplificar una sospecha',
+  reflection: '¿qué sabes y qué estás imaginando?',
+  cautions: ['una impresión no demuestra engaño o peligro', 'la incertidumbre merece cuidado, no una conclusión precipitada'],
+  singleAnswers: [
+    'Nombraría el temor y comprobaría qué información falta.',
+    'Reconocería la inquietud sin atribuir engaño a la otra persona.',
+    'Aclararía la incertidumbre antes de aceptar la responsabilidad.',
+    'Exploraría la imagen que inspira la idea sin confundirla con un plan.',
+    'Preguntaría qué se sabe en realidad antes de responder al malentendido.',
+    'Distinguiría una preocupación de una razón concreta para detener la meta.',
+    'Aceptaría la ambivalencia que acompaña el cierre de una etapa.',
+    'No decidiría hasta comprender qué parte de la propuesta permanece oculta.',
+    'Tomaría una sospecha como pregunta y buscaría hechos verificables.',
+    'Conversaría sobre el temor que complica sostener el compromiso.',
+    'Revisaría qué expectativa confusa está desviando el plan.',
+    'Continuaría aprendiendo aunque no comprenda todavía cada resultado.',
+    'Separaría el temor a elegir de los valores que quiere seguir.',
+    'Escucharía la emoción sin exigir que desaparezca de inmediato.',
+    'Avanzaría con cautela y comprobaría las condiciones del cambio.',
+  ],
+}

@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['empress', 'fool'],
+  companions: ['empress', 'hierophant', 'justice', 'chariot', 'strength', 'devil', 'tower', 'world', 'fool'],
+  facets: [
+    'definir responsabilidades y límites',
+    'organizar recursos con criterio',
+    'crear una estructura que sostenga el trabajo',
+    'asumir autoridad con responsabilidad',
+    'establecer reglas comprensibles',
+    'revisar si el orden sirve a las personas',
+  ],
+  symbol: 'la figura ocupa un trono firme, con cetro y señales de autoridad',
+  action: 'acordar responsabilidades, recursos y límites verificables',
+  tension: 'una estructura puede dar estabilidad o volverse rígida ante nuevas necesidades',
+  reflection: '¿qué regla sirve realmente a esta situación?',
+  cautions: ['la autoridad no legitima imponer cualquier decisión', 'una norma útil debe considerar su impacto'],
+  singleAnswers: [
+    'Aclararía responsabilidades y fijaría un límite para el primer paso.',
+    'Pondría sobre la mesa qué acuerdos necesita el vínculo para sostenerse.',
+    'Definiría quién hará qué y con qué recursos antes de aceptar.',
+    'Ordenaría el proceso creativo sin imponer una única forma de hacerlo.',
+    'Propondría reglas de conversación que den espacio a cada postura.',
+    'Dividiría la meta en tareas y plazos realistas.',
+    'Revisaría qué estructura conviene conservar al cerrar la etapa.',
+    'Pediría condiciones y responsabilidades explícitas antes de comprometerse.',
+    'Organizaría los hechos para recuperar claridad en la discusión.',
+    'Acordaría límites para que el compromiso sea justo y sostenible.',
+    'Detectaría qué regla desactualizada está bloqueando el plan.',
+    'Crearía una rutina para desarrollar la habilidad con disciplina.',
+    'Usaría criterios claros, pero comprobaría que no sean inflexibles.',
+    'Establecería límites que protejan la recuperación y el descanso.',
+    'Planificaría la transición sin pretender controlar cada resultado.',
+  ],
+}

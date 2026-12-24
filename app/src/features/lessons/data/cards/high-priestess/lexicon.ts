@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['magician', 'sun'],
+  companions: ['fool', 'magician', 'empress', 'hermit', 'hanged-man', 'moon', 'star', 'sun', 'judgement'],
+  facets: [
+    'escuchar lo que aún no se ha expresado',
+    'observar antes de intervenir',
+    'dar lugar a la intuición como pregunta',
+    'reservar un espacio para la reflexión',
+    'reconocer que falta información',
+    'distinguir una impresión de una prueba',
+  ],
+  symbol: 'la figura permanece entre dos pilares y sostiene un texto parcialmente oculto',
+  action: 'observar con calma y verificar lo que todavía no sabe',
+  tension: 'guardar silencio puede proteger una reflexión o retrasar una conversación necesaria',
+  reflection: '¿qué dato necesita confirmar?',
+  cautions: ['la intuición no confirma por sí sola una sospecha', 'esperar puede aclarar, pero no siempre resuelve'],
+  singleAnswers: [
+    'Haría una pausa para distinguir lo que sabe de lo que supone.',
+    'Escucharía lo que no se ha dicho, sin atribuirlo como certeza.',
+    'Observaría sus motivos antes de aceptar la responsabilidad.',
+    'Dejaría madurar la idea y anotaría qué pregunta permanece abierta.',
+    'Atendería a los silencios sin convertirlos en prueba de mala intención.',
+    'Revisaría en privado qué necesidad sostiene su meta.',
+    'Daría tiempo para reconocer qué parte de la etapa ya terminó.',
+    'Pediría más información antes de interpretar la propuesta.',
+    'Tomaría la inquietud como señal para investigar, no como veredicto.',
+    'Escucharía qué compromiso no se ha formulado con claridad.',
+    'Observaría el patrón antes de decidir cómo responder.',
+    'Identificaría qué aspecto aún necesita aprender antes de actuar.',
+    'Se preguntaría qué valor pesa más, sin apresurar la elección.',
+    'Atendería a lo que siente y contrastaría esa impresión con hechos.',
+    'Esperaría una perspectiva más clara antes de dar por cerrado el cambio.',
+  ],
+}

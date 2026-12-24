@@ -1,6 +1,6 @@
 import type { Card } from '../../types'
 
-export const hierophantCard: Card = {
+export const card: Card = {
   id: 'hierophant', name: 'El Hierofante', number: '5', numberLabel: '5', tomeId: 'major-arcana', tomeTitle: 'Arcanos mayores', edition: 'Rider-Waite-Smith · 1910',
   discover: { summary: 'El Hierofante representa el aprendizaje compartido, las tradiciones y los marcos que organizan una comunidad.', keywords: ['Tradición', 'Aprendizaje', 'Comunidad', 'Creencias'] },
   observe: [

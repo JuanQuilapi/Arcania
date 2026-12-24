@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { foolBasicLesson } from '../data/cards/fool'
+import { createCardLesson } from '../data/exerciseBank'
 import { createLessonReducer, initialLessonState } from './lessonReducer'
 import { getCurrentQuestion, getProgressPercent, isSelectedAnswerCorrect } from './selectors'
 
+const foolBasicLesson = { ...createCardLesson('fool', 'basic') }
 const reducer = createLessonReducer(foolBasicLesson.questions)
 const firstCorrectIndex = foolBasicLesson.questions[0].choices.findIndex((choice) => choice.correct)
 

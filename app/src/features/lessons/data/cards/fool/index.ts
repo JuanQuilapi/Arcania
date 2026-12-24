@@ -1,5 +1,2 @@
-export { foolCard } from './card'
-export { foolBasicLesson } from './basicLesson'
-export { foolIntermediateLesson } from './intermediateLesson'
-export { foolAdvancedLesson } from './advancedLesson'
-export { foolLessons } from './lessons'
+export { card } from './card'
+export { lexicon } from './lexicon'

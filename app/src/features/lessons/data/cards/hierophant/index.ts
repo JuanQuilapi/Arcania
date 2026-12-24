@@ -1,5 +1,2 @@
-export { hierophantCard } from './card'
-export { hierophantBasicLesson } from './basicLesson'
-export { hierophantIntermediateLesson } from './intermediateLesson'
-export { hierophantAdvancedLesson } from './advancedLesson'
-export { hierophantLessons } from './lessons'
+export { card } from './card'
+export { lexicon } from './lexicon'

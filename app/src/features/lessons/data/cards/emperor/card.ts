@@ -1,6 +1,6 @@
 import type { Card } from '../../types'
 
-export const emperorCard: Card = {
+export const card: Card = {
   id: 'emperor', name: 'El Emperador', number: '4', numberLabel: '4', tomeId: 'major-arcana', tomeTitle: 'Arcanos mayores', edition: 'Rider-Waite-Smith · 1910',
   discover: { summary: 'El Emperador representa estructura, autoridad y la responsabilidad de sostener un orden.', keywords: ['Estructura', 'Autoridad', 'Estabilidad', 'Responsabilidad'] },
   observe: [

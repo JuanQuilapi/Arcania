@@ -1,6 +1,6 @@
 import type { Card } from '../../types'
 
-export const loversCard: Card = {
+export const card: Card = {
   id: 'lovers', name: 'Los Enamorados', number: '6', numberLabel: '6', tomeId: 'major-arcana', tomeTitle: 'Arcanos mayores', edition: 'Rider-Waite-Smith · 1910',
   discover: { summary: 'Los Enamorados representan vínculos y elecciones que ponen en juego atracción, valores y responsabilidad.', keywords: ['Vínculo', 'Elección', 'Valores', 'Atracción'] },
   observe: [

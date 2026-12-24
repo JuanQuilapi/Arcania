@@ -1,6 +1,6 @@
 import type { Card } from '../../types'
 
-export const chariotCard: Card = {
+export const card: Card = {
   id: 'chariot', name: 'El Carro', number: '7', numberLabel: '7', tomeId: 'major-arcana', tomeTitle: 'Arcanos mayores', edition: 'Rider-Waite-Smith · 1910',
   discover: { summary: 'El Carro representa la voluntad enfocada que conduce fuerzas distintas mediante disciplina y dirección.', keywords: ['Dirección', 'Voluntad', 'Disciplina', 'Avance'] },
   observe: [

@@ -1,5 +1,2 @@
-export { emperorCard } from './card'
-export { emperorBasicLesson } from './basicLesson'
-export { emperorIntermediateLesson } from './intermediateLesson'
-export { emperorAdvancedLesson } from './advancedLesson'
-export { emperorLessons } from './lessons'
+export { card } from './card'
+export { lexicon } from './lexicon'

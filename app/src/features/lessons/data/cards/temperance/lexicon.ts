@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['chariot', 'tower'],
+  companions: ['devil', 'chariot', 'strength', 'lovers', 'star', 'death', 'hermit', 'world', 'empress'],
+  facets: [
+    'combinar elementos distintos con paciencia',
+    'recuperar equilibrio mediante ajustes',
+    'moderar el ritmo y cuidar la salud',
+    'integrar perspectivas sin borrar diferencias',
+    'buscar una proporción que pueda sostenerse',
+    'revisar si el punto medio es justo',
+  ],
+  symbol: 'una figura vierte agua entre dos cálices con un pie en tierra y otro en agua',
+  action: 'ensayar una combinación equilibrada y revisar cómo funciona',
+  tension: 'integrar perspectivas puede ayudar, pero un punto medio no siempre es equitativo',
+  reflection: '¿qué proporción puede sostenerse sin borrar una necesidad?',
+  cautions: ['equilibrar no significa complacer a todas las partes', 'la moderación no sustituye un límite necesario'],
+  singleAnswers: [
+    'Combinaría iniciativa y cautela con un paso que pueda revisar.',
+    'Buscaría un ritmo compartido que respete las diferencias del vínculo.',
+    'Ajustaría las responsabilidades para equilibrar capacidad y demanda.',
+    'Mezclaría recursos distintos y observaría qué combinación funciona.',
+    'Integraría dos perspectivas sin forzar un acuerdo superficial.',
+    'Alternaría esfuerzo y descanso para sostener la meta a largo plazo.',
+    'Equilibraría lo que termina con lo que merece ser conservado.',
+    'Compararía cuidadosamente las condiciones antes de comprometer recursos.',
+    'Bajaría el ritmo para separar la inquietud de la evidencia.',
+    'Negociaría tareas y necesidades sin borrar diferencias importantes.',
+    'Ajustaría los elementos del plan en vez de insistir en un extremo.',
+    'Practicaría con constancia moderada y atendería a la salud.',
+    'Buscaría una proporción justa entre sus prioridades.',
+    'Avanzaría con un ritmo gradual que cuide su bienestar.',
+    'Integraría los cambios sin exigir que todo se resuelva de inmediato.',
+  ],
+}

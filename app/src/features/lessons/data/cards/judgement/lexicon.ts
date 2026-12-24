@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['justice', 'hierophant'],
+  companions: ['justice', 'death', 'hermit', 'world', 'sun', 'fool', 'tower', 'hierophant', 'hanged-man'],
+  facets: [
+    'revisar una etapa con honestidad',
+    'responder a una llamada interior',
+    'reconocer lo que necesita renovarse',
+    'integrar un aprendizaje antes de avanzar',
+    'dejar atrás una culpa que ya fue comprendida',
+    'evaluar con discernimiento y no con condena',
+  ],
+  symbol: 'figuras se levantan mientras una trompeta las convoca',
+  action: 'evaluar la experiencia y responder a la renovación con discernimiento',
+  tension: 'una llamada puede orientar el cambio, pero no obliga a decidir hoy',
+  reflection: '¿qué aprendizaje pide una respuesta nueva?',
+  cautions: ['la revisión no es una condena', 'renovarse no exige cambiar antes de estar preparado'],
+  singleAnswers: [
+    'Revisaría la experiencia y respondería con un paso consciente.',
+    'Conversaría sobre qué aprendizaje invita a renovar el vínculo.',
+    'Evaluaría con honestidad qué responsabilidades debe asumir ahora.',
+    'Retomaría una idea con una visión renovada del proceso.',
+    'Reconocería su parte en el conflicto sin reducirse a la culpa.',
+    'Revisaría el progreso y respondería a lo que todavía requiere atención.',
+    'Integraría lo aprendido antes de responder al llamado de otra etapa.',
+    'Evaluaría con atención qué cambio real implica aceptar la propuesta.',
+    'Revisaría la interpretación a la luz de la información nueva.',
+    'Preguntaría si el acuerdo anterior necesita renovarse con honestidad.',
+    'Reconocería que el plan requiere una decisión distinta para continuar.',
+    'Evaluaría su práctica y elegiría qué habilidad desarrollar a continuación.',
+    'Escucharía qué compromiso personal vuelve significativa la decisión.',
+    'Trataría la recuperación como un proceso de revisión sin juicio.',
+    'Respondería a la transición cuando comprenda qué aprendizaje deja.',
+  ],
+}

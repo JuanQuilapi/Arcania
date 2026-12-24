@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['high-priestess', 'hanged-man'],
+  companions: ['fool', 'high-priestess', 'empress', 'emperor', 'lovers', 'chariot', 'justice', 'devil', 'world'],
+  facets: [
+    'reunir recursos para actuar con intención',
+    'enfocar la atención en una tarea concreta',
+    'hacer visible una capacidad que ya posee',
+    'convertir una idea en un primer paso',
+    'comunicar con claridad lo que propone',
+    'usar la iniciativa sin controlar a otras personas',
+  ],
+  symbol: 'una mano señala arriba y la otra dirige la acción hacia la mesa',
+  action: 'definir un paso realizable con los recursos disponibles',
+  tension: 'la iniciativa puede ser hábil y aun así necesita límites y transparencia',
+  reflection: '¿qué recurso concreto puede poner en práctica?',
+  cautions: ['la voluntad no decide por las demás personas', 'una intención clara no garantiza el resultado'],
+  singleAnswers: [
+    'Nombraría un recurso disponible y lo usaría para abrir la conversación.',
+    'Expresaría con claridad qué puede aportar, sin prometer la respuesta ajena.',
+    'Elegiría una habilidad concreta para asumir la nueva responsabilidad.',
+    'Transformaría la idea creativa en una prueba pequeña y observable.',
+    'Propondría una manera clara de conversar, sin manipular el acuerdo.',
+    'Pondría la atención en una acción que acerque a la meta.',
+    'Usaría lo aprendido para iniciar otra etapa con propósito.',
+    'Preguntaría qué recursos requiere la propuesta antes de aceptarla.',
+    'Reuniría la información disponible y señalaría lo que aún falta.',
+    'Tomaría la iniciativa para aclarar el compromiso compartido.',
+    'Cambiaría de estrategia y probaría una acción diferente.',
+    'Practicaría de forma deliberada la habilidad que quiere desarrollar.',
+    'Haría explícito el criterio que guía su elección.',
+    'Canalizaría su energía en una acción que sí depende de ella.',
+    'Convertiría la intención de cambiar en un primer paso medible.',
+  ],
+}

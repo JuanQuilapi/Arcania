@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['death', 'emperor'],
+  companions: ['death', 'star', 'devil', 'emperor', 'judgement', 'wheel-of-fortune', 'temperance', 'sun', 'hermit'],
+  facets: [
+    'reconocer una estructura que ya no se sostiene',
+    'recibir una revelación que cambia el marco',
+    'liberar una tensión que estaba contenida',
+    'revisar con rapidez una base frágil',
+    'distinguir ruptura de castigo',
+    'reconstruir después de ver lo que no funcionaba',
+  ],
+  symbol: 'un rayo alcanza una torre y abre sus muros',
+  action: 'atender lo que quedó expuesto y priorizar una respuesta segura',
+  tension: 'un quiebre revela fragilidad, aunque no predice una catástrofe',
+  reflection: '¿qué verdad obliga a revisar la estructura?',
+  cautions: ['un cambio brusco no es un castigo', 'revelar una falla no determina el desenlace'],
+  singleAnswers: [
+    'Revisaría con rapidez el supuesto que ya no sostiene el proyecto.',
+    'Haría explícita una verdad incómoda que altera la dinámica del vínculo.',
+    'Reorganizaría responsabilidades si una estructura dejó de funcionar.',
+    'Dejaría caer una forma creativa que no puede sostener la idea.',
+    'Nombraría la tensión expuesta y establecería un límite seguro.',
+    'Cambiaría el plan al reconocer qué base no resiste la presión.',
+    'Permitiría que una etapa caiga para construir con mayor honestidad.',
+    'Examinaría qué condición inesperada cambia el valor de la propuesta.',
+    'Buscaría datos antes de llamar desastre a una impresión intensa.',
+    'Reconocería la verdad que hace necesario renegociar el compromiso.',
+    'Retiraría el supuesto frágil que hizo colapsar la estrategia.',
+    'Ajustaría la práctica al descubrir que el método no era sostenible.',
+    'Revisaría el marco de la decisión cuando aparece un hecho nuevo.',
+    'Reduciría las exigencias si el ritmo de recuperación se ha quebrado.',
+    'Reorganizaría la transición después de ver qué ya no puede sostenerse.',
+  ],
+}

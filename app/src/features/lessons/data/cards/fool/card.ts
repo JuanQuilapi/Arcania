@@ -1,6 +1,6 @@
 import type { Card } from '../../types'
 
-export const foolCard: Card = {
+export const card: Card = {
   id: 'fool',
   name: 'El Loco',
   number: '0',

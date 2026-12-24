@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['emperor', 'lovers'],
+  companions: ['emperor', 'hierophant', 'lovers', 'judgement', 'wheel-of-fortune', 'hanged-man', 'tower', 'world', 'strength'],
+  facets: [
+    'ponderar hechos y responsabilidades',
+    'buscar un criterio de equidad',
+    'decidir con imparcialidad y contexto',
+    'reconocer las consecuencias de una elección',
+    'corregir un desequilibrio verificable',
+    'asumir la parte propia de una decisión',
+  ],
+  symbol: 'una balanza y una espada acompañan a la figura que mira de frente',
+  action: 'escuchar los hechos y aplicar un criterio equitativo',
+  tension: 'la imparcialidad necesita atender al contexto, no solo a una regla abstracta',
+  reflection: '¿qué información falta para juzgar con equidad?',
+  cautions: ['la carta no anticipa una sanción predeterminada', 'equidad no significa tratar circunstancias distintas como idénticas'],
+  singleAnswers: [
+    'Reuniría los hechos y valoraría qué riesgo es razonable asumir.',
+    'Escucharía ambas perspectivas antes de evaluar el equilibrio del vínculo.',
+    'Distribuiría responsabilidades según los acuerdos y las circunstancias.',
+    'Revisaría con honestidad qué resultado puede sostener la idea.',
+    'Separaría hechos y suposiciones para conversar de manera justa.',
+    'Evaluaría la meta según criterios realistas y responsabilidad personal.',
+    'Reconocería las consecuencias de cerrar la etapa para quienes participan.',
+    'Compararía las condiciones de la oferta con lo que realmente promete.',
+    'Buscaría información verificable antes de emitir un juicio.',
+    'Haría explícitos los términos para que el compromiso sea equilibrado.',
+    'Asumiría la parte propia del resultado y corregiría el plan.',
+    'Mediría el progreso con criterios claros en vez de compararse sin contexto.',
+    'Ponderaría consecuencias y valores antes de decidir entre prioridades.',
+    'Reconocería sus límites sin culparse por necesitar recuperación.',
+    'Examinaría con claridad qué consecuencias tendría cerrar esta etapa.',
+  ],
+}

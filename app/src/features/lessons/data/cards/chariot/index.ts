@@ -1,5 +1,2 @@
-export { chariotCard } from './card'
-export { chariotBasicLesson } from './basicLesson'
-export { chariotIntermediateLesson } from './intermediateLesson'
-export { chariotAdvancedLesson } from './advancedLesson'
-export { chariotLessons } from './lessons'
+export { card } from './card'
+export { lexicon } from './lexicon'

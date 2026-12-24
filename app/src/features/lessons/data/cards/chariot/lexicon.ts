@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['strength', 'hanged-man'],
+  companions: ['strength', 'hermit', 'magician', 'fool', 'emperor', 'temperance', 'tower', 'sun', 'world'],
+  facets: [
+    'sostener una dirección elegida',
+    'coordinar fuerzas que tiran en sentidos distintos',
+    'mantener disciplina frente a obstáculos',
+    'avanzar sin confundir control con dominio',
+    'definir una meta y orientar recursos',
+    'hacer ajustes cuando cambia el terreno',
+  ],
+  symbol: 'el auriga sostiene la dirección entre dos esfinges distintas',
+  action: 'mantener el rumbo y ajustar la estrategia al terreno',
+  tension: 'la voluntad puede conducir al avance o impedir escuchar señales importantes',
+  reflection: '¿qué necesita coordinar para seguir avanzando?',
+  cautions: ['el control no garantiza la victoria', 'avanzar con firmeza no exige ignorar límites'],
+  singleAnswers: [
+    'Definiría un rumbo y revisaría qué obstáculo requiere atención primero.',
+    'Coordinaría expectativas distintas antes de avanzar como pareja o equipo.',
+    'Organizaría la responsabilidad en pasos con una dirección clara.',
+    'Mantendría el proyecto en movimiento y ajustaría la técnica al proceso.',
+    'Sostendría el diálogo sin intentar controlar la reacción ajena.',
+    'Dividiría la meta en avances verificables y mantendría la constancia.',
+    'Conduciría el cierre con decisión sin quedarse atrapado en lo anterior.',
+    'Aclararía hacia dónde conduce la propuesta y qué requiere de ella.',
+    'Separaría los hechos de la urgencia por obtener una respuesta.',
+    'Coordinaría esfuerzos y límites antes de pedir un compromiso mayor.',
+    'Cambiaría de ruta cuando el plan ya no permite avanzar.',
+    'Practicaría con disciplina y atendería las señales de cansancio.',
+    'Elegiría una dirección y evitaría perseguir objetivos incompatibles.',
+    'Avanzaría gradualmente sin tratar la recuperación como una carrera.',
+    'Prepararía los pasos siguientes sin asumir que controla las circunstancias.',
+  ],
+}

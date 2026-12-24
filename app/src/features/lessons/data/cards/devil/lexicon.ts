@@ -1,0 +1,36 @@
+import type { CardExerciseLexicon } from '../../types'
+
+export const lexicon: CardExerciseLexicon = {
+  contrasts: ['lovers', 'temperance'],
+  companions: ['lovers', 'strength', 'temperance', 'emperor', 'tower', 'moon', 'star', 'judgement', 'fool'],
+  facets: [
+    'reconocer un apego que restringe opciones',
+    'examinar una relación de poder',
+    'notar cómo el deseo ata una decisión',
+    'identificar qué mantiene una dinámica',
+    'recuperar agencia al nombrar una restricción',
+    'preguntar qué costo tiene seguir igual',
+  ],
+  symbol: 'dos figuras llevan cadenas que parecen dejar espacio para quitarlas',
+  action: 'nombrar la restricción y revisar qué opción recupera autonomía',
+  tension: 'un apego puede ofrecer alivio momentáneo y limitar la libertad después',
+  reflection: '¿qué vínculo de poder conviene examinar con cuidado?',
+  cautions: ['la carta no condena ni etiqueta a una persona', 'identificar una limitación no prueba que exista abuso'],
+  singleAnswers: [
+    'Reconocería qué deseo impulsa la decisión y qué costo podría traer.',
+    'Examinaría si una dependencia limita la libertad de alguna persona.',
+    'Preguntaría qué obligación mantiene una dinámica que ya no es justa.',
+    'Notaría qué hábito de trabajo consume la energía creativa.',
+    'Identificaría qué reacción mantiene el desacuerdo y qué margen de elección queda.',
+    'Revisaría qué apego vuelve difícil sostener la meta con libertad.',
+    'Soltaría el compromiso agotado que ya no quiere sostener por inercia.',
+    'Leería las condiciones con cuidado para ver qué dependencia implican.',
+    'Distinguiría el temor de una restricción comprobable antes de actuar.',
+    'Revisaría si el compromiso se elige libremente o por presión.',
+    'Nombraría el hábito que ata el plan a una forma de trabajo agotada.',
+    'Observaría qué deseo distrae del aprendizaje que quiere realizar.',
+    'Detectaría qué prioridad responde a presión en vez de convicción.',
+    'Reconocería el impulso de exigirse y pondría un límite al ritmo.',
+    'Preguntaría qué apego podría dificultar atravesar el cambio.',
+  ],
+}

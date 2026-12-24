@@ -1,6 +1,4 @@
-import { cardsById } from './cards/cardRegistry'
-import { profilesById } from './cardExerciseProfiles'
-import { exerciseLexicon } from './cardExerciseLexicon'
+import { cardsById, lexiconsById } from './cards/cardRegistry'
 import type { CardExercise, Lesson, LessonDifficulty, LessonQuestion, TemporalPosition } from './types'
 
 const temporalPositions: TemporalPosition[] = ['past', 'present', 'possible-future']
@@ -121,23 +119,19 @@ const celticFocus: Record<number, readonly string[]> = {
   10: ['el resultado condicionado por las acciones', 'la dirección del enfoque actual', 'el aprendizaje que puede integrarse', 'el desenlace todavía abierto'],
 }
 
-function profile(cardId: string) {
-  const found = profilesById[cardId]
-  if (!found) throw new Error(`Missing exercise profile: ${cardId}`)
-  return found
-}
 function cardName(cardId: string) {
   const found = cardsById[cardId]
   if (!found) throw new Error(`Unknown Major Arcana card: ${cardId}`)
   return found.name
 }
 function source(cardId: string) {
-  const number = Object.keys(cardsById).indexOf(cardId)
-  const page = String(number).padStart(2, '0')
+  const number = cardsById[cardId]?.number
+  if (!number) throw new Error(`Missing card number: ${cardId}`)
+  const page = number.padStart(2, '0')
   return { title: `Significado de «${cardName(cardId)}» — Joan Bunning`, url: `https://www.learntarot.com/maj${page}.htm` }
 }
 function lexicon(cardId: string) {
-  const found = exerciseLexicon[cardId]
+  const found = lexiconsById[cardId]
   if (!found) throw new Error(`Missing exercise lexicon: ${cardId}`)
   return found
 }
@@ -160,17 +154,25 @@ function compose(input: Omit<CardExercise, 'choices' | 'sources' | 'explanation'
   }
 }
 function temporalCards(cardId: string, index: number, target: TemporalPosition): CardExercise['cards'] {
-  const pool = profile(cardId).companions.filter((id) => id !== cardId)
+  const pool = lexicon(cardId).companions.filter((id) => id !== cardId)
   const offset = index + temporalPositions.indexOf(target) * 3
   const others = pool.slice(offset % pool.length).concat(pool.slice(0, offset % pool.length)).slice(0, 2)
   const assigned = Object.fromEntries(temporalPositions.map((position) => [position, position === target ? cardId : others.shift()])) as Record<TemporalPosition, string>
   return temporalPositions.map((position) => ({ position, cardId: assigned[position] }))
 }
 
-function temporalNarrative(cards: CardExercise['cards'], facetIndex: number, wrongMode = 0) {
+function temporalNarrative(cards: CardExercise['cards'], facetIndex: number, targetCardId: string, wrongMode = 0) {
   const meanings = cards.map((card) => lexicon(card.cardId).facets[(facetIndex + cards.findIndex((item) => item.cardId === card.cardId)) % 6]!)
   if (wrongMode === 1) [meanings[0], meanings[2]] = [meanings[2]!, meanings[0]!]
-  if (wrongMode === 2) [meanings[1], meanings[2]] = [meanings[2]!, meanings[1]!]
+  if (wrongMode === 2) {
+    if (facetIndex % 2 === 1) {
+      const targetIndex = cards.findIndex((card) => card.cardId === targetCardId)
+      const contrast = lexicon(targetCardId).contrasts[0]
+      meanings[targetIndex] = lexicon(contrast).facets[(facetIndex + targetIndex) % 6]!
+    } else {
+      [meanings[1], meanings[2]] = [meanings[2]!, meanings[1]!]
+    }
+  }
   const [past, present, future] = meanings
   const format = facetIndex % 3
   if (format === 0) return `El pasado invita a ${past}; hoy conviene ${present}; el futuro posible permite ${future}.`
@@ -179,7 +181,7 @@ function temporalNarrative(cards: CardExercise['cards'], facetIndex: number, wro
 }
 
 export function getSingleCardExercises(cardId: string): CardExercise[] {
-  const own = profile(cardId)
+  const own = lexicon(cardId)
   const ownLexicon = lexicon(cardId)
   return singleSituations.map(([context, question], index) => {
     const alternatives = alternativeCardIds(own, index)
@@ -204,18 +206,18 @@ export function getSingleCardExercises(cardId: string): CardExercise[] {
   })
 }
 
-function alternativeCardIds(own: ReturnType<typeof profile>, index: number): [string, string] {
+function alternativeCardIds(own: ReturnType<typeof lexicon>, index: number): [string, string] {
   const pool = [...new Set([...own.contrasts, ...own.companions])]
   const offset = (index * 2) % pool.length
   return [pool[offset]!, pool[(offset + 1) % pool.length]!]
 }
 
-function temporalChoiceLabels(cards: CardExercise['cards'], index: number): string[] {
-  return [0, 1, 2].map((mode) => temporalNarrative(cards, index % 6, mode))
+function temporalChoiceLabels(cards: CardExercise['cards'], index: number, targetCardId: string): string[] {
+  return [0, 1, 2].map((mode) => temporalNarrative(cards, index % 6, targetCardId, mode))
 }
 
 export function getTemporalExercises(cardId: string, targetPosition: TemporalPosition): CardExercise[] {
-  profile(cardId)
+  lexicon(cardId)
   return temporalScenes[targetPosition].map((context, index) => {
     const cards = temporalCards(cardId, index, targetPosition)
     const linked = temporalPositions.filter((position) => position !== targetPosition)
@@ -226,14 +228,14 @@ export function getTemporalExercises(cardId: string, targetPosition: TemporalPos
       id: `${cardId}-temporal-${targetPosition}-${index + 1}`, scenarioId: `${targetPosition}-${index + 1}`, scopeId: `${cardId}-intermediate`,
       spread: 'temporal', targetCardId: cardId, targetPosition, cards, linkedPositions: linked.map((position) => temporalPositions.indexOf(position) + 1),
       prompt: `${context} Lectura: ${labels}. ¿Qué secuencia relaciona el antecedente, la situación actual y una posibilidad futura sin convertirla en certeza?`,
-    }, temporalChoiceLabels(cards, index), 0,
-    `Al considerar ${temporalFocus[targetPosition][index]}, la carta en el ${positionNames[targetPosition]} orienta a ${targetFacet}. El matiz es que ${lexicon(cardId).tension}; el futuro no está fijado.`)
+    }, temporalChoiceLabels(cards, index, cardId), 0,
+    `Al considerar ${temporalFocus[targetPosition][index]}, la carta en la posición «${positionNames[targetPosition]}» orienta a ${targetFacet}. El matiz es que ${lexicon(cardId).tension}; el futuro no está fijado.`)
   })
 }
 
 export function getCelticExercises(cardId: string, targetPosition: number): CardExercise[] {
   if (!Number.isInteger(targetPosition) || targetPosition < 1 || targetPosition > 10) throw new Error(`Invalid Celtic position: ${targetPosition}`)
-  const own = profile(cardId)
+  const own = lexicon(cardId)
   const ownLexicon = lexicon(cardId)
   const usedLinkPairs = new Set<string>()
   return celticScenes[targetPosition]!.map((context, index) => {
@@ -246,7 +248,10 @@ export function getCelticExercises(cardId: string, targetPosition: number): Card
     const answerVariants = [0, 1, 2].map((mode) => {
       const facets = [targetFacet, ...linkedFacets]
       if (mode === 1) [facets[1], facets[2]] = [facets[2]!, facets[1]!]
-      if (mode === 2) [facets[0], facets[1]] = [facets[1]!, facets[0]!]
+      if (mode === 2) {
+        if (index % 2 === 1) facets[0] = lexicon(own.contrasts[0]).facets[index % 6]!
+        else [facets[0], facets[1]] = [facets[1]!, facets[0]!]
+      }
       if (index % 3 === 0) {
         return `En ${celticPositions[targetPosition - 1]}, la lectura invita a ${facets[0]}; ${cardName(linkedCards[0]!.cardId)} en ${celticPositions[linked[0]! - 1]} orienta a ${facets[1]}, y ${cardName(linkedCards[1]!.cardId)} en ${celticPositions[linked[1]! - 1]} invita a ${facets[2]}.`
       }
