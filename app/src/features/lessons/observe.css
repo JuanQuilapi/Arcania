@@ -1,0 +1,313 @@
+:root {
+  --observe-card-width: 90%;
+  --observe-hotspot-size: 22px;
+  --observe-hotspot-hit-area: 44px;
+  --observe-hotspot-color: #8148A7;
+  --observe-hotspot-visited-color: #D4A54F;
+  --observe-hotspot-border: #FFF3D4;
+  --observe-sheet-radius: 20px;
+  --observe-progress-height: 7px;
+}
+
+.observe-view {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--card-section-gap);
+}
+
+.lesson-shell .observe-instruction {
+  text-align: center;
+}
+
+.lesson-shell .observe-artwork {
+  gap: 8px;
+}
+
+.interactive-tarot-card {
+  position: relative;
+  width: var(--observe-card-width);
+  max-width: 100%;
+  outline: 1px solid var(--card-gold);
+  outline-offset: 3px;
+  box-shadow: 0 4px 9px rgb(66 36 61 / 28%);
+}
+
+.interactive-tarot-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.observe-hotspot {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  width: var(--observe-hotspot-hit-area);
+  height: var(--observe-hotspot-hit-area);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.observe-hotspot__icon {
+  position: relative;
+  display: grid;
+  width: var(--observe-hotspot-size);
+  height: var(--observe-hotspot-size);
+  place-items: center;
+  border: 2px solid var(--observe-hotspot-border);
+  border-radius: 50%;
+  background: var(--observe-hotspot-color);
+  color: var(--observe-hotspot-border);
+  box-shadow: 0 0 8px 2px rgb(255 243 212 / 75%), 0 1px 4px rgb(45 23 60 / 55%);
+}
+
+.observe-hotspot__icon::after {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--observe-hotspot-border);
+  border-radius: 50%;
+  opacity: 0.65;
+  content: '';
+  pointer-events: none;
+  animation: observe-pulse 2.2s ease-in-out infinite;
+}
+
+.observe-hotspot__icon svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.observe-hotspot[data-state='unexplored'] svg {
+  fill: currentColor;
+  stroke-width: 0.7;
+}
+
+.observe-hotspot[data-state='explored'] .observe-hotspot__icon,
+.observe-hotspot[data-state='selected'] .observe-hotspot__icon {
+  background: var(--observe-hotspot-visited-color);
+  color: #43265e;
+  box-shadow: 0 0 6px 1px rgb(255 243 212 / 70%), 0 1px 4px rgb(45 23 60 / 55%);
+}
+
+.observe-hotspot[data-state='explored'] .observe-hotspot__icon::after,
+.observe-hotspot[data-state='selected'] .observe-hotspot__icon::after {
+  display: none;
+}
+
+.observe-hotspot[data-state='selected'] .observe-hotspot__icon {
+  outline: 2px solid var(--observe-hotspot-color);
+  outline-offset: 3px;
+}
+
+.observe-hotspot:focus-visible {
+  outline: 2px solid var(--observe-hotspot-color);
+  outline-offset: 0;
+}
+
+@keyframes observe-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.88); }
+  50% { opacity: 0.8; transform: scale(1.13); }
+}
+
+.observe-progress {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+}
+
+.observe-progress-track {
+  height: var(--observe-progress-height);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--card-tab-inactive);
+}
+
+.observe-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--observe-hotspot-visited-color);
+  transition: width 220ms ease;
+}
+
+.lesson-shell .observe-progress p {
+  color: var(--card-heading-color);
+  font-size: 13px;
+}
+
+.lesson-shell .observe-progress .observe-congratulations {
+  color: var(--card-heading-color);
+  font-weight: 700;
+}
+
+.observe-list-button {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--card-heading-color);
+  cursor: pointer;
+  text-align: left;
+}
+
+.lesson-shell .observe-list-button strong {
+  margin: 0;
+}
+
+.observe-list-button > span {
+  color: var(--card-primary);
+  font-size: 22px;
+}
+
+.observe-sheet-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(28 13 39 / 65%);
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.observe-sheet-backdrop[data-closing='true'] {
+  opacity: 0;
+}
+
+.observe-sheet {
+  position: relative;
+  display: flex;
+  width: min(100%, 480px);
+  max-height: min(82vh, 700px);
+  max-height: min(82dvh, 700px);
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 22px max(22px, env(safe-area-inset-bottom));
+  border: 2px solid var(--card-gold);
+  border-bottom: 0;
+  border-radius: var(--observe-sheet-radius) var(--observe-sheet-radius) 0 0;
+  background: var(--card-paper);
+  color: var(--card-heading-color);
+  box-shadow: 0 -8px 28px rgb(28 13 39 / 30%);
+  transform: translateY(0);
+  transition: transform 180ms ease;
+  animation: observe-sheet-in 180ms ease-out;
+}
+
+.observe-sheet[data-closing='true'] {
+  transform: translateY(100%);
+}
+
+@keyframes observe-sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.observe-sheet-handle {
+  width: 36px;
+  height: 4px;
+  align-self: center;
+  border-radius: 999px;
+  background: var(--card-primary);
+}
+
+.observe-sheet-close {
+  position: absolute;
+  top: 9px;
+  right: 12px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--card-primary);
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.observe-sheet-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.observe-sheet h2 {
+  margin: 0 35px 10px 0;
+  color: var(--card-heading-color);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.observe-sheet p {
+  margin: 0;
+  color: #493448;
+  font-size: var(--card-text-size);
+  line-height: var(--card-text-line-height);
+  overflow-wrap: anywhere;
+}
+
+.observe-sheet p + p {
+  margin-top: 12px;
+}
+
+.observe-sheet .observe-sheet-done {
+  min-height: var(--card-button-height);
+  flex-shrink: 0;
+  border: 1px solid var(--card-gold);
+  border-radius: 999px;
+  background: var(--card-primary);
+  color: white;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--card-button-size);
+  font-weight: 700;
+  box-shadow: 0 4px 8px rgb(67 38 94 / 25%);
+}
+
+.observe-sheet .observe-sheet-done:hover {
+  background: #68378c;
+}
+
+@media (min-width: 48rem) {
+  .observe-sheet-backdrop {
+    align-items: center;
+  }
+
+  .observe-sheet {
+    border-bottom: 2px solid var(--card-gold);
+    border-radius: var(--observe-sheet-radius);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .observe-hotspot__icon::after,
+  .observe-sheet {
+    animation: none;
+  }
+
+  .observe-sheet-backdrop,
+  .observe-sheet,
+  .observe-progress-track span {
+    transition: none;
+  }
+}

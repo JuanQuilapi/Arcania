@@ -1,6 +1,8 @@
-import { useMemo, type KeyboardEvent } from 'react'
-import type { Card, Lesson } from '../data/types'
+import { useMemo, useState, type KeyboardEvent } from 'react'
+import type { Card, CardSymbol, Lesson } from '../data/types'
+import { exploreSymbol, getSymbolId } from '../domain/observation'
 import { CardArtwork } from './CardArtwork'
+import { ObserveView } from './ObserveView'
 
 type WelcomeViewProps = {
   lesson: Lesson
@@ -19,6 +21,10 @@ const tabs = [
 ] as const
 
 export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin }: WelcomeViewProps) {
+  const [exploration, setExploration] = useState<Record<string, string[]>>({})
+  const [selection, setSelection] = useState<{ cardId: string; symbol: CardSymbol } | null>(null)
+  const explored = exploration[card.id] ?? []
+  const selected = selection?.cardId === card.id ? selection.symbol : null
 
   const observeItems = useMemo(() => {
     if (card.observe && card.observe.length > 0) {
@@ -32,6 +38,7 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin }: W
 
     return [
       {
+        id: 'attention-point',
         symbol: 'Punto de atención',
         meaning: firstQuestion.explanation,
       },
@@ -39,6 +46,12 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin }: W
   }, [card.observe, lesson.questions])
 
   const keywords = card.discover?.keywords ?? []
+
+  const selectSymbol = (symbol: CardSymbol) => {
+    const symbolId = getSymbolId(symbol)
+    setExploration((previous) => ({ ...previous, [card.id]: exploreSymbol(previous[card.id] ?? [], symbolId) }))
+    setSelection({ cardId: card.id, symbol })
+  }
 
   const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number
@@ -61,15 +74,17 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin }: W
         <h1 id="welcome-title">{card.name}</h1>
       </header>
 
-      <figure className="card-detail-artwork">
-        <CardArtwork card={card} variant="welcome" />
-        <figcaption>
-          <a href={card.image.sourceUrl} target="_blank" rel="noreferrer">{card.image.creator}</a>
-          <span aria-hidden="true"> · </span>
-          <span>{card.edition}</span>
-          <a href={card.image.licenseUrl} target="_blank" rel="noreferrer">{card.image.licenseName}</a>
-        </figcaption>
-      </figure>
+      {activeTab !== 'observe' && (
+        <figure className="card-detail-artwork">
+          <CardArtwork card={card} variant="welcome" />
+          <figcaption>
+            <a href={card.image.sourceUrl} target="_blank" rel="noreferrer">{card.image.creator}</a>
+            <span aria-hidden="true"> · </span>
+            <span>{card.edition}</span>
+            <a href={card.image.licenseUrl} target="_blank" rel="noreferrer">{card.image.licenseName}</a>
+          </figcaption>
+        </figure>
+      )}
 
       <div className="welcome-copy-block card-preview-content">
         <div className="card-preview-tabs" role="tablist" aria-label="Secciones de la carta">
@@ -109,15 +124,17 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin }: W
           </article>
 
           <article id="card-panel-observe" className="card-preview-panel" role="tabpanel" aria-labelledby="card-tab-observe" hidden={activeTab !== 'observe'}>
-            <h2>Símbolos observables</h2>
-            <ul className="observe-list">
-              {observeItems.map((item) => (
-                <li key={item.symbol}>
-                  <strong>{item.symbol}</strong>
-                  <p>{item.meaning}</p>
-                </li>
-              ))}
-            </ul>
+            {activeTab === 'observe' && (
+              <ObserveView
+                card={card}
+                symbols={observeItems}
+                explored={explored}
+                selected={selected}
+                onSelect={selectSymbol}
+                onClose={() => setSelection(null)}
+                onContinue={() => onTabChange('lesson')}
+              />
+            )}
           </article>
 
           <article id="card-panel-lesson" className="card-preview-panel" role="tabpanel" aria-labelledby="card-tab-lesson" hidden={activeTab !== 'lesson'}>

@@ -74,7 +74,7 @@ describe('LessonsScreen', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /continuar/i }))
     expect(screen.getByRole('tab', { name: /observar/i }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByRole('heading', { name: /símbolos observables/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /explora sus símbolos/i })).toBeTruthy()
     expect(screen.queryByRole('button', { name: /a\. correcta/i })).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: /volver al grimorio/i }))

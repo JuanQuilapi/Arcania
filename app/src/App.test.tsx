@@ -95,7 +95,7 @@ describe('Lección del Loco', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: /observar/i }))
 
-    expect(screen.getByRole('heading', { name: /símbolos observables/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /explora sus símbolos/i })).toBeTruthy()
     expect(screen.getByText(/vara alzada/i)).toBeTruthy()
   })
 

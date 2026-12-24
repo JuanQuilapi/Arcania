@@ -27,6 +27,17 @@ export type ImageAttribution = {
   licenseUrl: string
 }
 
+export type CardSymbol = {
+  id?: string
+  symbol: string
+  meaning: string
+  additionalInfo?: string
+  position?: {
+    x: number
+    y: number
+  }
+}
+
 export type Card = {
   id: string
   name: string
@@ -40,10 +51,7 @@ export type Card = {
     summary: string
     keywords: string[]
   }
-  observe?: Array<{
-    symbol: string
-    meaning: string
-  }>
+  observe?: CardSymbol[]
 }
 
 export type Lesson = {
