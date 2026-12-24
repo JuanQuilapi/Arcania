@@ -11,6 +11,12 @@ describe('parseHashRoute', () => {
     expect(parseHashRoute('#/tomos/major-arcana')).toEqual({ name: 'menu' })
   })
 
+  it('parses the independent mixed practice route', () => {
+    expect(parseHashRoute('#/practica-libre')).toEqual({ name: 'mixed-practice' })
+    expect(parseHashRoute('#/practica-libre/extra')).toEqual({ name: 'menu' })
+    expect(routeToHash({ name: 'mixed-practice' })).toBe('#/practica-libre')
+  })
+
   it('parses the grimoire route', () => {
     expect(parseHashRoute('#/grimorio')).toEqual({ name: 'grimoire' })
     expect(parseHashRoute('#/grimorio/')).toEqual({ name: 'grimoire' })

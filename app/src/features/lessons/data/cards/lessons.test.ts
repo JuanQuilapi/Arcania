@@ -2,6 +2,34 @@ import { describe, expect, it } from 'vitest'
 import { cards, lessons } from '.'
 
 describe('Major Arcana lesson content', () => {
+  it.each(['magician', 'high-priestess', 'empress', 'emperor', 'hierophant', 'lovers', 'chariot'])(
+    'gives %s three ordered lessons and preserves its basic id',
+    (cardId) => {
+      const cardLessons = lessons.filter((lesson) => lesson.cardId === cardId)
+
+      expect(cardLessons.map((lesson) => lesson.level)).toEqual([1, 2, 3])
+      expect(cardLessons.map((lesson) => lesson.difficulty)).toEqual([
+        'basic',
+        'intermediate',
+        'advanced',
+      ])
+      expect(cardLessons[0]?.id).toBe(`${cardId}-basic`)
+    },
+  )
+
+  it('preserves card order through the Chariot', () => {
+    expect(cards.slice(0, 8).map((card) => card.id)).toEqual([
+      'fool',
+      'magician',
+      'high-priestess',
+      'empress',
+      'emperor',
+      'hierophant',
+      'lovers',
+      'chariot',
+    ])
+  })
+
   it('gives every card at least one lesson', () => {
     const cardsWithLessons = new Set(lessons.map((lesson) => lesson.cardId))
 
@@ -33,28 +61,23 @@ describe('Major Arcana lesson content', () => {
 
       expect(levels).toEqual([...levels].sort((a, b) => a - b))
       expect(new Set(levels).size).toBe(levels.length)
+      if (levels.length === 3) {
+        expect(levels).toEqual([1, 2, 3])
+        expect(cardLessons.map((lesson) => lesson.difficulty)).toEqual([
+          'basic',
+          'intermediate',
+          'advanced',
+        ])
+
+      }
     }
   })
 
-  it('ships five sourced questions with one correct answer per lesson', () => {
-    const allQuestions = lessons.flatMap((lesson) => lesson.questions)
-
-    expect(allQuestions).toHaveLength(lessons.length * 5)
-    expect(new Set(allQuestions.map((question) => question.id)).size).toBe(allQuestions.length)
-
+  it('ships metadata for every reading level', () => {
+    expect(lessons).toHaveLength(cards.length * 3)
     for (const lesson of lessons) {
-      expect(lesson.questions).toHaveLength(5)
       expect(lesson.intro).toBeTruthy()
-      expect(lesson.completionTitle).toBeTruthy()
-
-      for (const question of lesson.questions) {
-        expect(question.prompt).toBeTruthy()
-        expect(question.choices).toHaveLength(3)
-        expect(new Set(question.choices.map((choice) => choice.label)).size).toBe(3)
-        expect(question.choices.filter((choice) => choice.correct)).toHaveLength(1)
-        expect(question.explanation).toBeTruthy()
-        expect(question.source.url).toMatch(/^https:\/\//)
-      }
+      expect(lesson.title).toBeTruthy()
     }
   })
 })

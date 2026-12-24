@@ -1,53 +1,11 @@
-import type { Card, Lesson } from '../types'
-import { chariotLesson } from './chariot'
-import { deathLesson } from './death'
-import { devilLesson } from './devil'
-import { emperorLesson } from './emperor'
-import { empressLesson } from './empress'
-import { foolCard, foolLessons } from './fool'
-import { hangedManLesson } from './hanged-man'
-import { hermitLesson } from './hermit'
-import { hierophantLesson } from './hierophant'
-import { highPriestessLesson } from './high-priestess'
-import { judgementLesson } from './judgement'
-import { justiceLesson } from './justice'
-import { loversLesson } from './lovers'
-import { magicianLesson } from './magician'
-import { majorArcanaCards } from './majorArcanaCards'
-import { moonLesson } from './moon'
-import { starLesson } from './star'
-import { strengthLesson } from './strength'
-import { sunLesson } from './sun'
-import { temperanceLesson } from './temperance'
-import { towerLesson } from './tower'
-import { wheelOfFortuneLesson } from './wheel-of-fortune'
-import { worldLesson } from './world'
+import { createCardLesson } from '../exerciseBank'
+import type { Lesson } from '../types'
+import { cards } from './cardRegistry'
 
-export const cards: Card[] = [foolCard, ...majorArcanaCards]
+export { cards, cardsById } from './cardRegistry'
 
-export const lessons: Lesson[] = [
-  ...foolLessons,
-  magicianLesson,
-  highPriestessLesson,
-  empressLesson,
-  emperorLesson,
-  hierophantLesson,
-  loversLesson,
-  chariotLesson,
-  strengthLesson,
-  hermitLesson,
-  wheelOfFortuneLesson,
-  justiceLesson,
-  hangedManLesson,
-  deathLesson,
-  temperanceLesson,
-  devilLesson,
-  towerLesson,
-  starLesson,
-  moonLesson,
-  sunLesson,
-  judgementLesson,
-  worldLesson,
-]
-
-export const cardsById = Object.fromEntries(cards.map((card) => [card.id, card])) as Record<string, Card>
+export const lessons: Lesson[] = cards.flatMap((card) => [
+  createCardLesson(card.id, 'basic'),
+  createCardLesson(card.id, 'intermediate'),
+  createCardLesson(card.id, 'advanced'),
+])

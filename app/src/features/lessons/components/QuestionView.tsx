@@ -1,52 +1,79 @@
-import type { Card, Lesson, LessonQuestion } from '../data/types'
+import { useEffect, useRef } from 'react'
+import type { Card, CardExercise } from '../data/types'
 import { AnswerFeedback } from './AnswerFeedback'
 import { AnswerList } from './AnswerList'
 import { CardArtwork } from './CardArtwork'
+import { ExerciseSpread } from './ExerciseSpread'
 import { ProgressBar } from './ProgressBar'
 
 type QuestionViewProps = {
-  lesson: Lesson
   card: Card
-  question: LessonQuestion
+  cardsById: Record<string, Card>
+  exercise: CardExercise
   questionIndex: number
   selectedChoice: number | null
-  progress: number
-  selectedAnswerIsCorrect: boolean
+  roundLabel: string
   onAnswer: (index: number) => void
   onNext: () => void
 }
 
 export function QuestionView({
-  lesson,
-  card,
-  question,
-  questionIndex,
-  selectedChoice,
-  progress,
-  selectedAnswerIsCorrect,
-  onAnswer,
-  onNext,
+  card, cardsById, exercise, questionIndex, selectedChoice, roundLabel, onAnswer, onNext,
 }: QuestionViewProps) {
+  const layoutRef = useRef<HTMLElement>(null)
+  const verdictRef = useRef<HTMLParagraphElement>(null)
+  const previousId = useRef(exercise.id)
+
+  useEffect(() => {
+    const advanced = previousId.current !== exercise.id
+    previousId.current = exercise.id
+    const behavior = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
+    if (selectedChoice !== null) {
+      const verdict = verdictRef.current
+      if (!verdict) return
+      verdict.focus({ preventScroll: true })
+      const rect = verdict.getBoundingClientRect()
+      const feedbackBottom = verdict.closest('.answer-feedback')?.getBoundingClientRect().bottom ?? rect.bottom
+      if (rect.top < 0 || (feedbackBottom > window.innerHeight && rect.top > 24)) {
+        verdict.scrollIntoView?.({ block: 'start', behavior })
+      }
+    } else if (advanced) {
+      const layout = layoutRef.current
+      if (!layout) return
+      layout.focus({ preventScroll: true })
+      if (layout.getBoundingClientRect().top < 0) layout.scrollIntoView?.({ block: 'start', behavior })
+    }
+  }, [exercise.id, selectedChoice])
+
   return (
-    <section className="lesson-layout" aria-labelledby="lesson-title">
+    <section ref={layoutRef} tabIndex={-1} className="lesson-layout" aria-label="Ronda de práctica">
       <div className="lesson-top">
-        <CardArtwork card={card} variant="lesson" />
+        {exercise.spread === 'single' && <CardArtwork card={card} variant="lesson" />}
         <div className="lesson-progress">
-          <ProgressBar current={questionIndex + 1} total={lesson.questions.length} percent={progress} />
+          <p className="eyebrow">{roundLabel}</p>
+          <ProgressBar current={questionIndex + 1} total={5} percent={(questionIndex + 1) * 20} />
         </div>
       </div>
-
+      <ExerciseSpread exercise={exercise} cardsById={cardsById} />
       <div className="question-panel">
-        <h1 id="lesson-title">{question.prompt}</h1>
-        <AnswerList choices={question.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
-        {selectedChoice !== null && (
-          <AnswerFeedback question={question} correct={selectedAnswerIsCorrect} />
+        <div className="question-introduction">
+          <p className="question-context">{exercise.context}</p>
+          <h1 id="lesson-title">{exercise.question}</h1>
+        </div>
+        {exercise.spread === 'single' ? (
+          <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
+        ) : (
+          <details key={exercise.id} className="reflection-options">
+            <summary>Mostrar opciones</summary>
+            <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
+          </details>
         )}
+        {selectedChoice !== null && <AnswerFeedback exercise={exercise} selectedChoice={selectedChoice} verdictRef={verdictRef} />}
       </div>
-
       {selectedChoice !== null && (
         <button className="continue-button" onClick={onNext}>
-          Siguiente <span aria-hidden="true">→</span>
+          {questionIndex === 4 ? 'Ver resultado' : 'Siguiente'}
         </button>
       )}
     </section>

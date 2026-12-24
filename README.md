@@ -2,9 +2,9 @@
 
 Arcania es un prototipo educativo en español. Sigue estos pasos para instalar las herramientas, ejecutar la aplicación y verificar el piloto localmente.
 
-El menú principal abre **Mi Grimorio**: un libro interactivo con las 22 cartas de los Arcanos Mayores, cuatro por página. Las cartas empiezan boca abajo y se voltean al pulsarlas; una vez reveladas no vuelven al dorso, y un segundo toque abre su lección cuando existe. Puedes cambiar de página deslizando, con las flechas o con las teclas `←`/`→`.
+El menú principal abre **Mi Grimorio**: un libro interactivo con las 22 cartas de los Arcanos Mayores, hasta doce por página. Las cartas empiezan boca abajo y se voltean al pulsarlas; una vez reveladas no vuelven al dorso, y un segundo toque abre su lección cuando existe. Puedes cambiar de página deslizando, con las flechas o con las teclas `←`/`→`.
 
-La lección también se lee dentro del libro abierto y el arte de la carta es el elemento principal de la vista. Sus secciones **Descubrir**, **Observar** y **Lección**, las preguntas y el resumen final comparten la página de pergamino y la paleta violeta/dorada del grimorio. La ficha crece según el contenido; **Continuar** en Descubrir abre Observar, y el botón de volver regresa siempre a Mi Grimorio.
+Cada carta ofrece **Descubrir**, **Observar** y **Lección** dentro del libro abierto. Las rondas incluyen lecturas de una carta, tiradas temporales y la Cruz Celta; el contenido se desplaza verticalmente cuando es necesario.
 
 ## Requisitos
 
@@ -24,7 +24,6 @@ git --version
 ```bash
 git clone https://github.com/JuanQuilapi/Arcania.git
 cd Arcania
-git switch --track origin/codex/fool-pilot
 cd app
 npm ci
 npm run dev
@@ -69,19 +68,18 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
 
 - `app/src/App.tsx`: composición de la aplicación; resuelve rutas, progreso y pantallas de menú, grimorio y lecciones.
 - `app/src/features/grimoire/`: libro interactivo de cartas.
-  - `domain/`: paginación pura (4 cartas por página).
+  - `domain/`: paginación pura (12 cartas por página).
   - `components/`: `GrimoireScreen`, la carta con volteo 3D y sus tests.
   - `useGrimoirePager.ts`: página actual, dirección de la animación y navegación.
   - `grimoire.css`: estilos y animaciones del libro.
 - `app/src/features/menu/`: menú principal temático y su entrada única «Mi Grimorio».
 - `app/src/features/lessons/`: todo el feature de lecciones (datos, lógica, hook, componentes, estilos y tests).
-  - `data/cards/`: una carpeta por carta de los Arcanos Mayores. El Loco conserva tres niveles (`basicLesson.ts`, `intermediateLesson.ts` y `advancedLesson.ts`); el resto de las cartas usa `index.ts` con un nivel básico de cinco preguntas. `createBasicLesson.ts` arma la lección y `data/sources.ts` centraliza las fuentes de Waite. `card.ts` y `majorArcanaCards.ts` conservan identidad, imagen, atribución y las secciones `discover` (resumen y palabras clave) y `observe` (símbolos y significados) que alimentan las pestañas Descubrir y Observar. Mantén las fuentes verificables al editar.
-  - `domain/`: reducer puro, selectores, estados de desbloqueo por carta, estrellas y etiquetas de dificultad.
-  - `components/`: bienvenida con pestañas, preguntas, retroalimentación y resumen final; reciben los datos por props.
-  - `lesson-book.css`: adaptación de la ficha al libro abierto y variables visuales `--card-*`; `lessons.css` conserva los estilos base.
-  - `observe.css`: estilos y variables `--observe-*` de la ilustración interactiva, indicadores, progreso y ventana de significado. `InteractiveTarotCard` (exportado por el feature) recibe la carta, símbolos y estado por props; `ObserveView` presenta el progreso y los símbolos sin coordenadas, y `SymbolSheet` (también exportado) gestiona la consulta accesible.
-  - `data/cards/fool/card.ts`: coordenadas porcentuales editables de El Loco (referidas a la imagen original, desde la esquina superior izquierda); las demás cartas siguen consultables en lista hasta disponer de sus propias coordenadas.
-  - `useLessonProgress.ts`: guarda en `localStorage` los niveles completados; las estrellas de cada carta se calculan a partir de ese progreso al recargar.
+  - `data/cards/`: cada carta conserva sus datos, atribución, símbolos y léxico de interpretación.
+  - `data/exerciseBank.ts`: compone ejercicios bajo demanda a partir de esos datos.
+  - `domain/`: reglas de desbloqueo, muestreo, dominio, repaso y práctica libre.
+  - `components/`: pestañas, tiradas, retroalimentación y resultados.
+  - `observe.css`: ilustración interactiva, indicadores, progreso y ventana de significado.
+  - `useSmartPractice.ts`, `usePracticeSession.ts` y `useLessonProgress.ts`: estado de las rondas y progreso local.
 - `app/src/shared/components/`: header y estilos compartidos; `arcane.css` define el tema violeta/dorado, `ArcaneBook` la página fija de Mi Grimorio y `GrimoirePage` el fondo extensible de las fichas (tres segmentos del mismo PNG, con repetición vertical del papel central).
 - `app/public/images/grimoire/`: libro del menú, página del grimorio y dorso de carta.
 - `app/content/major-arcana/`: contenido generado desde Wikimedia Commons y Wikisource; no edites las imágenes a mano.
@@ -92,24 +90,26 @@ La ruta directa `#/lecciones/<id>` sigue disponible para abrir una lección conc
 
 La ficha de autoría, fuente y licencia de cada imagen se conserva en los datos (`data/cards/.../card.ts` y el manifiesto) y se muestra debajo de la ilustración en la vista de la carta. No presupongas una licencia general del proyecto: no se especifica una licencia de repositorio en esta guía.
 
-## Secciones de cada carta
+## Estudiar y repasar
 
-Antes de empezar el cuestionario, cada carta muestra tres pestañas: **Descubrir** (resumen y palabras clave), **Observar** (símbolos de la imagen y su significado) y **Lección** (introducción y botón para continuar). Si una carta no tuviera símbolos propios, la pestaña Observar recurre a la primera pregunta como punto de atención.
+1. Revela una carta y consulta **Descubrir** y **Observar**.
+2. En **Lección**, completa una práctica de cinco ejercicios. Después aprueba dos evaluaciones distintas con al menos 4 de 5 respuestas correctas cada una.
+3. Cada nivel dominado concede una estrella y habilita el siguiente nivel de esa carta. Los niveles anteriores se pueden repasar sin perder estrellas.
 
-El contenido de la vista se desplaza verticalmente cuando no cabe en la pantalla, tanto en móvil como en la ventana de escritorio, sin recortar el inicio del contenido; el fondo de papel se extiende junto con la ficha.
+Cada carta tiene bancos de 15 ejercicios de una carta, 30 de tirada temporal y 40 de Cruz Celta. Las rondas seleccionan cinco ejercicios; la práctica libre combina cartas ya estudiadas y no concede estrellas ni desbloqueos. El aviso **Repaso pendiente** señala ejercicios cuya revisión corresponde; los intervalos son de 1, 3, 7, 14 y 30 días.
 
 ## Escalar Observar a otras cartas
 
-El componente de Observar ya está implementado. Actualmente solo **El Loco** tiene coordenadas; las demás cartas muestran sus símbolos en una lista de consulta. Para incorporar otra carta normalmente basta con editar sus datos y añadir pruebas de validación: no hace falta reconstruir la ficha, el grimorio ni los componentes visuales.
+**Observar** permite consultar los símbolos sobre la ilustración. El Loco tiene coordenadas; los símbolos sin coordenadas se muestran en una lista. Para ampliar la interacción, edita los datos de la carta y añade pruebas sin reconstruir la ficha ni el grimorio.
 
 ### Dónde editar
 
 - [El Loco: `card.ts`](app/src/features/lessons/data/cards/fool/card.ts): ejemplo completo de símbolos con `id` y `position`.
-- [Las demás cartas: `majorArcanaCards.ts`](app/src/features/lessons/data/cards/majorArcanaCards.ts): localiza la carta por su `id` (por ejemplo, `magician`) y edita únicamente los objetos de su arreglo `observe`. Los nombres, significados y textos educativos existentes se conservan tal como están.
+- Las demás cartas tienen su propio `card.ts` en `app/src/features/lessons/data/cards/<id>/`. Edita únicamente su arreglo `observe` y conserva los textos educativos existentes.
 - [Modelo `CardSymbol`](app/src/features/lessons/data/types.ts): admite `id?`, `symbol`, `meaning`, `additionalInfo?` y `position?`. `additionalInfo` es opcional y solo debe usarse si la información ya existe y corresponde al símbolo; no se debe inventar.
 - [Lógica de exploración](app/src/features/lessons/domain/observation.ts): si un símbolo no tiene `id`, usa el nombre existente como identificador de respaldo. Al añadir un `id`, usa un valor estable y único dentro de esa carta, por ejemplo `white-dog`; no cambies el nombre visible ni reutilices un identificador para otro símbolo.
 
-Ejemplo real de El Loco (no copiar estas coordenadas a otras cartas):
+Ejemplo real de El Loco (no copies estas coordenadas a otras cartas):
 
 ```ts
 {
@@ -122,7 +122,7 @@ Ejemplo real de El Loco (no copiar estas coordenadas a otras cartas):
 
 ### Método y alcance
 
-1. Abre la ilustración indicada por `image.localPath` de esa carta. Para las cartas del registro, se genera a partir de `file` en `app/public/images/major-arcana/`; El Loco usa `app/public/images/the-fool-rws.png`. No edites ni sustituyas la imagen original.
+1. Abre la ilustración indicada por `image.localPath` de esa carta. Usa la ruta de imagen declarada en el archivo de esa carta. No edites ni sustituyas la imagen original.
 2. Inspecciona visualmente esa imagen y localiza cada símbolo del arreglo `observe`. Usa las dimensiones originales y calcula `x = (pixelX / ancho) * 100` e `y = (pixelY / alto) * 100`. El origen `(0, 0)` es la esquina superior izquierda y `(100, 100)` la inferior derecha. No bases las posiciones solo en el texto ni en otras versiones de la carta.
 3. Añade `position: { x, y }` al símbolo correspondiente; no uses coordenadas en píxeles ni inventes posiciones. Si no puedes inspeccionar visualmente la imagen, deja `position` ausente e informa qué queda pendiente de revisión manual. Si solo identificas algunos símbolos, añade solo esos y deja los demás en la lista.
 4. Para zonas amplias (como un precipicio), elige un punto reconocible dentro del símbolo y registra el criterio en la entrega si hay ambigüedad. Si dos indicadores quedan demasiado cerca, revisa sus centros con la imagen real: el círculo visible es de 22 px y el área táctil de 44 × 44 px.
@@ -135,34 +135,23 @@ Ejemplo real de El Loco (no copiar estas coordenadas a otras cartas):
 - Revisa 360 × 800, 390 × 844, 430 × 932 y escritorio. Comprueba proporción de la carta, estabilidad de los puntos, ausencia de desbordamiento horizontal, apertura y reapertura del significado, contador sin duplicados, cierres del bottom sheet y navegación entre pestañas.
 - Añade pruebas junto al feature en [ObserveView.test.tsx](app/src/features/lessons/components/ObserveView.test.tsx) o en una prueba co-localizada; para datos nuevos, verifica posiciones y que los significados existentes no hayan cambiado. Genera capturas del estado inicial, de un significado abierto y de todos los símbolos explorados si la validación visual está disponible.
 
-### Plantilla para un futuro prompt
+### Solicitar coordenadas para otra carta
 
-> Implementa las coordenadas de Observar para **[nombre de la carta]** (`id`: **[id]**). Sigue la sección «Escalar Observar a otras cartas» del README. Revisa sus símbolos existentes y la ilustración real del repositorio; no modifiques nombres, significados, textos educativos ni imágenes. Añade solo posiciones verificadas con identificadores estables y deja pendientes las que no puedas inspeccionar. Reutiliza los componentes actuales; no cambies el progreso global, XP ni las otras pestañas. Ejecuta pruebas, lint, build y validación visual en los viewports indicados. Entrega archivos, coordenadas, método, pendientes y capturas.
+> Implementa las coordenadas de Observar para **[nombre]** (`id`: **[id]**). Sigue esta sección, revisa la ilustración real y conserva los textos e imágenes existentes. Añade solo posiciones verificadas; informa qué símbolos quedan pendientes y ejecuta las comprobaciones indicadas.
 
-## Progreso y estrellas
+## Progreso y límites
 
-Mi Grimorio muestra, para cada carta revelada, su nivel disponible y hasta tres estrellas. Cada nivel completado suma una estrella; una carta de un solo nivel obtiene las tres estrellas al completarlo. El progreso se guarda en `localStorage` (`arcania.lesson-progress.v1`), de modo que las estrellas se conservan al recargar.
+El navegador guarda las cartas reveladas, los niveles completados y el estado de práctica en `localStorage`. El progreso anterior compatible se conserva al volver a abrir la aplicación. Si el almacenamiento está bloqueado, el progreso sigue disponible durante la sesión, pero puede perderse al recargar. Borrar los datos del navegador también borra el progreso local.
 
-El desbloqueo es por carta: el nivel 1 de cada carta está disponible desde el inicio y los niveles siguientes se habilitan al completar el anterior. Así puedes estudiar cualquier carta sin recorrer antes las demás.
+No se requiere una cuenta ni un servidor para guardar el progreso. Esto **no** garantiza que la aplicación funcione sin conexión; la instalación PWA y la exportación de progreso no están disponibles.
 
-## Prueba manual del piloto
+## Verificación manual
 
-- [ ] El menú principal muestra «Mi Grimorio» con el libro morado.
-- [ ] Al abrirlo aparece el libro con 4 cartas boca abajo y el indicador «Página 1 de 6».
-- [ ] Deslizar, usar las flechas o pulsar `←`/`→` cambia de página con animación.
-- [ ] Tocar una carta la voltea y ya no vuelve al dorso; muestra su arte, su nivel y sus estrellas.
-- [ ] Un segundo toque abre la lección cuando la carta tiene una disponible o completada.
-- [ ] Las cartas bloqueadas se marcan como tales.
-- [ ] Cada carta muestra las pestañas Descubrir, Observar y Lección con su resumen, palabras clave y símbolos.
-- [ ] La lección se muestra dentro de la página del libro abierto, con el arte de la carta como elemento principal.
-- [ ] La ficha muestra los créditos de ilustración y el enlace de licencia.
-- [ ] El botón de volver de la lección regresa a Mi Grimorio, no a una grilla.
-- [ ] El nivel 1 de cada carta está disponible al empezar; los niveles siguientes de El Loco aparecen bloqueados.
-- [ ] Cada nivel tiene cinco preguntas y muestra retroalimentación, explicación y enlace a la fuente.
-- [ ] Al completar un nivel se desbloquea el siguiente y se suma una estrella a la carta.
-- [ ] Las estrellas y los niveles completados se conservan al recargar; las lecciones se pueden repetir.
-
-La aplicación actual es un piloto. La instalación de PWA, el uso sin conexión y la exportación de progreso siguen pendientes; no forman parte de los pasos anteriores.
+- [ ] Revela una carta, recarga y comprueba que permanece revelada.
+- [ ] Completa una práctica y dos evaluaciones aprobadas; verifica la estrella y el siguiente nivel.
+- [ ] Repasa un nivel dominado sin perder estrellas y comprueba los avisos de repaso.
+- [ ] Tras estudiar dos cartas, inicia **Práctica libre** y verifica que no desbloquea niveles.
+- [ ] En una pantalla estrecha, revisa las posiciones de la tirada, las opciones y la retroalimentación.
 
 ## Despliegue
 

@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import type { Card, CardSymbol, Lesson } from '../data/types'
 import { exploreSymbol, getSymbolId } from '../domain/observation'
 import { CardArtwork } from './CardArtwork'
@@ -10,6 +10,9 @@ type WelcomeViewProps = {
   activeTab: WelcomeTab
   onTabChange: (tab: WelcomeTab) => void
   onBegin: () => void
+  onReview?: () => void
+  actionLabel: string
+  progressLabel: string
 }
 
 export type WelcomeTab = 'discover' | 'observe' | 'lesson'
@@ -20,38 +23,23 @@ const tabs = [
   { id: 'lesson', label: 'Lección', icon: '▤' },
 ] as const
 
-export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin }: WelcomeViewProps) {
+export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin, onReview, actionLabel, progressLabel }: WelcomeViewProps) {
+
   const [exploration, setExploration] = useState<Record<string, string[]>>({})
   const [selection, setSelection] = useState<{ cardId: string; symbol: CardSymbol } | null>(null)
   const explored = exploration[card.id] ?? []
   const selected = selection?.cardId === card.id ? selection.symbol : null
-
-  const observeItems = useMemo(() => {
-    if (card.observe && card.observe.length > 0) {
-      return card.observe
-    }
-
-    const firstQuestion = lesson.questions[0]
-    if (!firstQuestion) {
-      return []
-    }
-
-    return [
-      {
-        id: 'attention-point',
-        symbol: 'Punto de atención',
-        meaning: firstQuestion.explanation,
-      },
-    ]
-  }, [card.observe, lesson.questions])
-
-  const keywords = card.discover?.keywords ?? []
+  const observeItems = card.observe?.length
+    ? card.observe
+    : [{ id: 'attention-point', symbol: 'Punto de atención', meaning: lesson.intro }]
 
   const selectSymbol = (symbol: CardSymbol) => {
     const symbolId = getSymbolId(symbol)
     setExploration((previous) => ({ ...previous, [card.id]: exploreSymbol(previous[card.id] ?? [], symbolId) }))
     setSelection({ cardId: card.id, symbol })
   }
+
+  const keywords = card.discover?.keywords ?? []
 
   const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number
@@ -125,15 +113,8 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin }: W
 
           <article id="card-panel-observe" className="card-preview-panel" role="tabpanel" aria-labelledby="card-tab-observe" hidden={activeTab !== 'observe'}>
             {activeTab === 'observe' && (
-              <ObserveView
-                card={card}
-                symbols={observeItems}
-                explored={explored}
-                selected={selected}
-                onSelect={selectSymbol}
-                onClose={() => setSelection(null)}
-                onContinue={() => onTabChange('lesson')}
-              />
+              <ObserveView card={card} symbols={observeItems} explored={explored} selected={selected}
+                onSelect={selectSymbol} onClose={() => setSelection(null)} onContinue={() => onTabChange('lesson')} />
             )}
           </article>
 
@@ -141,12 +122,13 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin }: W
             <h2>{lesson.title}</h2>
             <p>{lesson.intro}</p>
             <p className="lesson-length">
-              {lesson.questions.length} preguntas <span aria-hidden="true">·</span>{' '}
+              5 preguntas <span aria-hidden="true">·</span>{' '}
               {lesson.estimatedMinutes} min
             </p>
-            <button className="primary-button" onClick={onBegin}>
-              Continuar <span aria-hidden="true">→</span>
-            </button>
+            <p>{progressLabel}</p>
+            <p>Primero practica. Después, completa dos evaluaciones distintas con al menos 4 de 5 respuestas correctas.</p>
+            <button className="primary-button" onClick={onBegin}>{actionLabel}</button>
+            {onReview && <button className="text-button" onClick={onReview}>Repasar ahora</button>}
           </article>
       </div>
     </section>

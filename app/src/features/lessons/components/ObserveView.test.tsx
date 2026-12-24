@@ -1,8 +1,9 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { foolCard } from '../data/cards/fool'
+import { card as foolCard } from '../data/cards/fool'
 import type { Card } from '../data/types'
 import { LessonsScreen } from './LessonsScreen'
+import { createPracticeState, recordPracticeRound } from '../domain/smartPractice'
 
 afterEach(cleanup)
 
@@ -13,17 +14,24 @@ const lesson = {
   difficulty: 'basic' as const,
   eyebrow: '',
   title: 'Prueba',
-  intro: '',
+  intro: 'Explicación de respaldo',
   estimatedMinutes: 1,
-  completionTitle: '',
-  completionCopy: '',
-  questions: [{ id: 'one', prompt: 'Pregunta', choices: [], explanation: 'Explicación de respaldo', source: { title: '', url: '' } }],
+
 }
 
 const symbols = foolCard.observe!
 
+function screenFor(card: Card) {
+  const currentLesson = { ...lesson, cardId: card.id }
+  return <LessonsScreen card={card} lesson={currentLesson} cardsById={{ [card.id]: card }}
+    cardLessons={[{ lesson: currentLesson, unlocked: true, mastered: false }]}
+    mastered={false} practiceState={createPracticeState()}
+    onRecord={(round) => recordPracticeRound(createPracticeState(), { ...round, now: 1 })}
+    onOpenLesson={() => {}} onHome={() => {}} onBackToGrimoire={() => {}} />
+}
+
 function openObserve(card = foolCard) {
-  render(<LessonsScreen card={card} lesson={{ ...lesson, cardId: card.id }} />)
+  render(screenFor(card))
   fireEvent.click(screen.getByRole('tab', { name: /observar/i }))
 }
 
@@ -124,20 +132,20 @@ describe('Observar', () => {
 
   it('keeps a card with no coordinates and no symbols usable, and isolates state by card', async () => {
     const noCoordinates = { ...foolCard, id: 'another', observe: [{ symbol: 'Sin coordenadas', meaning: 'Visible en la lista' }] }
-    const { rerender } = render(<LessonsScreen card={noCoordinates} lesson={{ ...lesson, cardId: 'another' }} />)
+    const { rerender } = render(screenFor(noCoordinates))
     fireEvent.click(screen.getByRole('tab', { name: /observar/i }))
     expect(screen.queryByRole('button', { name: 'Sin coordenadas' })).toBeNull()
     expect(screen.getByText('Visible en la lista')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /consultar sin coordenadas/i }))
     await closeWith('Entendido')
     expect(screen.getByText('1/1 símbolos explorados')).toBeTruthy()
-    rerender(<LessonsScreen card={foolCard} lesson={lesson} />)
+    rerender(screenFor(foolCard))
     expect(screen.getByText('0/4 símbolos explorados')).toBeTruthy()
-    rerender(<LessonsScreen card={noCoordinates} lesson={{ ...lesson, cardId: 'another' }} />)
+    rerender(screenFor(noCoordinates))
     expect(screen.getByText('1/1 símbolos explorados')).toBeTruthy()
 
-    rerender(<LessonsScreen card={{ ...noCoordinates, observe: [] }} lesson={{ ...lesson, cardId: 'another' }} />)
+    rerender(screenFor({ ...noCoordinates, observe: [] }))
     expect(screen.getByRole('button', { name: /consultar punto de atención/i })).toBeTruthy()
-    expect(screen.getByText('Explicación de respaldo')).toBeTruthy()
+    expect(within(screen.getByRole('list', { name: /símbolos para consultar/i })).getByText('Explicación de respaldo')).toBeTruthy()
   })
 })

@@ -14,17 +14,22 @@ const cardsPerPage = 12
 
 type GrimoireScreenProps = {
   cards: GrimoireCardModel[]
+  discoveredCardIds: readonly string[]
+  onDiscoverCard: (cardId: string) => void
   onHome: () => void
   onOpenLesson?: (lessonId: string) => void
+  onMixedPractice?: () => void
+  hasDueReview?: boolean
 }
 
-export function GrimoireScreen({ cards, onHome, onOpenLesson }: GrimoireScreenProps) {
+export function GrimoireScreen({ cards, discoveredCardIds, onDiscoverCard, onHome, onOpenLesson, onMixedPractice, hasDueReview }: GrimoireScreenProps) {
   const pages = useMemo(() => paginate(cards, cardsPerPage), [cards])
   const { pageIndex, direction, goTo, next, prev, isFirstPage, isLastPage } =
     useGrimoirePager(pages.length)
-  const [revealedIds, setRevealedIds] = useState<ReadonlySet<string>>(() => new Set())
+  const [revealedIds, setRevealedIds] = useState<ReadonlySet<string>>(() => new Set(discoveredCardIds))
   const swipeStart = useRef<{ x: number; y: number } | null>(null)
   const suppressClickUntil = useRef(0)
+
 
   const discoveredCount = useMemo(
     () => cards.filter((card) => revealedIds.has(card.id)).length,
@@ -43,6 +48,7 @@ export function GrimoireScreen({ cards, onHome, onOpenLesson }: GrimoireScreenPr
         updated.add(card.id)
         return updated
       })
+      onDiscoverCard(card.id)
       return
     }
 
@@ -93,6 +99,8 @@ export function GrimoireScreen({ cards, onHome, onOpenLesson }: GrimoireScreenPr
       <section className="grimoire-layout" aria-labelledby="grimoire-title">
         <div className="grimoire-heading">
           <h1 id="grimoire-title">Mi Grimorio</h1>
+          {hasDueReview && <p className="grimoire-review-notice">Repaso pendiente</p>}
+          {onMixedPractice && <button type="button" className="grimoire-practice-button" onClick={onMixedPractice}>Práctica libre</button>}
         </div>
 
         {pages.length > 0 ? (

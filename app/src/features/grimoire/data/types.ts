@@ -13,4 +13,5 @@ export type GrimoireCard = {
   maxStars: number
   completedLessons: number
   totalLessons: number
+  reviewDue?: boolean
 }

@@ -1,6 +1,7 @@
 export type LessonChoice = {
   label: string
   correct: boolean
+  rationale: string
 }
 
 export type LessonSource = {
@@ -9,14 +10,6 @@ export type LessonSource = {
 }
 
 export type LessonDifficulty = 'basic' | 'intermediate' | 'advanced'
-
-export type LessonQuestion = {
-  id: string
-  prompt: string
-  choices: LessonChoice[]
-  explanation: string
-  source: LessonSource
-}
 
 export type ImageAttribution = {
   alt: string
@@ -63,7 +56,55 @@ export type Lesson = {
   title: string
   intro: string
   estimatedMinutes: number
-  completionTitle: string
-  completionCopy: string
-  questions: LessonQuestion[]
+}
+
+export type ExerciseSpread = 'single' | 'temporal' | 'celtic'
+export type TemporalPosition = 'past' | 'present' | 'possible-future'
+
+export type ExerciseCard = {
+  position: TemporalPosition | number
+  cardId: string
+}
+
+export type ExerciseFormat = 'direct' | 'consultation' | 'decision' | 'reader'
+
+export type SingleAnswer = { label: string; rationale: string }
+
+export type CardExercise = {
+  id: string
+  scenarioId: string
+  scopeId: string
+  spread: ExerciseSpread
+  targetCardId: string
+  targetPosition: TemporalPosition | number
+  cards: ExerciseCard[]
+  linkedPositions: number[]
+  context: string
+  format?: ExerciseFormat
+  question: string
+  choices: LessonChoice[]
+  sources: LessonSource[]
+}
+
+export type CardReading = {
+  challenge: string
+  theme: string
+  resource: string
+  risk: string
+  past: string
+  present: string
+  future: string
+}
+
+export type CardExerciseLexicon = {
+  reading: CardReading
+  contrasts: readonly [string, string]
+  companions: readonly string[]
+  facets: readonly [string, string, string, string, string, string]
+  symbol: string
+  action: string
+  tension: string
+  reflection: string
+  cautions: readonly [string, string]
+  singleAnswers: readonly SingleAnswer[]
 }

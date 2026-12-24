@@ -1,25 +1,64 @@
-﻿import { GrimoireScreen, type GrimoireCardStatus } from './features/grimoire'
+﻿import { useEffect, useState } from 'react'
+import { GrimoireScreen, type GrimoireCardStatus } from './features/grimoire'
 import {
   cards,
   cardsById,
   getCardLessonStatus,
   getCardProgress,
-  getNextLesson,
+  getStudiedLessons,
+  getDueLessonIds,
   lessons,
   LessonsScreen,
+  MixedPracticeScreen,
   maxCardStars,
+  useDiscoveredCards,
   useLessonProgress,
+  useSmartPractice,
+  type PracticeAnswer,
+  type PracticeRoundType,
 } from './features/lessons'
 import { mainMenuEntries, MenuScreen, type MainMenuEntryId } from './features/menu'
 import { useHashRoute } from './shared/navigation'
 
 function App() {
   const { route, navigate } = useHashRoute()
-  const { completedLessonIds, completeLesson } = useLessonProgress()
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const refresh = () => setNow(Date.now())
+    window.addEventListener('hashchange', refresh)
+    return () => window.removeEventListener('hashchange', refresh)
+  }, [])
+  const { completedLessonIds: legacyCompleted, completeLesson } = useLessonProgress()
+  const { state: practiceState, record } = useSmartPractice()
+  const completedLessonIds = [...new Set([
+    ...legacyCompleted,
+    ...Object.entries(practiceState.scopes).filter(([, scope]) => scope.masteredAt !== null).map(([id]) => id),
+  ])]
+  const studiedLessons = getStudiedLessons(lessons, completedLessonIds, practiceState)
+  const dueLessonIds = getDueLessonIds(practiceState, studiedLessons, now)
+  const { discoveredCardIds, discoverCard } = useDiscoveredCards(
+    cards.map((card) => card.id),
+    completedLessonIds,
+    lessons,
+  )
 
   const openLesson = (lessonId: string) => navigate({ name: 'lesson', lessonId })
   const openGrimoire = () => navigate({ name: 'grimoire' })
   const openMenu = () => navigate({ name: 'menu' })
+  const recordRound = (round: {
+    roundId: string
+    scopeId: string
+    roundType: PracticeRoundType
+    answers: PracticeAnswer[]
+  }) => {
+    const result = record(round)
+    if (result.mastered) {
+      completeLesson(round.scopeId)
+      const lesson = lessons.find((item) => item.id === round.scopeId)
+      if (lesson) discoverCard(lesson.cardId)
+    }
+    return result
+  }
 
   const grimoireCards = cards.map((card) => {
     const cardLessons = lessons.filter((lesson) => lesson.cardId === card.id)
@@ -54,19 +93,29 @@ function App() {
       maxStars: maxCardStars,
       completedLessons: progress.completedLessons,
       totalLessons: progress.totalLessons,
+      reviewDue: cardLessons.some((lesson) => dueLessonIds.has(lesson.id)),
     }
   })
 
   const renderGrimoire = () => (
     <GrimoireScreen
       cards={grimoireCards}
+      discoveredCardIds={discoveredCardIds}
+      onDiscoverCard={discoverCard}
       onHome={openMenu}
       onOpenLesson={openLesson}
+      onMixedPractice={() => navigate({ name: 'mixed-practice' })}
+      hasDueReview={dueLessonIds.size > 0}
     />
   )
 
   if (route.name === 'grimoire') {
     return renderGrimoire()
+  }
+
+  if (route.name === 'mixed-practice') {
+    return <MixedPracticeScreen studied={studiedLessons} cardsById={cardsById} practiceState={practiceState}
+      onRecord={recordRound} onBack={openGrimoire} onHome={openMenu} />
   }
 
   if (route.name === 'lesson') {
@@ -77,18 +126,24 @@ function App() {
       : false
 
     if (lesson && card && isUnlocked) {
-      const nextLesson = getNextLesson(lessons, lesson.id)
+      const cardLessons = lessons.filter((item) => item.cardId === card.id).map((item) => ({
+        lesson: item,
+        unlocked: getCardLessonStatus(lessons, item.id, completedLessonIds) !== 'locked',
+        mastered: completedLessonIds.includes(item.id),
+      }))
 
       return (
         <LessonsScreen
           key={lesson.id}
           lesson={lesson}
           card={card}
+          cardsById={cardsById}
+          cardLessons={cardLessons}
+          mastered={completedLessonIds.includes(lesson.id)}
+          practiceState={practiceState}
+          onRecord={recordRound}
+          onOpenLesson={openLesson}
           onHome={openMenu}
-          onBack={openGrimoire}
-          onComplete={completeLesson}
-          nextLesson={nextLesson}
-          onNextLesson={nextLesson ? () => openLesson(nextLesson.id) : undefined}
           onBackToGrimoire={openGrimoire}
         />
       )

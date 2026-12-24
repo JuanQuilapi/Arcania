@@ -1,0 +1,17 @@
+export const singleScenes = [
+  'Lucía inicia un proyecto de huerto sin saber todavía cuánto sol recibe el patio.',
+  'Diego y Ana llevan meses juntos y ahora quieren pasar algunos fines de semana por separado.',
+  'Marta recibió una oferta para coordinar a su equipo, pero no conoce bien las tareas.',
+  'Iván lleva dos semanas sin avanzar en una ilustración que antes le entusiasmaba.',
+  'Una familia discute sobre las visitas del domingo; cada persona entendió algo distinto.',
+  'Elena prepara una caminata larga y necesita entrenar durante varios meses.',
+  'Raúl termina su contrato en una oficina donde trabajó durante cinco años.',
+  'Nora recibió una invitación para colaborar en una tienda que apenas conoce.',
+  'Pablo cree que un mensaje breve de su amiga expresa enojo, pero no tiene más datos.',
+  'Dos compañeros comparten una tarea y uno está asumiendo casi todo el trabajo.',
+  'El grupo organiza un taller, pero el local reservado ya no está disponible.',
+  'Clara aprende a tocar el piano y se atasca al cambiar de una nota a otra.',
+  'Andrés quiere ahorrar para estudiar y también desea gastar ese dinero en un viaje.',
+  'Sofía no consiguió el empleo que buscaba y quiere volver a postularse.',
+  'Valeria se mudará a otra ciudad y aún no sabe cómo será su nueva rutina.',
+]
