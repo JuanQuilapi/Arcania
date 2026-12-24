@@ -1,54 +1,39 @@
-import type { Card, Lesson } from '../data/types'
-import { CardArtwork } from './CardArtwork'
+import type { PracticeRoundType } from '../domain/smartPractice'
 
 type CompletionViewProps = {
-  lesson: Lesson
-  card: Card
+  roundType: PracticeRoundType
   score: number
-  nextLessonTitle?: string
-  onRestart: () => void
+  qualifies: boolean
+  mastered: boolean
+  qualifyingCount: number
+  hasNext: boolean
+  onContinue: () => void
   onNextLesson?: () => void
-  onBackToGrimoire?: () => void
+  onBackToGrimoire: () => void
 }
 
 export function CompletionView({
-  lesson,
-  card,
-  score,
-  nextLessonTitle,
-  onRestart,
-  onNextLesson,
-  onBackToGrimoire,
+  roundType, score, qualifies, mastered, qualifyingCount, hasNext,
+  onContinue, onNextLesson, onBackToGrimoire,
 }: CompletionViewProps) {
+  const nextLabel = mastered ? 'Repasar' : roundType === 'practice' || qualifies
+    ? 'Continuar a la evaluación' : 'Repetir evaluación'
   return (
     <section className="completion-card" aria-labelledby="completion-title">
-      <CardArtwork card={card} variant="completion" />
-      <p className="eyebrow">Lección completada</p>
-      <h1 id="completion-title">{lesson.completionTitle}</h1>
-      <p className="completion-score">
-        <strong>{score} de {lesson.questions.length}</strong> correctas
-      </p>
-
+      <p className="eyebrow">{roundType === 'review' || roundType === 'mixed' ? 'Repaso' : roundType === 'practice' ? 'Práctica' : 'Evaluación'}</p>
+      <h1 id="completion-title">{mastered ? 'Nivel dominado' : 'Resultado de la ronda'}</h1>
+      <p className="completion-score"><strong>{score} de 5</strong> correctas</p>
+      <p>{qualifyingCount} de 2 evaluaciones aprobadas.</p>
+      {roundType === 'qualification' && !qualifies && !mastered && (
+        <p>Necesitas al menos 4 de 5 respuestas correctas en una ronda distinta.</p>
+      )}
       <div className="completion-actions">
-        {nextLessonTitle && onNextLesson ? (
-          <button className="primary-button" onClick={onNextLesson}>
-            Siguiente nivel <span aria-hidden="true">→</span>
-          </button>
-        ) : onBackToGrimoire ? (
-          <button className="primary-button" onClick={onBackToGrimoire}>
-            Volver al grimorio
-          </button>
-        ) : null}
-
-        <button className="text-button" onClick={onRestart}>
-          Repetir lección <span aria-hidden="true">↻</span>
-        </button>
-
-        {nextLessonTitle && onBackToGrimoire && (
-          <button className="text-button" onClick={onBackToGrimoire}>
-            Volver al grimorio
-          </button>
+        {mastered && hasNext && onNextLesson && (
+          <button className="primary-button" onClick={onNextLesson}>Siguiente nivel</button>
         )}
+        {!mastered && <button className="primary-button" onClick={onContinue}>{nextLabel}</button>}
+        {mastered && <button className="text-button" onClick={onContinue}>Repasar</button>}
+        <button className="text-button" onClick={onBackToGrimoire}>Volver al grimorio</button>
       </div>
     </section>
   )

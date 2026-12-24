@@ -108,6 +108,22 @@ describe('smart practice sampling', () => {
 })
 
 describe('practice review state', () => {
+  it('prioritizes due mistakes for review without certifying', () => {
+    const ids = exercises.slice(0, 5).map((item) => item.id)
+    const state = recordPracticeRound(createPracticeState(), {
+      roundId: 'practice', scopeId: 'fool-single', roundType: 'practice', answers: answer(ids, 0), now: 0,
+    }).state
+    const selected = selectPracticeExercises({
+      exercises, state, scopeId: 'fool-single', roundType: 'review', now: day, random: () => 0,
+    })
+    expect(new Set(selected.map((item) => item.id))).toEqual(new Set(ids))
+    const result = recordPracticeRound(state, {
+      roundId: 'review', scopeId: 'fool-single', roundType: 'review', answers: answer(ids), now: day,
+    })
+    expect(result.qualifies).toBe(false)
+    expect(result.mastered).toBe(false)
+  })
+
   it('schedules mistakes for one day and correct reviews at 1, 3, 7, 14, then 30 days', () => {
     const ids = exercises.slice(0, 5).map((item) => item.id)
     let state = recordPracticeRound(createPracticeState(), {

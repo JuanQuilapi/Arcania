@@ -10,14 +10,6 @@ export type LessonSource = {
 
 export type LessonDifficulty = 'basic' | 'intermediate' | 'advanced'
 
-export type LessonQuestion = {
-  id: string
-  prompt: string
-  choices: LessonChoice[]
-  explanation: string
-  source: LessonSource
-}
-
 export type ImageAttribution = {
   alt: string
   localPath: string
@@ -55,9 +47,6 @@ export type Lesson = {
   title: string
   intro: string
   estimatedMinutes: number
-  completionTitle: string
-  completionCopy: string
-  questions: LessonQuestion[]
 }
 
 export type ExerciseSpread = 'single' | 'temporal' | 'celtic'

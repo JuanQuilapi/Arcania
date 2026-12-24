@@ -1,5 +1,5 @@
 export type PracticeSpread = 'single' | 'temporal' | 'celtic'
-export type PracticeRoundType = 'practice' | 'qualification' | 'mixed'
+export type PracticeRoundType = 'practice' | 'qualification' | 'review' | 'mixed'
 
 export type PracticeExercise = {
   id: string
@@ -209,8 +209,14 @@ export function selectPracticeExercises({
     }
   }
 
-  add(unseen, 3)
-  add([...dueMistakes, ...dueReviews], 2)
+  if (roundType === 'review') {
+    add(dueMistakes, 5)
+    add(dueReviews, 5)
+    add(unseen, 5)
+  } else {
+    add(unseen, 3)
+    add([...dueMistakes, ...dueReviews], 2)
+  }
   add(shuffled(candidates, random), 5 - selected.length)
   return selected
 }

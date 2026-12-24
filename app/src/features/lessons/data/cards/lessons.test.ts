@@ -69,38 +69,15 @@ describe('Major Arcana lesson content', () => {
           'advanced',
         ])
 
-        for (const lesson of cardLessons) {
-          expect(
-            new Set(
-              lesson.questions.map((question) =>
-                question.choices.findIndex((choice) => choice.correct),
-              ),
-            ),
-          ).toEqual(new Set([0, 1, 2]))
-        }
       }
     }
   })
 
-  it('ships five sourced questions with one correct answer per lesson', () => {
-    const allQuestions = lessons.flatMap((lesson) => lesson.questions)
-
-    expect(allQuestions).toHaveLength(lessons.length * 5)
-    expect(new Set(allQuestions.map((question) => question.id)).size).toBe(allQuestions.length)
-
+  it('ships metadata for every reading level', () => {
+    expect(lessons).toHaveLength(cards.length * 3)
     for (const lesson of lessons) {
-      expect(lesson.questions).toHaveLength(5)
       expect(lesson.intro).toBeTruthy()
-      expect(lesson.completionTitle).toBeTruthy()
-
-      for (const question of lesson.questions) {
-        expect(question.prompt).toBeTruthy()
-        expect(question.choices).toHaveLength(3)
-        expect(new Set(question.choices.map((choice) => choice.label)).size).toBe(3)
-        expect(question.choices.filter((choice) => choice.correct)).toHaveLength(1)
-        expect(question.explanation).toBeTruthy()
-        expect(question.source.url).toMatch(/^https:\/\//)
-      }
+      expect(lesson.title).toBeTruthy()
     }
   })
 })

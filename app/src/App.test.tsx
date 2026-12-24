@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { getLessonExerciseBank, type LessonDifficulty } from './features/lessons'
 
 beforeEach(() => {
   window.localStorage.clear()
@@ -14,17 +15,11 @@ afterEach(() => {
 
 function renderAt(hash: string) {
   window.history.replaceState(null, '', hash)
-  render(<App />)
+  return render(<App />)
 }
 
 function openBasicLesson() {
   renderAt('#/lecciones/fool-basic')
-}
-
-function beginBasicLessonQuiz() {
-  openBasicLesson()
-  fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
-  fireEvent.click(screen.getByRole('button', { name: /continuar/i }))
 }
 
 describe('Menú principal', () => {
@@ -124,96 +119,108 @@ describe('Menú principal', () => {
   })
 })
 
-describe('Lecciones de Arcanos mayores', () => {
-  it('muestra las secciones Descubrir y Observar del Mago', () => {
-    renderAt('#/grimorio')
 
-    fireEvent.click(screen.getByRole('button', { name: /revelar el mago$/i }))
-    fireEvent.click(screen.getByRole('button', { name: /abrir lección de el mago/i }))
+function startRound() {
+  fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
+  fireEvent.click(screen.getByRole('button', { name: /comenzar práctica|continuar a la evaluación|repasar/i }))
+}
 
+function finishRound(cardId: string, difficulty: LessonDifficulty, correctCount: number) {
+  const bank = getLessonExerciseBank(cardId, difficulty)
+  for (let index = 0; index < 5; index += 1) {
+    const prompt = screen.getByRole('heading', { level: 1 }).textContent
+    const exercise = bank.find((item) => item.prompt === prompt)
+    expect(exercise).toBeTruthy()
+    const reveal = screen.queryByText('Mostrar opciones')
+    if (reveal) fireEvent.click(reveal)
+    const wanted = exercise!.choices.find((choice) => choice.correct === (index < correctCount))!
+    const button = screen.getAllByRole('button', { name: /^[a-c]\./i })
+      .find((item) => item.textContent?.includes(wanted.label))
+    expect(button).toBeTruthy()
+    fireEvent.click(button!)
+    expect(screen.getByRole('status')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: index === 4 ? /ver resultado/i : /^siguiente$/i }))
+  }
+}
+
+describe('Práctica de Arcanos mayores', () => {
+  it('muestra Descubrir y Observar sin iniciar una ronda', () => {
+    renderAt('#/lecciones/magician-basic')
     expect(screen.getByText(/voluntad consciente/i)).toBeTruthy()
-    expect(screen.getByRole('list', { name: /palabras clave/i }).textContent).toMatch(
-      /manifestación/i,
-    )
-
     fireEvent.click(screen.getByRole('tab', { name: /observar/i }))
-
     expect(screen.getByRole('heading', { name: /símbolos observables/i })).toBeTruthy()
     expect(screen.getByText(/vara alzada/i)).toBeTruthy()
   })
 
-  it('guarda el nivel básico del Mago y desbloquea el siguiente nivel', () => {
-    renderAt('#/grimorio')
+  it('requiere práctica y dos evaluaciones distintas de 4/5 para desbloquear', () => {
+    const { unmount } = renderAt('#/lecciones/fool-basic')
+    startRound()
+    finishRound('fool', 'basic', 0)
+    expect(screen.getByText(/0 de 5/i)).toBeTruthy()
+    expect(window.localStorage.getItem('arcania.lesson-progress.v1') ?? '').not.toContain('fool-basic')
 
-    fireEvent.click(screen.getByRole('button', { name: /revelar el mago$/i }))
-    fireEvent.click(screen.getByRole('button', { name: /abrir lección de el mago/i }))
+    fireEvent.click(screen.getByRole('button', { name: /continuar a la evaluación/i }))
+    finishRound('fool', 'basic', 3)
+    expect(screen.getByText(/necesitas al menos 4 de 5/i)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /repetir evaluación/i }))
+    finishRound('fool', 'basic', 4)
+    expect(window.localStorage.getItem('arcania.lesson-progress.v1') ?? '').not.toContain('fool-basic')
+    unmount()
+    renderAt('#/lecciones/fool-basic')
     fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
-    fireEvent.click(screen.getByRole('button', { name: /continuar/i }))
-
-    const magicianBasicCorrectIndexes = [0, 1, 2, 1, 1]
-    for (const choiceIndex of magicianBasicCorrectIndexes) {
-      fireEvent.click(screen.getAllByRole('button', { name: /^[a-c]\./i })[choiceIndex])
-      fireEvent.click(screen.getByRole('button', { name: /siguiente/i }))
-    }
-
-    expect(screen.getByText(/lección completada/i)).toBeTruthy()
-
-    const backButtons = screen.getAllByRole('button', { name: /volver al grimorio/i })
-    fireEvent.click(backButtons[backButtons.length - 1])
-
-    expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /abrir lección de el mago/i })).toBeTruthy()
-    expect(
-      screen.getByRole('img', { name: /progreso de el mago: 1 de 3 estrellas/i }),
-    ).toBeTruthy()
-    expect(window.localStorage.getItem('arcania.lesson-progress.v1')).toContain('magician-basic')
-
-    fireEvent.click(screen.getByRole('button', { name: /abrir lección de el mago/i }))
-    fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
-    expect(screen.getByRole('heading', { name: /pon la intención en práctica/i })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /continuar/i }))
-    expect(window.location.hash).toContain('magician-intermediate')
-  })
-
-  it('inicia un cuestionario con la imagen de la carta como protagonista', () => {
-    beginBasicLessonQuiz()
-
-    expect(screen.getByRole('heading', { name: /qué primer paso expresa mejor/i })).toBeTruthy()
-    expect(screen.getByRole('img', { name: /el loco, carta del tarot/i })).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: /^[a-c]\./i })).toHaveLength(3)
-  })
-
-  it('muestra feedback, completa el nivel y desbloquea el siguiente en el grimorio', () => {
-    beginBasicLessonQuiz()
-
-    fireEvent.click(screen.getByRole('button', { name: /probaría una posibilidad nueva/i }))
-    expect(screen.getByRole('status').textContent).toMatch(/correcto/i)
-    expect(screen.getByText(/la imagen —la figura mira hacia arriba/i)).toBeTruthy()
-    expect(screen.getByRole('link', { name: /consultar la fuente original: significado de «el loco»/i })).toBeTruthy()
-
-    fireEvent.click(screen.getByRole('button', { name: /^siguiente$/i }))
-    expect(screen.getByText(/pregunta 2 de 5/i)).toBeTruthy()
-
-    const laterAnswerIndexes = [1, 2, 1, 2]
-    for (let index = 1; index < 5; index += 1) {
-      fireEvent.click(
-        screen.getAllByRole('button', { name: /^[a-c]\./i })[laterAnswerIndexes[index - 1]],
-      )
-      fireEvent.click(screen.getByRole('button', { name: /^siguiente$/i }))
-    }
-
-    expect(screen.getByText(/lección completada/i)).toBeTruthy()
-    expect(screen.getByRole('button', { name: /siguiente nivel/i })).toBeTruthy()
+    expect(screen.getByText(/1 de 2 evaluaciones aprobadas/i)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /continuar a la evaluación/i }))
+    finishRound('fool', 'basic', 4)
     expect(window.localStorage.getItem('arcania.lesson-progress.v1')).toContain('fool-basic')
+    fireEvent.click(screen.getByRole('button', { name: /siguiente nivel/i }))
+    expect(window.location.hash).toContain('fool-intermediate')
+  })
 
-    fireEvent.click(screen.getByRole('button', { name: /repetir lección/i }))
-    expect(screen.getByRole('heading', { name: /qué primer paso expresa mejor/i })).toBeTruthy()
-    expect(screen.getByText(/pregunta 1 de 5/i)).toBeTruthy()
+  it('restaura estrellas, permite repasar niveles anteriores y bloquea rutas sin dominio', () => {
+    window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-basic', 'fool-intermediate', 'fool-advanced']))
+    const { unmount } = render(<App />)
+    unmount()
+    renderAt('#/lecciones/fool-advanced')
+    expect(screen.getByText(/3 de 3 estrellas/i)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /nivel 1/i }))
+    expect(window.location.hash).toContain('fool-basic')
+    fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
+    fireEvent.click(screen.getByRole('button', { name: /repasar/i }))
+    finishRound('fool', 'basic', 0)
+    expect(window.localStorage.getItem('arcania.lesson-progress.v1')).toContain('fool-advanced')
+  })
 
-    fireEvent.click(screen.getByRole('button', { name: /volver al grimorio/i }))
-    expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
+  it('permite repasar errores pendientes sin aprobar evaluaciones', () => {
+    const { unmount } = renderAt('#/lecciones/fool-basic')
+    startRound()
+    finishRound('fool', 'basic', 0)
+    unmount()
+    const key = 'arcania.smart-practice.v1'
+    const state = JSON.parse(window.localStorage.getItem(key)!) as {
+      items: Record<string, { nextReviewAt: number }>
+    }
+    for (const item of Object.values(state.items)) item.nextReviewAt = 0
+    window.localStorage.setItem(key, JSON.stringify(state))
+    renderAt('#/lecciones/fool-basic')
+    fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
+    fireEvent.click(screen.getByRole('button', { name: /repasar ahora/i }))
+    finishRound('fool', 'basic', 5)
+    expect(screen.getByText(/0 de 2 evaluaciones aprobadas/i)).toBeTruthy()
+    expect(window.localStorage.getItem('arcania.lesson-progress.v1') ?? '').not.toContain('fool-basic')
+  })
 
-    fireEvent.click(screen.getByRole('button', { name: /abrir lección de el loco/i }))
-    expect(screen.getByRole('heading', { name: /relaciona el loco con una situación/i })).toBeTruthy()
+  it('presenta las posiciones de las tiradas temporal y celta sin diez imágenes', () => {
+    window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-basic', 'fool-intermediate']))
+    renderAt('#/lecciones/fool-intermediate')
+    fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
+    fireEvent.click(screen.getByRole('button', { name: /repasar|comenzar práctica/i }))
+    expect(screen.getByRole('region', { name: /tirada temporal/i })).toBeTruthy()
+    cleanup()
+    renderAt('#/lecciones/fool-advanced')
+    fireEvent.click(screen.getByRole('tab', { name: /lección/i }))
+    fireEvent.click(screen.getByRole('button', { name: /comenzar práctica/i }))
+    const spread = screen.getByRole('region', { name: /cruz celta/i })
+    expect(spread.querySelectorAll('li')).toHaveLength(10)
+    expect(spread.querySelectorAll('img')).toHaveLength(0)
   })
 })

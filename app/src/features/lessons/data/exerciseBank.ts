@@ -1,5 +1,5 @@
 import { cardsById, lexiconsById } from './cards/cardRegistry'
-import type { CardExercise, Lesson, LessonDifficulty, LessonQuestion, TemporalPosition } from './types'
+import type { CardExercise, Lesson, LessonDifficulty, TemporalPosition } from './types'
 
 const temporalPositions: TemporalPosition[] = ['past', 'present', 'possible-future']
 const positionNames: Record<TemporalPosition, string> = {
@@ -307,8 +307,7 @@ export function createCardLesson(cardId: string, difficulty: LessonDifficulty): 
   const lesson: Lesson = {
     id: `${cardId}-${difficulty}`, cardId, level, difficulty,
     eyebrow: difficulty === 'basic' ? 'Una carta' : difficulty === 'intermediate' ? 'Lectura temporal' : 'Cruz Celta',
-    title: '', intro: '', estimatedMinutes: 5, completionTitle: 'Práctica completada',
-    completionCopy: 'Cada lectura es una invitación a observar, preguntar y considerar el contexto.', questions: [],
+    title: '', intro: '', estimatedMinutes: 5,
   }
   const titles: Record<LessonDifficulty, string> = {
     basic: cardId === 'fool' ? 'Reconoce el comienzo' : `Reconoce el sentido de ${cardName(cardId)}`,
@@ -317,16 +316,5 @@ export function createCardLesson(cardId: string, difficulty: LessonDifficulty): 
   }
   lesson.title = titles[difficulty]
   lesson.intro = difficulty === 'basic' ? 'Interpreta el símbolo en una situación concreta, sin convertirlo en una predicción.' : difficulty === 'intermediate' ? 'Relaciona pasado, presente y posibilidad futura con atención al contexto.' : 'Lee una posición junto con otras dos cartas de una Cruz Celta completa.'
-  Object.defineProperty(lesson, 'questions', {
-    enumerable: true,
-    get: () => {
-      const bank = difficulty === 'basic'
-        ? getSingleCardExercises(cardId).slice(0, 5)
-        : difficulty === 'intermediate'
-          ? getTemporalExercises(cardId, 'present').slice(0, 5)
-          : [1, 2, 3, 4, 5].map((position) => getCelticExercises(cardId, position)[0]!)
-      return bank.map((exercise): LessonQuestion => ({ id: exercise.id, prompt: exercise.prompt, choices: exercise.choices, explanation: exercise.explanation, source: exercise.sources[0]! }))
-    },
-  })
   return lesson
 }

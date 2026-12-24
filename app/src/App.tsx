@@ -4,19 +4,26 @@ import {
   cardsById,
   getCardLessonStatus,
   getCardProgress,
-  getNextLesson,
   lessons,
   LessonsScreen,
   maxCardStars,
   useDiscoveredCards,
   useLessonProgress,
+  useSmartPractice,
+  type PracticeAnswer,
+  type PracticeRoundType,
 } from './features/lessons'
 import { mainMenuEntries, MenuScreen, type MainMenuEntryId } from './features/menu'
 import { useHashRoute } from './shared/navigation'
 
 function App() {
   const { route, navigate } = useHashRoute()
-  const { completedLessonIds, completeLesson } = useLessonProgress()
+  const { completedLessonIds: legacyCompleted, completeLesson } = useLessonProgress()
+  const { state: practiceState, record } = useSmartPractice()
+  const completedLessonIds = [...new Set([
+    ...legacyCompleted,
+    ...Object.entries(practiceState.scopes).filter(([, scope]) => scope.masteredAt !== null).map(([id]) => id),
+  ])]
   const { discoveredCardIds, discoverCard } = useDiscoveredCards(
     cards.map((card) => card.id),
     completedLessonIds,
@@ -26,10 +33,19 @@ function App() {
   const openLesson = (lessonId: string) => navigate({ name: 'lesson', lessonId })
   const openGrimoire = () => navigate({ name: 'grimoire' })
   const openMenu = () => navigate({ name: 'menu' })
-  const completeAndDiscover = (lessonId: string) => {
-    completeLesson(lessonId)
-    const lesson = lessons.find((item) => item.id === lessonId)
-    if (lesson) discoverCard(lesson.cardId)
+  const recordRound = (round: {
+    roundId: string
+    scopeId: string
+    roundType: PracticeRoundType
+    answers: PracticeAnswer[]
+  }) => {
+    const result = record(round)
+    if (result.mastered) {
+      completeLesson(round.scopeId)
+      const lesson = lessons.find((item) => item.id === round.scopeId)
+      if (lesson) discoverCard(lesson.cardId)
+    }
+    return result
   }
 
   const grimoireCards = cards.map((card) => {
@@ -90,18 +106,24 @@ function App() {
       : false
 
     if (lesson && card && isUnlocked) {
-      const nextLesson = getNextLesson(lessons, lesson.id)
+      const cardLessons = lessons.filter((item) => item.cardId === card.id).map((item) => ({
+        lesson: item,
+        unlocked: getCardLessonStatus(lessons, item.id, completedLessonIds) !== 'locked',
+        mastered: completedLessonIds.includes(item.id),
+      }))
 
       return (
         <LessonsScreen
           key={lesson.id}
           lesson={lesson}
           card={card}
+          cardsById={cardsById}
+          cardLessons={cardLessons}
+          mastered={completedLessonIds.includes(lesson.id)}
+          practiceState={practiceState}
+          onRecord={recordRound}
+          onOpenLesson={openLesson}
           onHome={openMenu}
-          onBack={openGrimoire}
-          onComplete={completeAndDiscover}
-          nextLesson={nextLesson}
-          onNextLesson={nextLesson ? () => openLesson(nextLesson.id) : undefined}
           onBackToGrimoire={openGrimoire}
         />
       )

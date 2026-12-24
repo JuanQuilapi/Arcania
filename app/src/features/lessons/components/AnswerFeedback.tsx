@@ -1,18 +1,20 @@
-import type { LessonQuestion } from '../data/types'
+import type { CardExercise } from '../data/types'
 
 type AnswerFeedbackProps = {
-  question: LessonQuestion
+  exercise: CardExercise
   correct: boolean
 }
 
-export function AnswerFeedback({ question, correct }: AnswerFeedbackProps) {
+export function AnswerFeedback({ exercise, correct }: AnswerFeedbackProps) {
   return (
     <div className={`answer-feedback ${correct ? 'feedback-correct' : 'feedback-incorrect'}`} role="status">
       <strong>{correct ? 'Correcto.' : 'No exactamente.'}</strong>
-      <p>{question.explanation}</p>
-      <a href={question.source.url} target="_blank" rel="noreferrer">
-        Consultar la fuente original: {question.source.title} ↗
-      </a>
+      <p>{exercise.explanation}</p>
+      <ul aria-label="Fuentes de la interpretación">
+        {exercise.sources.map((source) => (
+          <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a></li>
+        ))}
+      </ul>
     </div>
   )
 }

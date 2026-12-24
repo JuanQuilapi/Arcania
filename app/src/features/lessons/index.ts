@@ -24,7 +24,8 @@ export type {
   PracticeState,
   QualifyingRound,
 } from './domain/smartPractice'
-export type { Card, ImageAttribution, Lesson, LessonChoice, LessonDifficulty, LessonQuestion, LessonSource } from './data'
+export type { Card, ImageAttribution, Lesson, LessonChoice, LessonDifficulty, LessonSource } from './data'
 export type { CardExercise, ExerciseCard, ExerciseSpread, TemporalPosition } from './data/types'
 export type { CardProgress } from './domain/cardProgress'
 export type { LessonUnlockStatus } from './domain/progress'
+export { useSmartPractice } from './useSmartPractice'

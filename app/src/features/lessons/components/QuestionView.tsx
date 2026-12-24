@@ -1,52 +1,50 @@
-import type { Card, Lesson, LessonQuestion } from '../data/types'
+import type { Card, CardExercise } from '../data/types'
 import { AnswerFeedback } from './AnswerFeedback'
 import { AnswerList } from './AnswerList'
 import { CardArtwork } from './CardArtwork'
+import { ExerciseSpread } from './ExerciseSpread'
 import { ProgressBar } from './ProgressBar'
 
 type QuestionViewProps = {
-  lesson: Lesson
   card: Card
-  question: LessonQuestion
+  cardsById: Record<string, Card>
+  exercise: CardExercise
   questionIndex: number
   selectedChoice: number | null
-  progress: number
-  selectedAnswerIsCorrect: boolean
+  roundLabel: string
   onAnswer: (index: number) => void
   onNext: () => void
 }
 
 export function QuestionView({
-  lesson,
-  card,
-  question,
-  questionIndex,
-  selectedChoice,
-  progress,
-  selectedAnswerIsCorrect,
-  onAnswer,
-  onNext,
+  card, cardsById, exercise, questionIndex, selectedChoice, roundLabel, onAnswer, onNext,
 }: QuestionViewProps) {
+  const correct = selectedChoice !== null && exercise.choices[selectedChoice]?.correct === true
   return (
-    <section className="lesson-layout" aria-labelledby="lesson-title">
+    <section className="lesson-layout" aria-label="Ronda de práctica">
       <div className="lesson-top">
-        <CardArtwork card={card} variant="lesson" />
+        {exercise.spread === 'single' && <CardArtwork card={card} variant="lesson" />}
         <div className="lesson-progress">
-          <ProgressBar current={questionIndex + 1} total={lesson.questions.length} percent={progress} />
+          <p className="eyebrow">{roundLabel}</p>
+          <ProgressBar current={questionIndex + 1} total={5} percent={(questionIndex + 1) * 20} />
         </div>
       </div>
-
+      <ExerciseSpread exercise={exercise} cardsById={cardsById} />
       <div className="question-panel">
-        <h1 id="lesson-title">{question.prompt}</h1>
-        <AnswerList choices={question.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
-        {selectedChoice !== null && (
-          <AnswerFeedback question={question} correct={selectedAnswerIsCorrect} />
+        <h1 id="lesson-title">{exercise.prompt}</h1>
+        {exercise.spread === 'single' ? (
+          <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
+        ) : (
+          <details key={exercise.id} className="reflection-options">
+            <summary>Mostrar opciones</summary>
+            <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
+          </details>
         )}
+        {selectedChoice !== null && <AnswerFeedback exercise={exercise} correct={correct} />}
       </div>
-
       {selectedChoice !== null && (
         <button className="continue-button" onClick={onNext}>
-          Siguiente <span aria-hidden="true">→</span>
+          {questionIndex === 4 ? 'Ver resultado' : 'Siguiente'}
         </button>
       )}
     </section>

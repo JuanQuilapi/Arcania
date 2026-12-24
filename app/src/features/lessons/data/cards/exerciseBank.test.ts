@@ -110,12 +110,10 @@ describe('Major Arcana exercise banks', () => {
     )
   })
 
-  it('loads only the five transitional lesson questions when the lesson is read', () => {
-    const lesson = createCardLesson('magician', 'intermediate')
-    const descriptor = Object.getOwnPropertyDescriptor(lesson, 'questions')
-    expect(descriptor?.get).toBeTypeOf('function')
-    expect(lesson.questions).toHaveLength(5)
-    expect(lesson.questions.every((question) => question.id.includes('temporal-present'))).toBe(true)
+  it('keeps lesson metadata independent from exercise generation', () => {
+    const lesson = createCardLesson('fool', 'intermediate')
+    expect(lesson).not.toHaveProperty('questions')
+    expect(getLessonExerciseBank(lesson.cardId, lesson.difficulty)).toHaveLength(30)
   })
 
   it('provides five-question sampling pools through one stable lesson scope', () => {
