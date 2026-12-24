@@ -70,20 +70,20 @@ export function GrimoireCard({
             </span>
           </span>
         </span>
-
+        {revealed && (
+          <span className="grimoire-card-stars" role="img"
+            aria-label={`Progreso de ${card.name}: ${card.levels.map((level) =>
+              `nivel ${level.level} ${level.earned ? 'con estrella' : 'sin estrella'}`,
+            ).join(', ')}`}>
+            {card.levels.map((level) => (
+              <span key={level.id} aria-hidden="true" className={level.earned ? 'star star-filled' : 'star star-empty'}>
+                {level.earned ? '★' : '☆'}
+              </span>
+            ))}
+          </span>
+        )}
       </button>
-      {revealed && (
-        <span className="grimoire-card-stars" role="img"
-          aria-label={`Progreso de ${card.name}: ${card.levels.map((level) =>
-            `nivel ${level.level} ${level.earned ? 'con estrella' : 'sin estrella'}`,
-          ).join(', ')}`}>
-          {card.levels.map((level) => (
-            <span key={level.id} aria-hidden="true" className={level.earned ? 'star star-filled' : 'star star-empty'}>
-              {level.earned ? '★' : '☆'}
-            </span>
-          ))}
-        </span>
-      )}
+
     </li>
   )
 }

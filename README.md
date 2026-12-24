@@ -2,7 +2,7 @@
 
 Arcania es un prototipo educativo en español. Sigue estos pasos para instalar las herramientas, ejecutar la aplicación y verificar el piloto localmente.
 
-El menú principal abre **Mi Grimorio**: un libro interactivo con las 22 cartas de los Arcanos Mayores, doce por página. Las cartas empiezan boca abajo y se voltean al pulsarlas; una vez reveladas no vuelven al dorso, y un segundo toque abre su lección. Las estrellas de cada carta revelada aparecen debajo de ella. Puedes cambiar de página deslizando, con las flechas o con las teclas `←`/`→`.
+El menú principal abre **Mi Grimorio**: un libro interactivo con las 22 cartas de los Arcanos Mayores, doce por página. Las cartas empiezan boca abajo y se voltean al pulsarlas; una vez reveladas no vuelven al dorso, y un segundo toque abre su lección. Las estrellas de cada carta revelada aparecen en la esquina superior izquierda de la carta. Puedes cambiar de página deslizando, con las flechas o con las teclas `←`/`→`.
 
 Cada carta ofrece **Descubrir**, **Observar** y **Lección** dentro del libro abierto. Las rondas incluyen lecturas de una carta, tiradas temporales y la Cruz Celta; el contenido se desplaza verticalmente cuando es necesario.
 

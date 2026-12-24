@@ -70,7 +70,7 @@
   --grimoire-grid-left: 12.5%;
   --grimoire-grid-top: 23.7%;
   --grimoire-grid-width: 77%;
-  --grimoire-grid-height: 52%;
+  --grimoire-grid-height: 49%;
 
   --grimoire-footer-left: 24%;
   --grimoire-footer-top: 78%;
@@ -179,10 +179,9 @@
 }
 
 .grimoire-card-slot {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) 14px;
+  display: flex;
   align-items: center;
-  justify-items: center;
+  justify-content: center;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -296,22 +295,29 @@
 }
 
 .grimoire-card-stars {
+  position: absolute;
+  z-index: 3;
+  top: 3px;
+  left: 3px;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: flex-start;
   gap: 1px;
-  width: 100%;
-  font-size: 12px;
-  line-height: 14px;
+  padding: 2px 4px;
+  border: 1px solid rgb(242 200 107 / 45%);
+  border-radius: 999px;
+  background: rgb(20 8 30 / 78%);
+  font-size: 10px;
+  line-height: 1;
   pointer-events: none;
+  text-shadow: 0 0 2px rgb(44 26 8 / 45%);
 }
 
 .grimoire-card-stars .star-filled {
-  color: #8b590e;
+  color: var(--arcane-gold);
 }
 
 .grimoire-card-stars .star-empty {
-  color: #745b73;
+  color: rgb(217 195 234 / 55%);
 }
 
 .grimoire-book-footer {

@@ -41,14 +41,14 @@ describe('Menú principal', () => {
     expect(screen.getByRole('heading', { name: /reconoce el comienzo/i })).toBeTruthy()
   })
 
-  it('restaura estrellas no contiguas debajo de cartas reveladas sin mostrar las ocultas', () => {
+  it('muestra estrellas no contiguas sobre cartas reveladas sin mostrar las ocultas', () => {
     window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-advanced', 'magician-basic', 'magician-advanced']))
     renderAt('#/grimorio')
     const fool = screen.getByRole('img', { name: /progreso de el loco: nivel 1 sin estrella, nivel 2 sin estrella, nivel 3 con estrella/i })
     const magician = screen.getByRole('img', { name: /progreso de el mago: nivel 1 con estrella, nivel 2 sin estrella, nivel 3 con estrella/i })
     expect([...fool.children].map((star) => star.textContent)).toEqual(['☆', '☆', '★'])
     expect([...magician.children].map((star) => star.textContent)).toEqual(['★', '☆', '★'])
-    expect(fool.parentElement?.querySelector('.grimoire-card')).toBeTruthy()
+    expect(fool.closest('button')?.getAttribute('aria-label')).toMatch(/abrir lección de el loco/i)
     expect(screen.queryByRole('img', { name: /progreso de la sacerdotisa/i })).toBeNull()
     expect(screen.queryByRole('region', { name: /niveles de el loco/i })).toBeNull()
   })
