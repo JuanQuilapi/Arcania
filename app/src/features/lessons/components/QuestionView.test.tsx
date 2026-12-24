@@ -33,17 +33,25 @@ describe('QuestionView', () => {
     expect(screen.queryByRole('status')).toBeNull()
   })
 
-  it('renders the local artwork for all ten Celtic positions', () => {
+  it('maps the Celtic diagram and accessible key to numbered positions, not array order', () => {
     const celtic = getCelticExercises('justice', 2)[0]!
-    render(<QuestionView {...props} exercise={celtic} selectedChoice={null} />)
-    const positions = within(screen.getByRole('region', { name: 'Cruz Celta' })).getAllByRole('listitem')
+    const reordered = { ...celtic, cards: [...celtic.cards].reverse() }
+    render(<QuestionView {...props} exercise={reordered} selectedChoice={null} />)
+    const spread = screen.getByRole('region', { name: 'Cruz Celta' })
+    const diagram = spread.querySelector('.celtic-diagram')!
+    expect(diagram.getAttribute('aria-hidden')).toBe('true')
+    const positions = within(spread).getAllByRole('listitem')
     expect(positions).toHaveLength(10)
-    positions.forEach((position, index) => {
-      const card = celtic.cards[index]!
-      const image = position.querySelector('img')
-      expect(image?.getAttribute('src')).toBe(cardsById[card.cardId]!.image.localPath)
-      expect(image?.dataset.orientation).toBe(card.orientation ?? 'upright')
-      expect(position.textContent).toContain(cardsById[card.cardId]!.name)
+    positions.forEach((item, index) => {
+      const position = index + 1
+      const card = celtic.cards.find((entry) => entry.position === position)!
+      const art = diagram.querySelector(`[data-position="${position}"]`)
+      expect(art?.querySelector('img')?.getAttribute('src')).toBe(cardsById[card.cardId]!.image.localPath)
+      expect(art?.querySelector('img')?.dataset.orientation).toBe(card.orientation ?? 'upright')
+      expect(art?.textContent).toBe(String(position))
+      expect(item.textContent).toContain(cardsById[card.cardId]!.name)
+      expect(item.getAttribute('data-target')).toBe(position === celtic.targetPosition ? 'true' : null)
+      expect(item.getAttribute('data-linked')).toBe(celtic.linkedPositions.includes(position) && position !== celtic.targetPosition ? 'true' : null)
     })
   })
 
