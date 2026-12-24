@@ -311,3 +311,66 @@
     transition: none;
   }
 }
+
+.welcome-artwork[data-orientation='reversed'] img,
+.interactive-tarot-card[data-orientation='reversed'] > img {
+  transform: rotate(180deg);
+}
+
+.card-orientation {
+  display: flex;
+  justify-content: center;
+  gap: .25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: .5rem auto;
+  padding: .2rem;
+  border: 1px solid var(--card-border);
+  border-radius: 1.5rem;
+  background: var(--card-paper);
+}
+
+.card-orientation button {
+  min-height: 44px;
+  padding: .35rem .8rem;
+  border: 1px solid transparent;
+  border-radius: 1.25rem;
+  background: transparent;
+  color: var(--card-heading-color);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.card-orientation button[aria-pressed='true'] {
+  border-color: var(--card-primary);
+  background: var(--card-primary);
+  color: white;
+  font-weight: 700;
+}
+
+.card-orientation button:focus-visible {
+  outline: 2px solid var(--card-heading-color);
+  outline-offset: 2px;
+}
+
+.reversal-note {
+  color: var(--card-heading-color);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.reversal-note summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: .4rem;
+}
+
+.reversal-note ul {
+  padding-inline-start: 1.25rem;
+}
+
+.reversal-note a {
+  color: var(--card-primary);
+  overflow-wrap: anywhere;
+}

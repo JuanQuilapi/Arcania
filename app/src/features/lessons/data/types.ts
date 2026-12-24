@@ -24,11 +24,20 @@ export type CardSymbol = {
   id?: string
   symbol: string
   meaning: string
+  reversedMeaning?: string
   additionalInfo?: string
   position?: {
     x: number
     y: number
   }
+}
+
+export type CardOrientation = 'upright' | 'reversed'
+
+export type ReversedCardContent = {
+  summary: string
+  keywords: string[]
+  symbols: Record<string, string>
 }
 
 export type Card = {
@@ -44,6 +53,7 @@ export type Card = {
     summary: string
     keywords: string[]
   }
+  reversed?: { summary: string; keywords: string[] }
   observe?: CardSymbol[]
 }
 

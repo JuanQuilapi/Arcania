@@ -1,4 +1,4 @@
-import type { Card } from '../types'
+import type { Card, ReversedCardContent } from '../types'
 
 type MajorArcanaCardSeed = {
   id: string
@@ -31,4 +31,13 @@ export function createMajorArcanaCard(seed: MajorArcanaCardSeed): Card {
       licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/deed.es',
     },
   }
+}
+
+export function withReversedContent(card: Card, content: ReversedCardContent): Card {
+  const observe = card.observe?.map((symbol) => {
+    const reversedMeaning = content.symbols[symbol.symbol]
+    if (!reversedMeaning) throw new Error(`Missing reversed interpretation: ${card.id} / ${symbol.symbol}`)
+    return { ...symbol, reversedMeaning }
+  })
+  return { ...card, reversed: { summary: content.summary, keywords: content.keywords }, observe }
 }

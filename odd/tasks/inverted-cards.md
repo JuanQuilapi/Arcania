@@ -1,0 +1,23 @@
+# Reversed Major Arcana and independent practice
+File: odd/tasks/inverted-cards.md
+
+## Outcome
+The user created codex/inverted-cards at fb74303 (tree equal to main ebc8066). All 22 cards currently have a single orientation. The existing practice unlocks evaluation after one session but requires two passing evaluations for mastery and restricts access to later levels. Add meaningful reversals and let learners choose how to practice.
+
+## Authorization and constraints
+- Local app source, tests and relevant docs only. Keep all 22 Majors, stable upright identities, smart review, discoveries and earned stars. Keep the Celtic Cross upright. No remote operation or PR creation. Neutral Spanish UI. RDD explicitly off: disabled/unmanaged.
+- Orientation is a reading lens, not a mechanical opposite. Keep visual facts stable; vary interpretations for blocked, internal or excessive expression as appropriate. References: [Joan Bunning](https://www.learntarot.com/howcard.htm), [Labyrinthos](https://labyrinthos.co/blogs/learn-tarot-with-labyrinthos-academy/how-to-interpret-reversed-tarot-cards).
+- Preserve the ≥80% threshold as 6/7. One complete practice in that level opens evaluation. One passing evaluation earns only its own star. Selecting a level, practicing and mixed review grant no stars. Keep prior progress and prevent earlier five-item sampling history from blocking seven-item sessions.
+
+## Work units and acceptance
+All units delegated direct: multi-file mapping, authored content, state/UI changes and functional checks. Rollback each unit with its tests in reverse dependency order.
+- [x] R01 Add a reversible card view for all 22 cards. Rotate artwork only, indicate orientation, update Discover meanings and keywords. Preserve orientation across tabs. Keep symbol names and physical descriptions; adapt interpretive text, marker coordinates, touch targets and accessible labels in Observe.
+- [ ] R02 Add distinct upright and reversed cases to single and temporal lessons. Match visible orientation, consultation, explanation and distractors. Surface both orientations in ordinary rounds, avoid duplicate scenarios and keep history separate. Verify 1/3/10 spread integrity and unchanged Celtic material.
+- [ ] R03 Enable independent level selection, including direct navigation and a non-contiguous star display. Always offer separate practice and evaluation controls. Seven questions per round including mixed practice. Make the gate explicit and retain prior earned stars and eligibility on reload.
+- [ ] R04 Verify all screens on narrow mobile, marker alignment, orientation and answer consistency, old storage, repeat attempts, scoring, review, free practice and revised Spanish documentation.
+
+## Checks and delivery
+- Continue the approved test-first curriculum approach from odd/tasks/major-arcana-levels.md: RED → GREEN → REFACTOR. Focused from app/: npm test -- --run src/features/lessons src/App.test.tsx. Full: npm test -- --run && npm run lint && npm run build. Run git diff --check. Use isolated local Chrome smoke tests. No npm test:e2e script.
+- Forecast 1,400–2,600 authored additions + deletions. Strategy single-pr: the user explicitly approved size:exception for R01–R04 together on codex/inverted-cards. Local work-unit commits only.
+- R01 implementation verified locally. RED: 2 new tests failed. GREEN: focused 92/92, full 109/109, lint, build and git diff --check passed. All 22 cards have reversed summaries, keywords and per-symbol interpretations. Only The Fool had positioned hotspots; others retain their lists. No layout smoke yet.
+- R01 app change +593/-44 (637 authored lines, including new files; tracker excluded). Next: R02. Previous feature E03 landed as fb74303 via PR 13; 106 tests and Chrome 390px checks passed there.

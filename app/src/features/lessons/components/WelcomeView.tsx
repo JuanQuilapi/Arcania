@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent } from 'react'
-import type { Card, CardSymbol, Lesson } from '../data/types'
+import type { Card, CardOrientation, CardSymbol, Lesson } from '../data/types'
 import { exploreSymbol, getSymbolId } from '../domain/observation'
 import { CardArtwork } from './CardArtwork'
 import { ObserveView } from './ObserveView'
@@ -25,6 +25,8 @@ const tabs = [
 
 export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin, onReview, actionLabel, progressLabel }: WelcomeViewProps) {
 
+  const [orientations, setOrientations] = useState<Record<string, CardOrientation>>({})
+  const orientation = orientations[card.id] ?? 'upright'
   const [exploration, setExploration] = useState<Record<string, string[]>>({})
   const [selection, setSelection] = useState<{ cardId: string; symbol: CardSymbol } | null>(null)
   const explored = exploration[card.id] ?? []
@@ -39,7 +41,8 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin, onR
     setSelection({ cardId: card.id, symbol })
   }
 
-  const keywords = card.discover?.keywords ?? []
+  const discovery = orientation === 'reversed' ? card.reversed ?? card.discover : card.discover
+  const keywords = discovery?.keywords ?? []
 
   const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number
@@ -64,7 +67,8 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin, onR
 
       {activeTab !== 'observe' && (
         <figure className="card-detail-artwork">
-          <CardArtwork card={card} variant="welcome" />
+          <CardArtwork card={card} variant="welcome"
+            orientation={activeTab === 'discover' ? orientation : 'upright'} />
           <figcaption>
             <a href={card.image.sourceUrl} target="_blank" rel="noreferrer">{card.image.creator}</a>
             <span aria-hidden="true"> · </span>
@@ -72,6 +76,17 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin, onR
             <a href={card.image.licenseUrl} target="_blank" rel="noreferrer">{card.image.licenseName}</a>
           </figcaption>
         </figure>
+      )}
+
+      {activeTab !== 'lesson' && card.reversed && (
+        <div className="card-orientation" role="group" aria-label="Orientación de la carta">
+          {(['upright', 'reversed'] as const).map((value) => (
+            <button key={value} type="button" aria-pressed={orientation === value}
+              onClick={() => setOrientations((previous) => ({ ...previous, [card.id]: value }))}>
+              {value === 'upright' ? 'Al derecho' : 'Invertida'}
+            </button>
+          ))}
+        </div>
       )}
 
       <div className="welcome-copy-block card-preview-content">
@@ -96,7 +111,7 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin, onR
 
           <article id="card-panel-discover" className="card-preview-panel" role="tabpanel" aria-labelledby="card-tab-discover" hidden={activeTab !== 'discover'}>
             <h2 className="card-detail-section-title">{lesson.title}</h2>
-            <p className="card-detail-summary">{card.discover?.summary ?? lesson.intro}</p>
+            <p className="card-detail-summary">{discovery?.summary ?? lesson.intro}</p>
 
             {keywords.length > 0 && (
               <section className="card-detail-keywords" aria-labelledby="card-keywords-title">
@@ -106,6 +121,17 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin, onR
                 </ul>
               </section>
             )}
+            {orientation === 'reversed' && card.reversed && (
+              <details className="reversal-note">
+                <summary>Sobre esta lectura</summary>
+                <p>Una inversión puede expresar bloqueo, exceso o un proceso interno. Es una lectura posible, no un significado único.</p>
+                <ul>
+                  <li><a href="https://www.learntarot.com/howcard.htm" target="_blank" rel="noreferrer">Joan Bunning · Lectura de cartas</a></li>
+                  <li><a href="https://labyrinthos.co/blogs/learn-tarot-with-labyrinthos-academy/how-to-interpret-reversed-tarot-cards" target="_blank" rel="noreferrer">Labyrinthos · Cartas invertidas</a></li>
+                </ul>
+              </details>
+            )}
+
             <button className="primary-button card-detail-continue" onClick={() => onTabChange('observe')}>
               Continuar <span aria-hidden="true">›</span>
             </button>
@@ -113,7 +139,7 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin, onR
 
           <article id="card-panel-observe" className="card-preview-panel" role="tabpanel" aria-labelledby="card-tab-observe" hidden={activeTab !== 'observe'}>
             {activeTab === 'observe' && (
-              <ObserveView card={card} symbols={observeItems} explored={explored} selected={selected}
+              <ObserveView card={card} orientation={orientation} symbols={observeItems} explored={explored} selected={selected}
                 onSelect={selectSymbol} onClose={() => setSelection(null)} onContinue={() => onTabChange('lesson')} />
             )}
           </article>
