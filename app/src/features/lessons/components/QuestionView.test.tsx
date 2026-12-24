@@ -33,26 +33,58 @@ describe('QuestionView', () => {
     expect(screen.queryByRole('status')).toBeNull()
   })
 
-  it('maps the Celtic diagram and accessible key to numbered positions, not array order', () => {
+  it('opens the matching Celtic card and position details, restoring focus without changing answers', () => {
     const celtic = getCelticExercises('justice', 2)[0]!
     const reordered = { ...celtic, cards: [...celtic.cards].reverse() }
-    render(<QuestionView {...props} exercise={reordered} selectedChoice={null} />)
+    const view = render(<QuestionView {...props} exercise={reordered} selectedChoice={null} />)
     const spread = screen.getByRole('region', { name: 'Cruz Celta' })
-    const diagram = spread.querySelector('.celtic-diagram')!
-    expect(diagram.getAttribute('aria-hidden')).toBe('true')
-    const positions = within(spread).getAllByRole('listitem')
-    expect(positions).toHaveLength(10)
-    positions.forEach((item, index) => {
+    const diagram = spread.querySelector<HTMLElement>('.celtic-diagram')!
+    const triggers = within(diagram).getAllByRole('button')
+    expect(triggers).toHaveLength(10)
+    expect(spread.textContent).toContain('Toca una carta para verla en grande y entender su posición.')
+    const meanings = [
+      'Muestra qué está pasando ahora. Es el punto de partida para interpretar las demás cartas.',
+      'Muestra qué dificulta avanzar o qué tensión hay que resolver. Se lee junto con la carta central.',
+      'Revela qué sostiene la situación, aunque la persona todavía no sea consciente de ello.',
+      'Indica qué experiencia anterior sigue influyendo en el presente.',
+      'Muestra qué quiere conseguir la persona, aunque el resultado pueda ser distinto.',
+      'Señala qué podría ocurrir a continuación. Es un paso cercano, no el desenlace.',
+      'Muestra cómo afronta la persona lo que ocurre y qué actitud adopta.',
+      'Señala cómo influyen otras personas o las circunstancias externas.',
+      'Muestra lo que la persona desea o teme que ocurra y cómo eso puede afectar su mirada.',
+      'Indica hacia dónde podría ir la situación si se mantiene el rumbo actual. No es un destino fijo.',
+    ]
+    triggers.forEach((trigger, index) => {
       const position = index + 1
-      const card = celtic.cards.find((entry) => entry.position === position)!
-      const art = diagram.querySelector(`[data-position="${position}"]`)
-      expect(art?.querySelector('img')?.getAttribute('src')).toBe(cardsById[card.cardId]!.image.localPath)
-      expect(art?.querySelector('img')?.dataset.orientation).toBe(card.orientation ?? 'upright')
-      expect(art?.textContent).toBe(String(position))
-      expect(item.textContent).toContain(cardsById[card.cardId]!.name)
-      expect(item.getAttribute('data-target')).toBe(position === celtic.targetPosition ? 'true' : null)
-      expect(item.getAttribute('data-linked')).toBe(celtic.linkedPositions.includes(position) && position !== celtic.targetPosition ? 'true' : null)
+      const entry = celtic.cards.find((card) => card.position === position)!
+      const card = cardsById[entry.cardId]!
+      expect(trigger.dataset.position).toBe(String(position))
+      expect(trigger.getAttribute('aria-label')).toContain(`Consultar carta ${position}:`)
+      expect(trigger.getAttribute('aria-label')).toContain(card.name)
+      expect(trigger.querySelector('img')?.getAttribute('src')).toBe(card.image.localPath)
+      expect(trigger.querySelector('img')?.dataset.orientation).toBe(entry.orientation ?? 'upright')
+      expect(trigger.getAttribute('data-target')).toBe(position === celtic.targetPosition ? 'true' : null)
+      expect(trigger.getAttribute('data-linked')).toBe(celtic.linkedPositions.includes(position) && position !== celtic.targetPosition ? 'true' : null)
+      trigger.focus()
+      fireEvent.click(trigger)
+      const dialog = screen.getByRole('dialog')
+      expect(dialog.textContent).toContain(card.name)
+      expect(dialog.textContent).toContain(`${position}.`)
+      expect(within(dialog).getByText(meanings[index]!)).toBeTruthy()
+      expect(dialog.querySelector('img')?.getAttribute('src')).toBe(card.image.localPath)
+      expect(document.activeElement).toBe(within(dialog).getByRole('button', { name: /cerrar/i }))
+      if (position === 1) {
+        fireEvent.keyDown(document, { key: 'Tab' })
+        expect(document.activeElement).toBe(within(dialog).getByRole('button', { name: /cerrar/i }))
+        fireEvent.keyDown(document, { key: 'Escape' })
+      } else fireEvent.click(within(dialog).getByRole('button', { name: /cerrar/i }))
+      expect(screen.queryByRole('dialog')).toBeNull()
+      expect(document.activeElement).toBe(trigger)
     })
+    expect(props.onAnswer).not.toHaveBeenCalled()
+    fireEvent.click(triggers[0]!)
+    view.rerender(<QuestionView {...props} exercise={getSingleCardExercises('fool')[0]!} selectedChoice={null} />)
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
 
   it('separates context and question without exposing feedback before selection', () => {

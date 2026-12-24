@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { getLessonExerciseBank, type LessonDifficulty } from './features/lessons'
@@ -252,7 +252,7 @@ describe('Práctica de Arcanos mayores', () => {
     openLessonTab()
     fireEvent.click(screen.getByRole('button', { name: 'Practicar' }))
     const spread = screen.getByRole('region', { name: /cruz celta/i })
-    expect(spread.querySelectorAll('li')).toHaveLength(10)
+    expect(within(spread).getAllByRole('button', { name: /consultar carta/i })).toHaveLength(10)
     expect(spread.querySelectorAll('img')).toHaveLength(10)
   })
 })
