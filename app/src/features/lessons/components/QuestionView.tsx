@@ -49,7 +49,12 @@ export function QuestionView({
   return (
     <section ref={layoutRef} tabIndex={-1} className="lesson-layout" aria-label="Ronda de práctica">
       <div className="lesson-top">
-        {exercise.spread === 'single' && <CardArtwork card={card} variant="lesson" />}
+        {exercise.spread === 'single' && (
+          <div className="question-card-art">
+            <CardArtwork card={card} variant="lesson" orientation={exercise.orientation ?? 'upright'} />
+            <span className="orientation-caption">{exercise.orientation === 'reversed' ? 'Invertida' : 'Al derecho'}</span>
+          </div>
+        )}
         <div className="lesson-progress">
           <p className="eyebrow">{roundLabel}</p>
           <ProgressBar current={questionIndex + 1} total={5} percent={(questionIndex + 1) * 20} />

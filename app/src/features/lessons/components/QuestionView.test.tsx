@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cardsById } from '../data/cards/cardRegistry'
-import { getCelticExercises, getSingleCardExercises } from '../data/exerciseBank'
+import { getCelticExercises, getLessonExerciseBank, getSingleCardExercises } from '../data/exerciseBank'
 import { QuestionView } from './QuestionView'
 
 afterEach(cleanup)
@@ -17,6 +17,22 @@ const props = {
 }
 
 describe('QuestionView', () => {
+  it('renders the actual reversed artwork and an explicit orientation in single and temporal readings', () => {
+    const single = getLessonExerciseBank('chariot', 'basic').find((item) => item.orientation === 'reversed')!
+    const view = render(<QuestionView {...props} exercise={single} selectedChoice={null} />)
+    expect(screen.getByRole('img', { name: /El Carro.*invertida/ })).toBeTruthy()
+    expect(screen.getByText('Invertida')).toBeTruthy()
+    const temporal = getLessonExerciseBank('chariot', 'intermediate').find((item) => item.orientation === 'reversed')!
+    view.rerender(<QuestionView {...props} exercise={temporal} selectedChoice={null} />)
+    const positions = within(screen.getByRole('region', { name: 'Tirada temporal' })).getAllByRole('listitem')
+    expect(positions).toHaveLength(3)
+    expect(positions.filter((item) => within(item).queryByText('Invertida'))).toHaveLength(1)
+    expect(positions.filter((item) => within(item).queryByText('Al derecho'))).toHaveLength(2)
+    expect(positions.every((item) => item.querySelector('img'))).toBe(true)
+    expect(positions.find((item) => within(item).queryByText('Invertida'))?.querySelector('img')?.dataset.orientation).toBe('reversed')
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+
   it('separates context and question without exposing feedback before selection', () => {
     render(<QuestionView {...props} exercise={exercise} selectedChoice={null} />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(exercise.question)

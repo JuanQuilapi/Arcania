@@ -157,14 +157,14 @@ describe('Major Arcana exercise banks', () => {
   it('keeps lesson metadata independent from exercise generation', () => {
     const lesson = createCardLesson('fool', 'intermediate')
     expect(lesson).not.toHaveProperty('questions')
-    expect(getLessonExerciseBank(lesson.cardId, lesson.difficulty)).toHaveLength(30)
+    expect(getLessonExerciseBank(lesson.cardId, lesson.difficulty)).toHaveLength(45)
   })
 
   it('provides five-question sampling pools through one stable lesson scope', () => {
     for (const card of cards) {
       for (const [difficulty, expectedCount, spread] of [
-        ['basic', 15, 'single'],
-        ['intermediate', 30, 'temporal'],
+        ['basic', 20, 'single'],
+        ['intermediate', 45, 'temporal'],
         ['advanced', 40, 'celtic'],
       ] as const) {
         const lesson = createCardLesson(card.id, difficulty)
@@ -181,7 +181,7 @@ describe('Major Arcana exercise banks', () => {
       const exercises = (['basic', 'intermediate', 'advanced'] as const)
         .flatMap((difficulty) => getLessonExerciseBank(card.id, difficulty))
       const correct = exercises.map((exercise) => exercise.choices.find((choice) => choice.correct)?.label)
-      expect(new Set(correct).size).toBe(85)
+      expect(new Set(correct).size).toBe(105)
     }
   })
 

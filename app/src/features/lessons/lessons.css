@@ -637,3 +637,28 @@
   font-size: .875rem;
   overflow-wrap: anywhere;
 }
+
+.question-card-art {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+}
+
+.question-card-art .lesson-visual[data-orientation="reversed"] img,
+.spread-card-art[data-orientation="reversed"] {
+  transform: rotate(180deg);
+}
+
+.orientation-caption {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink, #392b24);
+}
+
+.spread-card-art {
+  display: block;
+  width: min(100%, 4rem);
+  height: auto;
+  margin: 0.25rem auto;
+  border-radius: 0.2rem;
+}

@@ -74,6 +74,7 @@ export type TemporalPosition = 'past' | 'present' | 'possible-future'
 export type ExerciseCard = {
   position: TemporalPosition | number
   cardId: string
+  orientation?: CardOrientation
 }
 
 export type ExerciseFormat = 'direct' | 'consultation' | 'decision' | 'reader'
@@ -86,6 +87,7 @@ export type CardExercise = {
   scopeId: string
   spread: ExerciseSpread
   targetCardId: string
+  orientation?: CardOrientation
   targetPosition: TemporalPosition | number
   cards: ExerciseCard[]
   linkedPositions: number[]
@@ -117,4 +119,11 @@ export type CardExerciseLexicon = {
   reflection: string
   cautions: readonly [string, string]
   singleAnswers: readonly SingleAnswer[]
+}
+
+export type ReversedPracticeProfile = {
+  past: string
+  present: string
+  future: string
+  answers: readonly [SingleAnswer, SingleAnswer, SingleAnswer, SingleAnswer, SingleAnswer]
 }

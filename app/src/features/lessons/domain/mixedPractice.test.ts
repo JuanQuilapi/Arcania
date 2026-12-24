@@ -4,6 +4,16 @@ import { getLessonExerciseBank } from '../data/exerciseBank'
 import { getDueLessonIds, getStudiedLessons, planMixedLessons, selectMixedExercises } from './mixedPractice'
 import { createPracticeState } from './smartPractice'
 
+describe('mixed orientation sampling', () => {
+  it('includes both lenses without repeating a scenario across cards', () => {
+    const banks = ['fool', 'chariot'].map((id) => getLessonExerciseBank(id, 'basic'))
+    const selected = selectMixedExercises(banks, createPracticeState(), 0, () => 0.5)
+    expect(selected).toHaveLength(5)
+    expect(new Set(selected.map((item) => item.orientation ?? 'upright'))).toEqual(new Set(['upright', 'reversed']))
+    expect(new Set(selected.map((item) => item.scenarioId)).size).toBe(5)
+  })
+})
+
 describe('mixed practice', () => {
   it('includes legacy mastery and completed practice but excludes locked or unstudied levels', () => {
     const state = createPracticeState()

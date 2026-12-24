@@ -30,7 +30,12 @@ export function ExerciseSpread({ exercise, cardsById }: ExerciseSpreadProps) {
           return (
             <li key={position} data-target={target || undefined} data-linked={linked || undefined}>
               <span>{typeof position === 'number' ? `${position}. ` : ''}{label}</span>
+              {!isCeltic && cardsById[cardId] && (
+                <img className="spread-card-art" data-orientation={exercise.cards.find((card) => card.position === position)?.orientation ?? 'upright'}
+                  src={cardsById[cardId]!.image.localPath} alt="" loading="lazy" />
+              )}
               <strong>{cardsById[cardId]?.name ?? cardId}</strong>
+              {!isCeltic && <span className="orientation-caption">{exercise.cards.find((card) => card.position === position)?.orientation === 'reversed' ? 'Invertida' : 'Al derecho'}</span>}
               {target ? <small>Foco</small> : linked ? <small>Vinculada</small> : null}
             </li>
           )

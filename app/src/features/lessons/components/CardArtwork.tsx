@@ -26,7 +26,7 @@ export function CardArtwork({ card, variant, orientation = 'upright' }: CardArtw
   }
 
   return (
-    <aside className="lesson-visual">
+    <aside className="lesson-visual" data-orientation={orientation}>
       <figure className="card-artwork">
         <img src={card.image.localPath} alt={imageAlt} />
       </figure>

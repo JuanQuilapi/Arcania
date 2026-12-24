@@ -65,7 +65,13 @@ export function selectMixedExercises(
   while (selected.length < 5) {
     let added = false
     for (const pool of pools) {
-      const index = pool.findIndex((item) => !ids.has(item.id) && !scenarios.has(item.scenarioId))
+      const available = (item: CardExercise) => !ids.has(item.id) && !scenarios.has(item.scenarioId)
+      const preferred = selected.length % 2 === 1 ? 'reversed' : 'upright'
+      const preferredIndex = pool.findIndex((item) => available(item) && (item.orientation ?? 'upright') === preferred)
+      const firstIndex = pool.findIndex(available)
+      const index = preferredIndex >= 0 && firstIndex >= 0 &&
+        priority(pool[preferredIndex]!.id, state, now) === priority(pool[firstIndex]!.id, state, now)
+        ? preferredIndex : firstIndex
       if (index < 0) continue
       const item = pool[index]!
       selected.push(item)

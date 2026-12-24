@@ -1,3 +1,5 @@
+import type { CardOrientation } from '../data/types'
+
 export type PracticeSpread = 'single' | 'temporal' | 'celtic'
 export type PracticeRoundType = 'practice' | 'qualification' | 'review' | 'mixed'
 
@@ -6,6 +8,7 @@ export type PracticeExercise = {
   scopeId: string
   scenarioId: string
   spread: PracticeSpread
+  orientation?: CardOrientation
 }
 
 export type PracticeItemProgress = {
@@ -171,9 +174,10 @@ export function selectPracticeExercises({
   const seenScenarios = new Set<string>()
   const candidates = exercises.filter((exercise) => {
     if (allowedScopes.size > 0 && !allowedScopes.has(exercise.scopeId)) return false
-    if (seenIds.has(exercise.id) || seenScenarios.has(exercise.scenarioId)) return false
+    const scenarioLens = `${exercise.scenarioId}:${exercise.orientation ?? 'upright'}`
+    if (seenIds.has(exercise.id) || seenScenarios.has(scenarioLens)) return false
     seenIds.add(exercise.id)
-    seenScenarios.add(exercise.scenarioId)
+    seenScenarios.add(scenarioLens)
     return true
   })
 
@@ -200,15 +204,27 @@ export function selectPracticeExercises({
     random,
   )
   const alreadySelected = new Set<string>()
+  const selectedScenarios = new Set<string>()
   const selected: PracticeExercise[] = []
   const add = (pool: readonly PracticeExercise[], limit: number) => {
     for (const item of pool) {
       if (selected.length >= 5 || limit <= 0) break
-      if (alreadySelected.has(item.id)) continue
+      if (alreadySelected.has(item.id) || selectedScenarios.has(item.scenarioId)) continue
       selected.push(item)
       alreadySelected.add(item.id)
+      selectedScenarios.add(item.scenarioId)
       limit -= 1
     }
+  }
+
+  // Reserve both lenses when available, while respecting the priority of each pool.
+  const priorityPool = roundType === 'review'
+    ? [...dueMistakes, ...dueReviews, ...unseen]
+    : [...unseen, ...dueMistakes, ...dueReviews]
+  if (candidates.some((item) => item.orientation === 'reversed')) {
+    const ordered = [...priorityPool, ...shuffled(candidates, random)]
+    add(ordered.filter((item) => item.orientation === 'reversed'), 2)
+    add(ordered.filter((item) => item.orientation !== 'reversed'), 2)
   }
 
   if (roundType === 'review') {
