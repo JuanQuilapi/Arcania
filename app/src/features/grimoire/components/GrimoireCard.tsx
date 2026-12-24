@@ -15,7 +15,8 @@ type GrimoireCardProps = {
   canOpenLesson: boolean
   dealIndex: number
   onActivate: () => void
-  onOpenLevel?: (lessonId: string) => void
+  onSelectLevels?: () => void
+  levelsSelected?: boolean
 }
 
 export function GrimoireCard({
@@ -24,7 +25,8 @@ export function GrimoireCard({
   canOpenLesson,
   dealIndex,
   onActivate,
-  onOpenLevel,
+  onSelectLevels,
+  levelsSelected = false,
 }: GrimoireCardProps) {
   const statusLabel = statusLabels[card.status].toLowerCase()
   const actionLabel = revealed
@@ -67,20 +69,19 @@ export function GrimoireCard({
             )}
             <span className="grimoire-card-caption">
               <strong>{card.name}</strong>
-              {metaLabel && <small>{metaLabel}</small>}
-              {card.reviewDue && <small>Por repasar</small>}
+              {!card.levels && metaLabel && <small>{metaLabel}</small>}
+              {!card.levels && card.reviewDue && <small>Por repasar</small>}
             </span>
           </span>
         </span>
 
       </button>
-      {revealed && card.levels && onOpenLevel ? (
-        <div className="grimoire-level-stars" role="group" aria-label={`Niveles de ${card.name}`}>
-          {card.levels.map((level) => (
-            <button key={level.id} type="button" aria-label={`Nivel ${level.level} de ${card.name}: ${level.earned ? 'estrella obtenida' : 'sin estrella'}`}
-              onClick={() => onOpenLevel(level.id)}>{level.earned ? '★' : '☆'}</button>
-          ))}
-        </div>
+      {revealed && card.levels && onSelectLevels ? (
+        <button type="button" className="grimoire-level-trigger" aria-controls="grimoire-level-panel"
+          aria-pressed={levelsSelected} aria-label={`Niveles de ${card.name}: ${card.stars} de ${card.maxStars} estrellas`}
+          onClick={onSelectLevels}>
+          <span aria-hidden="true">★</span> {card.stars}/{card.maxStars} <span aria-hidden="true">▾</span>
+        </button>
       ) : revealed ? (
         <span className="grimoire-card-stars" role="img" aria-label={`Progreso de ${card.name}: ${card.stars} de ${card.maxStars} estrellas`}>
           {Array.from({ length: card.maxStars }, (_, index) => (

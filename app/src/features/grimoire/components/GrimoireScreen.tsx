@@ -1,4 +1,4 @@
-﻿import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+﻿import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import '../../../shared/components/arcane.css'
 import { ArcaneBook } from '../../../shared/components/ArcaneBook'
 import { lessonBookPageImage } from '../../../shared/components/bookAssets'
@@ -27,6 +27,9 @@ export function GrimoireScreen({ cards, discoveredCardIds, onDiscoverCard, onHom
   const pages = useMemo(() => paginate(cards, cardsPerPage), [cards])
   const { pageIndex, direction, goTo, next, prev, isFirstPage, isLastPage } =
     useGrimoirePager(pages.length)
+  const [selectedCardId, setSelectedCardId] = useState<string | null>(null)
+  const levelPanelRef = useRef<HTMLElement>(null)
+  const focusLevels = useRef(false)
   const [revealedIds, setRevealedIds] = useState<ReadonlySet<string>>(() => new Set(discoveredCardIds))
   const swipeStart = useRef<{ x: number; y: number } | null>(null)
   const suppressClickUntil = useRef(0)
@@ -39,11 +42,29 @@ export function GrimoireScreen({ cards, discoveredCardIds, onDiscoverCard, onHom
   const progressPercent = cards.length > 0 ? Math.round((discoveredCount / cards.length) * 100) : 0
 
   const currentPage = pages[pageIndex] ?? []
+  const selectedCard = currentPage.find((card) => card.id === selectedCardId && revealedIds.has(card.id))
+    ?? currentPage.find((card) => revealedIds.has(card.id) && card.levels)
+
+  useEffect(() => {
+    if (!focusLevels.current) return
+    focusLevels.current = false
+    levelPanelRef.current?.focus()
+  }, [selectedCard?.id])
+
+  const selectLevels = (cardId: string) => {
+    if (selectedCard?.id === cardId) {
+      levelPanelRef.current?.focus()
+      return
+    }
+    focusLevels.current = true
+    setSelectedCardId(cardId)
+  }
 
   const activateCard = (card: GrimoireCardModel) => {
     if (Date.now() < suppressClickUntil.current) return
 
     if (!revealedIds.has(card.id)) {
+      setSelectedCardId(card.id)
       setRevealedIds((current) => {
         const updated = new Set(current)
         updated.add(card.id)
@@ -145,7 +166,8 @@ export function GrimoireScreen({ cards, discoveredCardIds, onDiscoverCard, onHom
                     canOpenLesson={Boolean(card.lessonId && onOpenLesson)}
                     dealIndex={index}
                     onActivate={() => activateCard(card)}
-                    onOpenLevel={onOpenLevel ?? onOpenLesson}
+                    onSelectLevels={card.levels && (onOpenLevel ?? onOpenLesson) ? () => selectLevels(card.id) : undefined}
+                    levelsSelected={selectedCard?.id === card.id}
                   />
                 ))}
               </ol>
@@ -193,6 +215,21 @@ export function GrimoireScreen({ cards, discoveredCardIds, onDiscoverCard, onHom
           </div>
         ) : (
           <p className="grimoire-empty">Aún no hay cartas en tu grimorio.</p>
+        )}
+        {selectedCard?.levels && (onOpenLevel ?? onOpenLesson) && (
+          <section ref={levelPanelRef} tabIndex={-1} id="grimoire-level-panel" className="grimoire-level-panel"
+            aria-label={`Niveles de ${selectedCard.name}`}>
+            <h2>Niveles de {selectedCard.name}</h2>
+            <div className="grimoire-level-choices" role="group" aria-label={`Elegir nivel de ${selectedCard.name}`}>
+              {selectedCard.levels.map((level) => (
+                <button key={level.id} type="button"
+                  aria-label={`Nivel ${level.level} de ${selectedCard.name}: ${level.earned ? 'estrella obtenida' : 'sin estrella'}`}
+                  onClick={() => (onOpenLevel ?? onOpenLesson)?.(level.id)}>
+                  <span aria-hidden="true">{level.earned ? '★' : '☆'}</span> Nivel {level.level}
+                </button>
+              ))}
+            </div>
+          </section>
         )}
       </section>
     </main>

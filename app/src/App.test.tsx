@@ -44,14 +44,35 @@ describe('Menú principal', () => {
   it('abre una estrella concreta desde una carta revelada sin anidar botones', () => {
     window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-advanced']))
     renderAt('#/grimorio')
-    const levels = screen.getByRole('group', { name: 'Niveles de El Loco' })
+    const levels = screen.getByRole('group', { name: 'Elegir nivel de El Loco' })
     const buttons = levels.querySelectorAll('button')
-    expect([...buttons].map((button) => button.textContent)).toEqual(['☆', '☆', '★'])
+    expect([...buttons].map((button) => button.querySelector('span')?.textContent)).toEqual(['☆', '☆', '★'])
     expect(levels.closest('button')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /Niveles de El Loco: 1 de 3/i }))
     fireEvent.click(screen.getByRole('button', { name: /nivel 2 de el loco: sin estrella/i }))
     expect(window.location.hash).toContain('fool-intermediate')
     expect(screen.getByRole('button', { name: 'Practicar' })).toBeTruthy()
     expect(JSON.parse(window.localStorage.getItem('arcania.lesson-progress.v1')!)).toEqual(['fool-advanced'])
+  })
+
+  it('muestra los niveles de la carta revelada en un selector separado', () => {
+    renderAt('#/grimorio')
+    fireEvent.click(screen.getByRole('button', { name: /revelar el loco$/i }))
+    const levels = screen.getByRole('group', { name: 'Elegir nivel de El Loco' })
+    expect(levels.closest('.grimoire-page')).toBeNull()
+    expect(levels.querySelectorAll('button')).toHaveLength(3)
+  })
+
+  it('cambia el selector entre cartas reveladas sin abrir otra lección', () => {
+    renderAt('#/grimorio')
+    fireEvent.click(screen.getByRole('button', { name: /revelar el loco$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /revelar el mago$/i }))
+    expect(screen.getByRole('group', { name: 'Elegir nivel de El Mago' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /niveles de el loco:/i }))
+    expect(screen.getByRole('group', { name: 'Elegir nivel de El Loco' })).toBeTruthy()
+    expect(window.location.hash).toBe('#/grimorio')
+    fireEvent.click(screen.getByRole('button', { name: /nivel 3 de el loco: sin estrella/i }))
+    expect(window.location.hash).toContain('fool-advanced')
   })
 
   it('abre directamente el primer nivel desde su ruta hash', () => {
@@ -203,6 +224,18 @@ describe('Práctica de Arcanos mayores', () => {
     expect(window.location.hash).toContain('fool-intermediate')
     expect(screen.getByRole('button', { name: 'Practicar' })).toBeTruthy()
     expect(window.localStorage.getItem('arcania.lesson-progress.v1')).toBeNull()
+  })
+
+  it('conserva la pregunta actual al volver a renderizar', () => {
+    renderAt('#/lecciones/fool-basic')
+    openLessonTab()
+    fireEvent.click(screen.getByRole('button', { name: 'Practicar' }))
+    const heading = screen.getByRole('heading', { level: 1 }).textContent
+    const context = document.querySelector('.question-context')?.textContent
+    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 1000)
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(heading)
+    expect(document.querySelector('.question-context')?.textContent).toBe(context)
   })
 
   it('restores old stars and practice eligibility without requiring previous levels', () => {

@@ -1,3 +1,4 @@
+import { shuffled } from './shuffle'
 import { passingAnswers, questionsPerRound } from './practiceRules'
 import type { CardOrientation } from '../data/types'
 
@@ -143,15 +144,6 @@ export function persistPracticeState(state: PracticeState, storage?: StoragePort
   }
 }
 
-function shuffled<T>(items: readonly T[], random: () => number): T[] {
-  const result = [...items]
-  for (let index = result.length - 1; index > 0; index -= 1) {
-    const target = Math.floor(random() * (index + 1))
-    ;[result[index], result[target]] = [result[target], result[index]]
-  }
-  return result
-}
-
 export function selectPracticeExercises({
   exercises,
   state,
@@ -230,7 +222,7 @@ export function selectPracticeExercises({
     add([...dueMistakes, ...dueReviews], questionsPerRound)
   }
   add(shuffled(candidates, random), questionsPerRound - selected.length)
-  return selected
+  return shuffled(selected, random)
 }
 
 export function recordPracticeRound(

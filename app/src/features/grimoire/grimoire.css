@@ -452,46 +452,79 @@
   font-weight: 700;
 }
 
-/* Level controls are siblings of the card button, never nested inside it. */
-.grimoire-card-slot:has(.grimoire-level-stars) {
-  flex-direction: column;
+
+/* A compact card badge selects a separate, touch-sized level picker. */
+.grimoire-card-slot {
+  position: relative;
 }
 
-.grimoire-card-slot:has(.grimoire-level-stars) .grimoire-card {
-  height: calc(100% - 1.7rem);
-}
-
-.grimoire-level-stars {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  flex: 0 0 1.7rem;
-}
-
-.grimoire-level-stars button {
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  flex: 1;
-  max-width: 2rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #664315;
-  font-size: 1.1rem;
+.grimoire-level-trigger {
+  position: absolute;
+  z-index: 3;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  min-width: 3.3rem;
+  min-height: 2.25rem;
+  white-space: nowrap;
+  line-height: 1;
+  padding: 0 0.25rem;
+  border: 1px solid #a77b37;
+  border-radius: 999px;
+  background: #281633;
+  color: #ffe3a0;
+  font-size: 0.75rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.grimoire-level-stars button:focus-visible {
-  outline: 2px solid #664315;
-  outline-offset: -2px;
+.grimoire-level-trigger[aria-pressed="true"] {
+  background: #633c78;
+  border-color: #ffe3a0;
 }
 
-.grimoire-card-slot:has(.grimoire-level-stars) {
-  overflow: visible;
+.grimoire-level-panel {
+  box-sizing: border-box;
+  width: min(100% - 1rem, 440px);
+  margin: 0.4rem auto 1rem;
+  padding: 0.75rem;
+  border: 1px solid #b78d51;
+  border-radius: 0.65rem;
+  background: #f4dfbd;
+  color: #39223f;
+  text-align: center;
 }
 
-.grimoire-level-stars button {
-  flex: 0 0 24px;
-  min-height: 28px;
+.grimoire-level-panel h2 {
+  margin: 0 0 0.5rem;
+  font: 700 1.1rem Georgia, serif;
+}
+
+.grimoire-level-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.grimoire-level-choices button {
+  min-height: 44px;
+  padding: 0.3rem;
+  border: 1px solid #89632f;
+  border-radius: 0.4rem;
+  background: #fff1d8;
+  color: #442951;
+  font: inherit;
+  cursor: pointer;
+}
+
+.grimoire-level-choices button span {
+  display: block;
+  color: #725019;
+}
+
+.grimoire-level-trigger:focus-visible,
+.grimoire-level-choices button:focus-visible {
+  outline: 2px solid #633c78;
+  outline-offset: 2px;
 }

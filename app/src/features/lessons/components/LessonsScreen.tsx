@@ -87,7 +87,7 @@ export function LessonsScreen({
                         if (item.id !== lesson.id) onOpenLesson(item.id)
                         else if (!session) setTab('lesson')
                       }}>
-                      <span aria-hidden="true">{earned ? '★' : '☆'}</span> Nivel {item.level}
+                      <span aria-hidden="true">{earned ? '★' : '☆'}</span><span className="level-star-label">Nivel {item.level}</span>
                     </button>
                   ))}
                 </nav>

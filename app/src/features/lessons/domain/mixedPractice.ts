@@ -1,3 +1,4 @@
+import { shuffled } from './shuffle'
 import { questionsPerRound } from './practiceRules'
 import type { CardExercise, Lesson } from '../data/types'
 import type { PracticeState } from './smartPractice'
@@ -81,5 +82,5 @@ export function selectMixedExercises(
     }
     if (!added) break
   }
-  return selected
+  return shuffled(selected, random)
 }
