@@ -635,3 +635,45 @@
 .lesson-shell .lesson-layout {
   scroll-margin-top: .75rem;
 }
+
+
+/* Practice and evaluation share the same space within the lesson panel. */
+.lesson-shell .card-preview-panel .lesson-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.lesson-shell .card-preview-panel .lesson-actions button {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--card-button-height);
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(12px, 4vw, 16px);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lesson-shell .card-preview-panel .lesson-actions .text-button {
+  border: 1px solid #a5782e;
+  border-radius: 999px;
+  background: var(--card-gold);
+  color: var(--card-heading-color);
+  box-shadow: 0 4px 8px rgb(100 70 20 / 20%);
+}
+
+.lesson-shell .card-preview-panel .lesson-actions .text-button:not(:disabled):hover {
+  background: #e3ba69;
+}
+
+.lesson-shell .card-preview-panel .lesson-actions .text-button:disabled {
+  border-color: #b49a68;
+  background: #ead8b3;
+  color: #685942;
+  box-shadow: none;
+  opacity: 1;
+}

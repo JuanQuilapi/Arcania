@@ -81,7 +81,7 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onPractice, 
       )}
 
       {activeTab !== 'lesson' && card.reversed && (
-        <div className="card-orientation" role="group" aria-label="Orientación de la carta">
+        <div className="card-orientation" data-orientation={orientation} role="group" aria-label="Orientación de la carta">
           {(['upright', 'reversed'] as const).map((value) => (
             <button key={value} type="button" aria-pressed={orientation === value}
               onClick={() => setOrientations((previous) => ({ ...previous, [card.id]: value }))}>

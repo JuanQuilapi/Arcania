@@ -318,18 +318,51 @@
 }
 
 .card-orientation {
-  display: flex;
-  justify-content: center;
-  gap: .35rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   width: fit-content;
   max-width: 100%;
   margin: .25rem auto;
 }
 
+.card-orientation::after {
+  position: absolute;
+  inset: 6px 0;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--card-keyword-background);
+  content: '';
+  pointer-events: none;
+}
+
+.card-orientation::before {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  bottom: 8px;
+  left: 2px;
+  width: calc((100% - 4px) / 2);
+  border: 1px solid var(--card-primary);
+  border-radius: 999px;
+  background: #d8b4d8;
+  box-shadow: 0 1px 3px rgb(67 38 94 / 20%);
+  content: '';
+  pointer-events: none;
+  transition: transform 180ms ease;
+}
+
+.card-orientation[data-orientation='reversed']::before {
+  transform: translateX(100%);
+}
+
 .card-orientation button {
+  position: relative;
+  z-index: 2;
   display: flex;
-  align-items: center;
   min-height: 44px;
+  align-items: center;
+  justify-content: center;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -344,9 +377,6 @@
   align-items: center;
   gap: 4px;
   padding: 4px 8px;
-  border: 1px solid var(--card-border);
-  border-radius: 999px;
-  background: var(--card-keyword-background);
   font-size: var(--card-keyword-size);
   line-height: 1.2;
 }
@@ -360,15 +390,19 @@
   stroke-linejoin: round;
 }
 
-.card-orientation button[aria-pressed='true'] .orientation-chip {
-  border-color: var(--card-primary);
-  background: #dfc3df;
+.card-orientation button[aria-pressed='true'] {
   font-weight: 700;
 }
 
 .card-orientation button:focus-visible {
   outline: 2px solid var(--card-heading-color);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-orientation::before {
+    transition: none;
+  }
 }
 
 .reversal-note {
