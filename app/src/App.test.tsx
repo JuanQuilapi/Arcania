@@ -178,7 +178,7 @@ describe('Lecciones de Arcanos mayores', () => {
   it('inicia un cuestionario con la imagen de la carta como protagonista', () => {
     beginBasicLessonQuiz()
 
-    expect(screen.getByRole('heading', { name: /qué actitud ayuda a leer esta carta/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /qué primer paso expresa mejor/i })).toBeTruthy()
     expect(screen.getByRole('img', { name: /el loco, carta del tarot/i })).toBeTruthy()
     expect(screen.getAllByRole('button', { name: /^[a-c]\./i })).toHaveLength(3)
   })
@@ -186,10 +186,10 @@ describe('Lecciones de Arcanos mayores', () => {
   it('muestra feedback, completa el nivel y desbloquea el siguiente en el grimorio', () => {
     beginBasicLessonQuiz()
 
-    fireEvent.click(screen.getByRole('button', { name: /apertura curiosa hacia una etapa nueva/i }))
+    fireEvent.click(screen.getByRole('button', { name: /probaría una posibilidad nueva/i }))
     expect(screen.getByRole('status').textContent).toMatch(/correcto/i)
-    expect(screen.getByText(/no tomarla como resultado seguro/i)).toBeTruthy()
-    expect(screen.getByRole('link', { name: /consultar la fuente original: significado de el loco/i })).toBeTruthy()
+    expect(screen.getByText(/la imagen —la figura mira hacia arriba/i)).toBeTruthy()
+    expect(screen.getByRole('link', { name: /consultar la fuente original: significado de «el loco»/i })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /^siguiente$/i }))
     expect(screen.getByText(/pregunta 2 de 5/i)).toBeTruthy()
@@ -207,7 +207,7 @@ describe('Lecciones de Arcanos mayores', () => {
     expect(window.localStorage.getItem('arcania.lesson-progress.v1')).toContain('fool-basic')
 
     fireEvent.click(screen.getByRole('button', { name: /repetir lección/i }))
-    expect(screen.getByRole('heading', { name: /qué actitud ayuda a leer esta carta/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /qué primer paso expresa mejor/i })).toBeTruthy()
     expect(screen.getByText(/pregunta 1 de 5/i)).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /volver al grimorio/i }))

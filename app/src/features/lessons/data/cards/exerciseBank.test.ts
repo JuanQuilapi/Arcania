@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { cards } from './cardRegistry'
+import { createPracticeState, recordPracticeRound, selectPracticeExercises } from '../../domain/smartPractice'
 import {
   createCardLesson,
+  getLessonExerciseBank,
   getCelticExercises,
   getSingleCardExercises,
   getTemporalExercises,
@@ -15,6 +17,7 @@ function expectValidExercise(exercise: ReturnType<typeof getSingleCardExercises>
   expect(exercise.prompt).toBeTruthy()
   expect(exercise.explanation).toBeTruthy()
   expect(exercise.choices).toHaveLength(3)
+  expect(new Set(exercise.choices.map((choice) => choice.label)).size).toBe(3)
   expect(exercise.choices.filter((choice) => choice.correct)).toHaveLength(1)
   expect(exercise.choices.map((choice) => choice.label).every(Boolean)).toBe(true)
   expect(exercise.sources.length).toBeGreaterThan(0)
@@ -42,6 +45,7 @@ describe('Major Arcana exercise banks', () => {
       expect(new Set(bank.map((exercise) => exercise.id)).size).toBe(15)
       expect(new Set(bank.map((exercise) => exercise.scenarioId)).size).toBe(15)
       expect(bank.every((exercise) => exercise.spread === 'single' && exercise.targetCardId === card.id)).toBe(true)
+      expect(new Set(bank.map((exercise) => exercise.choices.find((choice) => choice.correct)?.label)).size).toBe(15)
       bank.forEach((exercise) => expectValidExercise(exercise, cardIds))
     }
   })
@@ -70,11 +74,17 @@ describe('Major Arcana exercise banks', () => {
         const bank = getCelticExercises(card.id, targetPosition)
         expect(bank).toHaveLength(4)
         expect(new Set(bank.map((exercise) => exercise.scenarioId)).size).toBe(4)
+        expect(new Set(bank.map((exercise) => exercise.cards.map(({ cardId }) => cardId).join('|'))).size).toBe(4)
+        expect(new Set(bank.map((exercise) => exercise.linkedPositions.join('|'))).size).toBe(4)
+        expect(new Set(bank.map((exercise) => exercise.linkedPositions.map((position) =>
+          exercise.cards.find((card) => card.position === position)?.cardId,
+        ).join('|'))).size).toBe(4)
         for (const exercise of bank) {
           expect(exercise.cards).toHaveLength(10)
           expect(new Set(exercise.cards.map((item) => item.cardId)).size).toBe(10)
           expect(exercise.cards.find((item) => item.position === targetPosition)?.cardId).toBe(card.id)
           expect(exercise.linkedPositions).toHaveLength(2)
+          expect(exercise.linkedPositions.every((position) => position >= 1 && position <= 10 && position !== targetPosition)).toBe(true)
           expect(exercise.sources.some((source) => /chcc\.htm/i.test(source.url))).toBe(true)
           expectValidExercise(exercise, cardIds)
         }
@@ -97,5 +107,62 @@ describe('Major Arcana exercise banks', () => {
     expect(descriptor?.get).toBeTypeOf('function')
     expect(lesson.questions).toHaveLength(5)
     expect(lesson.questions.every((question) => question.id.includes('temporal-present'))).toBe(true)
+  })
+
+  it('provides five-question sampling pools through one stable lesson scope', () => {
+    for (const card of cards) {
+      for (const [difficulty, expectedCount, spread] of [
+        ['basic', 15, 'single'],
+        ['intermediate', 30, 'temporal'],
+        ['advanced', 40, 'celtic'],
+      ] as const) {
+        const lesson = createCardLesson(card.id, difficulty)
+        const bank = getLessonExerciseBank(card.id, difficulty)
+        expect(bank).toHaveLength(expectedCount)
+        expect(new Set(bank.map((exercise) => exercise.scopeId))).toEqual(new Set([lesson.id]))
+        expect(bank.every((exercise) => exercise.spread === spread)).toBe(true)
+      }
+    }
+  })
+
+  it('teaches 85 distinct correct interpretations per Major', () => {
+    for (const card of cards) {
+      const exercises = (['basic', 'intermediate', 'advanced'] as const)
+        .flatMap((difficulty) => getLessonExerciseBank(card.id, difficulty))
+      const correct = exercises.map((exercise) => exercise.choices.find((choice) => choice.correct)?.label)
+      expect(new Set(correct).size).toBe(85)
+    }
+  })
+
+  it('assigns interpretations to the actual temporal and Celtic positions', () => {
+    const temporal = getTemporalExercises('fool', 'past')[0]!
+    const temporalAnswer = temporal.choices.find((choice) => choice.correct)!.label
+    expect(temporalAnswer).toContain('El pasado invita a abrirse a una experiencia nueva')
+    expect(temporalAnswer).toContain('hoy conviene enfocar la atención')
+
+    const celtic = getCelticExercises('justice', 2)[0]!
+    const celticAnswer = celtic.choices.find((choice) => choice.correct)!.label
+    expect(celticAnswer).toContain('En desafío, la lectura invita a ponderar hechos y responsabilidades')
+    expect(celtic.linkedPositions).toEqual([1, 6])
+  })
+
+  it('supports practice and two disjoint qualifying rounds for every lesson', () => {
+    for (const card of cards) {
+      for (const difficulty of ['basic', 'intermediate', 'advanced'] as const) {
+        const scopeId = `${card.id}-${difficulty}`
+        const exercises = getLessonExerciseBank(card.id, difficulty)
+        let state = createPracticeState()
+        for (const [index, roundType] of (['practice', 'qualification', 'qualification'] as const).entries()) {
+          const selected = selectPracticeExercises({ exercises, state, scopeId, roundType, now: index, random: () => 0.5 })
+          expect(selected).toHaveLength(5)
+          const result = recordPracticeRound(state, {
+            roundId: `round-${index}`, scopeId, roundType, now: index,
+            answers: selected.map((exercise) => ({ exerciseId: exercise.id, scenarioId: exercise.scenarioId, correct: true })),
+          })
+          state = result.state
+        }
+        expect(state.scopes[scopeId]?.masteredAt).toBe(2)
+      }
+    }
   })
 })
