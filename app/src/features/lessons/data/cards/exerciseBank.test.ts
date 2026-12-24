@@ -28,7 +28,7 @@ function expectValidExercise(exercise: ReturnType<typeof getSingleCardExercises>
   expect(exercise.choices.every((choice) => !/copas|espadas|bastos|oros|paje|caballero|reina|rey/i.test(choice.label))).toBe(true)
   const prose = [exercise.prompt, exercise.explanation, ...exercise.choices.map((choice) => choice.label), ...exercise.sources.map((source) => source.title)].join(' ')
   expect(prose).not.toMatch(/\b(?:copas|espadas|bastos|oros|paje|caballero|reina|rey)\b/i)
-  expect(exercise.choices.filter((choice) => choice.correct).every((choice) => !choice.label.includes(cardNameFor(exercise.targetCardId)))).toBe(true)
+  if (exercise.spread === 'single') expect(exercise.choices.filter((choice) => choice.correct).every((choice) => !choice.label.includes(cardNameFor(exercise.targetCardId)))).toBe(true)
 }
 
 function cardNameFor(cardId: string) {
@@ -101,6 +101,31 @@ describe('Major Arcana exercise banks', () => {
     }
   })
 
+  it('separates each situation and direct question and attaches feedback to each choice', () => {
+    for (const card of cards) {
+      for (const difficulty of ['basic', 'intermediate', 'advanced'] as const) {
+        for (const exercise of getLessonExerciseBank(card.id, difficulty)) {
+          expect(exercise.context).toBeTruthy()
+          expect(exercise.question).toMatch(/^¿[^¿]+\?$/)
+          expect(exercise.context).not.toMatch(/[¿?]/)
+          expect(exercise.context).not.toContain('ocupa el centro')
+          expect(exercise.choices.every((choice) => Boolean(choice.rationale?.trim()))).toBe(true)
+          expect(new Set(exercise.choices.map((choice) => choice.rationale)).size).toBe(3)
+          expect(exercise.choices.find((choice) => choice.correct)?.rationale).toBe(exercise.explanation)
+        }
+      }
+    }
+  })
+
+  it('uses distinct Chariot, Hermit and Temperance responses to a rejected application', () => {
+    const exercise = getSingleCardExercises('chariot')[13]!
+    expect(exercise.context).toContain('Sofía')
+    expect(exercise.question).toMatch(/rumbo|estrategia|dirección/)
+    expect(exercise.choices.find((choice) => choice.correct)?.label).toMatch(/estrategia|meta/)
+    expect(exercise.choices.filter((choice) => !choice.correct).map((choice) => choice.rationale).join(' ')).toMatch(/Ermitaño/)
+    expect(exercise.choices.filter((choice) => !choice.correct).map((choice) => choice.rationale).join(' ')).toMatch(/Templanza/)
+  })
+
   it('keeps generated exercise identities stable across repeated requests', () => {
     expect(getSingleCardExercises('fool').map((exercise) => exercise.id)).toEqual(
       getSingleCardExercises('fool').map((exercise) => exercise.id),
@@ -144,12 +169,12 @@ describe('Major Arcana exercise banks', () => {
   it('assigns interpretations to the actual temporal and Celtic positions', () => {
     const temporal = getTemporalExercises('fool', 'past')[0]!
     const temporalAnswer = temporal.choices.find((choice) => choice.correct)!.label
-    expect(temporalAnswer).toContain('El pasado invita a abrirse a una experiencia nueva')
-    expect(temporalAnswer).toContain('hoy conviene enfocar la atención')
+    expect(temporalAnswer).toContain('pasado (El Loco): abrirse a una experiencia nueva')
+    expect(temporalAnswer).toContain('presente (')
 
     const celtic = getCelticExercises('justice', 2)[0]!
     const celticAnswer = celtic.choices.find((choice) => choice.correct)!.label
-    expect(celticAnswer).toContain('En desafío, la lectura invita a ponderar hechos y responsabilidades')
+    expect(celticAnswer).toContain('desafío (La Justicia): ponderar hechos y responsabilidades')
     expect(celtic.linkedPositions).toEqual([1, 6])
   })
 

@@ -1,0 +1,71 @@
+import type { TemporalPosition } from './types'
+
+export const singleScenes = [
+  'Lucía inicia un proyecto de huerto sin saber todavía cuánto sol recibe el patio.',
+  'Diego y Ana llevan meses juntos y ahora quieren pasar algunos fines de semana por separado.',
+  'Marta recibió una oferta para coordinar a su equipo, pero no conoce bien las tareas.',
+  'Iván lleva dos semanas sin avanzar en una ilustración que antes le entusiasmaba.',
+  'Una familia discute sobre las visitas del domingo; cada persona entendió algo distinto.',
+  'Elena prepara una caminata larga y necesita entrenar durante varios meses.',
+  'Raúl termina su contrato en una oficina donde trabajó durante cinco años.',
+  'Nora recibió una invitación para colaborar en una tienda que apenas conoce.',
+  'Pablo cree que un mensaje breve de su amiga expresa enojo, pero no tiene más datos.',
+  'Dos compañeros comparten una tarea y uno está asumiendo casi todo el trabajo.',
+  'El grupo organiza un taller, pero el local reservado ya no está disponible.',
+  'Clara aprende a tocar el piano y se atasca al cambiar de una nota a otra.',
+  'Andrés quiere ahorrar para estudiar y también desea gastar ese dinero en un viaje.',
+  'Sofía no consiguió el empleo que buscaba y quiere volver a postularse.',
+  'Valeria se mudará a otra ciudad y aún no sabe cómo será su nueva rutina.',
+]
+
+export const temporalScenes: Record<TemporalPosition, readonly string[]> = {
+  past: [
+    'Lucía recuerda una discusión con su hermana que todavía pesa en la conversación de hoy.',
+    'Un equipo prepara una feria y revisa la decisión que tomó al reservar el espacio.',
+    'Nicolás intenta estudiar con regularidad y reconoce un hábito de sus años escolares.',
+    'Una familia vuelve a organizar las visitas después de un acuerdo difícil del año pasado.',
+    'Eva compara dos ofertas de trabajo y recuerda lo que esperaba de su empleo anterior.',
+    'Un taller recupera materiales de su primera exposición para preparar otra muestra.',
+    'Marta pone límites a sus horarios después de una experiencia laboral agotadora.',
+    'Un grupo retoma un huerto y revisa qué funcionó en el intento anterior.',
+    'Raúl terminó un curso y ahora considera una especialidad diferente.',
+    'Dos socios aún evitan hablar de una discusión que tuvieron al iniciar el negocio.',
+  ],
+  present: [
+    'Lucía y su hermano deben repartir el cuidado de su padre esta semana.',
+    'Un equipo quiere organizar una feria, pero no coincide en el uso del presupuesto.',
+    'Nicolás entrena para una caminata y hoy se siente demasiado cansado para salir.',
+    'Una familia recibió horarios contradictorios para una visita y necesita aclararlos.',
+    'Eva compara dos ofertas de trabajo sin conocer todavía los horarios de una.',
+    'Un taller tiene materiales y personas disponibles, pero falta acordar las tareas.',
+    'Marta piensa cambiar de empleo sin haber definido qué espera del cambio.',
+    'Un grupo recuperó el huerto, aunque varias plantas no reciben suficiente luz.',
+    'Raúl quiere responder hoy a una propuesta que acaba de recibir.',
+    'Dos socios deben decidir si mantienen un servicio que ya no refleja sus valores.',
+  ],
+  'possible-future': [
+    'Lucía considera mudarse con una amiga y todavía no han acordado cómo convivir.',
+    'Un equipo prepara su primera feria fuera de la ciudad y debe prever imprevistos.',
+    'Nicolás espera volver a hablar con su hermano después de una discusión.',
+    'Una familia podría cambiar sus horarios si el nuevo turno de trabajo se confirma.',
+    'Eva quiere terminar una caminata larga y necesita organizar sus próximos entrenamientos.',
+    'Un taller considera cerrar una exposición para iniciar un proyecto distinto.',
+    'Marta explora una colaboración con alguien que tiene horarios diferentes.',
+    'Un grupo espera recoger su primera cosecha y piensa qué aprendió del cultivo.',
+    'Raúl considera una beca, aunque todavía no sabe si recibirá respuesta favorable.',
+    'Dos socios planean conversar sobre un servicio nuevo después de revisar el anterior.',
+  ],
+}
+
+export const celticScenes: Record<number, readonly string[]> = {
+  1: ['Lucía considera mudarse y necesita entender qué define su situación actual.', 'Un equipo no logra cerrar una negociación sobre el alquiler.', 'Nicolás acaba de mudarse y está reorganizando sus prioridades.', 'Una familia debe decidir si cambia sus visitas del domingo.'],
+  2: ['Lucía quiere retomar un curso, pero encuentra resistencia en casa.', 'Un equipo debate cómo repartir el presupuesto de una feria.', 'Nicolás duda entre responder hoy a una oferta o esperar sus condiciones.', 'Una familia discute por horarios sin aclarar qué tensión hay detrás.'],
+  3: ['Lucía quiere comprender por qué le inquieta aceptar un empleo.', 'Un equipo pregunta qué necesidad motivó su proyecto de huerto.', 'Nicolás busca qué originó el desacuerdo con su socio.', 'Una familia recuerda una mudanza que aún afecta sus conversaciones.'],
+  4: ['Lucía recuerda un empleo que influye en su próxima elección.', 'Un equipo revisa el método usado en su primera exposición.', 'Nicolás reconsidera un compromiso que hizo antes de mudarse.', 'Una familia recuerda cómo resolvió un conflicto de horarios.'],
+  5: ['Lucía prepara una conversación sobre su reparto de tareas.', 'Un equipo define qué quiere lograr al negociar el alquiler.', 'Nicolás desea cambiar de trabajo, pero no decide por su pareja.', 'Una familia explica qué quiere mejorar en sus visitas.'],
+  6: ['Lucía contempla qué paso dar después de una entrevista.', 'Un equipo prevé qué deberá resolver antes de abrir la feria.', 'Nicolás considera cómo retomar una conversación pendiente.', 'Una familia prepara la charla sobre un posible cambio de turno.'],
+  7: ['Lucía observa cómo responde cuando le piden ayuda adicional.', 'Un equipo revisa si su estrategia respeta sus valores.', 'Nicolás reconoce que está evitando una conversación difícil.', 'Una familia examina cómo participa cada persona en el conflicto.'],
+  8: ['Lucía considera qué apoyos tiene para iniciar un curso.', 'Un equipo identifica las presiones externas sobre su presupuesto.', 'Nicolás observa cómo responde su entorno a una propuesta.', 'Una familia revisa los horarios laborales que condicionan sus visitas.'],
+  9: ['Lucía distingue su esperanza de ascender de su temor a fallar.', 'Un equipo detecta expectativas no expresadas sobre la feria.', 'Nicolás teme repetir un error al elegir otra colaboración.', 'Una familia revisa el deseo de que todos acepten el mismo horario.'],
+  10: ['Lucía explora qué podría aprender si acepta el curso.', 'Un equipo valora adónde conduce su estrategia de negociación.', 'Nicolás piensa qué aprendizaje podría llevarse al cerrar el negocio.', 'Una familia contempla cómo podría funcionar el nuevo horario.'],
+}

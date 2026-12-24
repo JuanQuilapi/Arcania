@@ -1,6 +1,7 @@
 export type LessonChoice = {
   label: string
   correct: boolean
+  rationale?: string
 }
 
 export type LessonSource = {
@@ -75,6 +76,8 @@ export type CardExercise = {
   cards: ExerciseCard[]
   linkedPositions: number[]
   prompt: string
+  context: string
+  question: string
   choices: LessonChoice[]
   explanation: string
   sources: LessonSource[]
