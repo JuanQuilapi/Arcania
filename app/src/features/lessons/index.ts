@@ -4,6 +4,25 @@ export { getCardProgress, maxCardStars } from './domain/cardProgress'
 export { getCardLessonStatus, getLessonStatus, getNextLesson } from './domain/progress'
 export { useLessonProgress } from './useLessonProgress'
 export { useDiscoveredCards } from './useDiscoveredCards'
+export {
+  createPracticeState,
+  loadPracticeState,
+  persistPracticeState,
+  recordPracticeRound,
+  restorePracticeState,
+  selectPracticeExercises,
+} from './domain/smartPractice'
+export type {
+  PracticeAnswer,
+  PracticeExercise,
+  PracticeItemProgress,
+  PracticeRoundResult,
+  PracticeRoundType,
+  PracticeScopeProgress,
+  PracticeSpread,
+  PracticeState,
+  QualifyingRound,
+} from './domain/smartPractice'
 export type { Card, ImageAttribution, Lesson, LessonChoice, LessonDifficulty, LessonQuestion, LessonSource } from './data'
 export type { CardProgress } from './domain/cardProgress'
 export type { LessonUnlockStatus } from './domain/progress'
