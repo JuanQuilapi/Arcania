@@ -23,6 +23,12 @@ describe('parseHashRoute', () => {
     expect(parseHashRoute('#/grimorio/extra')).toEqual({ name: 'menu' })
   })
 
+  it('parses the spreads route', () => {
+    expect(parseHashRoute('#/tiradas')).toEqual({ name: 'spreads' })
+    expect(parseHashRoute('#/tiradas/')).toEqual({ name: 'spreads' })
+    expect(parseHashRoute('#/tiradas/extra')).toEqual({ name: 'menu' })
+  })
+
   it('parses a lesson route and decodes its id', () => {
     expect(parseHashRoute('#/lecciones/fool-basic')).toEqual({
       name: 'lesson',
@@ -44,6 +50,7 @@ describe('routeToHash', () => {
   it('maps menu, grimoire and lesson routes to shareable hashes', () => {
     expect(routeToHash({ name: 'menu' })).toBe('#/')
     expect(routeToHash({ name: 'grimoire' })).toBe('#/grimorio')
+    expect(routeToHash({ name: 'spreads' })).toBe('#/tiradas')
     expect(routeToHash({ name: 'lesson', lessonId: 'fool-basic' })).toBe(
       '#/lecciones/fool-basic',
     )

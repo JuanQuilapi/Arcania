@@ -33,6 +33,37 @@ describe('QuestionView', () => {
     expect(screen.queryByRole('status')).toBeNull()
   })
 
+  it('opens position and card message details for single and temporal cards without revealing the interpretation', () => {
+    const view = render(<QuestionView {...props} exercise={exercise} selectedChoice={null} />)
+    const singleTrigger = screen.getByRole('button', { name: /consultar carta: mensaje de la tirada, el carro/i })
+    fireEvent.click(singleTrigger)
+
+    let dialog = screen.getByRole('dialog')
+    expect(within(dialog).getByText('La posición: Mensaje de la tirada')).toBeTruthy()
+    expect(within(dialog).getByText('Mensaje de la carta')).toBeTruthy()
+    expect(dialog.textContent).toContain(cardsById.chariot!.discover!.summary)
+    expect(within(dialog).queryByText('Lectura')).toBeNull()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(singleTrigger)
+
+    const temporal = getLessonExerciseBank('chariot', 'intermediate')[0]!
+    view.rerender(<QuestionView {...props} exercise={temporal} selectedChoice={null} />)
+    const spread = screen.getByRole('region', { name: 'Tirada temporal' })
+    const triggers = within(spread).getAllByRole('button', { name: /^Consultar carta/ })
+    expect(triggers).toHaveLength(3)
+    fireEvent.click(triggers[0]!)
+
+    dialog = screen.getByRole('dialog')
+    expect(within(dialog).getByText('La posición: Pasado')).toBeTruthy()
+    expect(within(dialog).getByText('Mensaje de la carta')).toBeTruthy()
+    expect(dialog.querySelector('img')?.getAttribute('src')).toContain('/images/major-arcana/')
+    expect(within(dialog).queryByText('Lectura')).toBeNull()
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Cerrar detalle de carta' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(props.onAnswer).not.toHaveBeenCalled()
+  })
+
   it('opens the matching Celtic card and position details, restoring focus without changing answers', () => {
     const celtic = getCelticExercises('justice', 2)[0]!
     const reordered = { ...celtic, cards: [...celtic.cards].reverse() }

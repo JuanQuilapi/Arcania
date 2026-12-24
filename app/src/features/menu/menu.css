@@ -127,8 +127,22 @@
 }
 
 .menu-entry-symbol {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: clamp(4.2rem, 24vw, 6.4rem);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(242 200 107 / 45%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgb(242 200 107 / 30%), rgb(31 14 43 / 65%) 65%);
   color: var(--arcane-gold);
-  font-size: 1.6rem;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  box-shadow:
+    0 0 1.6rem rgb(242 200 107 / 18%),
+    inset 0 0 1rem rgb(242 200 107 / 10%);
+  animation: menu-float 5.5s ease-in-out infinite;
 }
 
 .menu-entry-copy {
@@ -227,7 +241,8 @@
   .menu-intro,
   .menu-nav,
   .menu-entry-book,
-  .menu-entry-book::before {
+  .menu-entry-book::before,
+  .menu-entry-symbol {
     animation: none !important;
   }
 

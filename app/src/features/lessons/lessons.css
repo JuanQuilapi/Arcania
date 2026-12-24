@@ -638,81 +638,6 @@
   outline-offset: 3px;
 }
 
-.celtic-dialog-backdrop {
-  position: fixed;
-  z-index: 1000;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgb(28 13 39 / 70%);
-}
-
-.celtic-dialog {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: .8rem;
-  width: min(100%, 28rem);
-  max-height: 90vh;
-  max-height: 90dvh;
-  overflow: auto;
-  padding: 1.5rem 1rem 1.25rem;
-  border: 2px solid var(--card-gold);
-  border-radius: 1rem;
-  background: var(--card-paper);
-  color: var(--card-heading-color);
-  box-shadow: 0 12px 36px rgb(28 13 39 / 40%);
-}
-
-.celtic-dialog > img {
-  display: block;
-  width: auto;
-  max-width: min(75%, 14rem);
-  max-height: min(48vh, 24rem);
-  max-height: min(48dvh, 24rem);
-  border-radius: .25rem;
-  box-shadow: 0 3px 10px rgb(48 32 63 / 30%);
-}
-
-.celtic-dialog > img[data-orientation='reversed'] {
-  transform: rotate(180deg);
-}
-
-.celtic-dialog-close {
-  position: absolute;
-  top: .35rem;
-  right: .35rem;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--card-border);
-  border-radius: 50%;
-  background: var(--card-keyword-background);
-  color: var(--card-heading-color);
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
-.celtic-dialog-close:focus-visible {
-  outline: 2px solid var(--card-heading-color);
-  outline-offset: 2px;
-}
-
-.celtic-dialog-copy {
-  width: 100%;
-  text-align: center;
-}
-
-.celtic-dialog-copy h2,
-.celtic-dialog-copy p {
-  margin: .2rem 0;
-}
-
-.celtic-dialog-position {
-  font-size: .875rem;
-  font-weight: 700;
-}
-
 .spread-positions li {
   display: flex;
   flex-direction: column;
@@ -847,14 +772,61 @@
 }
 
 .question-card-art .lesson-visual[data-orientation="reversed"] img,
+.question-card-art .question-card-button img[data-orientation="reversed"],
 .spread-card-art[data-orientation="reversed"] {
   transform: rotate(180deg);
+}
+
+.question-card-art .question-card-button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--card-gold);
+  background: var(--card-paper);
+  box-shadow: 0 4px 8px rgb(67 38 94 / 22%);
+  cursor: pointer;
+  line-height: 0;
+}
+
+.question-card-art .question-card-button:hover {
+  border-color: #a5782e;
+  box-shadow:
+    0 0 0 3px rgb(212 165 79 / 35%),
+    0 4px 8px rgb(67 38 94 / 22%);
+}
+
+.question-card-art .question-card-button img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .orientation-caption {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--ink, #392b24);
+}
+
+.spread-card-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.spread-card-trigger:hover .spread-card-art {
+  outline: 2px solid #94652b;
+  outline-offset: 2px;
+}
+
+.spread-card-trigger:focus-visible {
+  outline: 3px solid var(--card-heading-color);
+  outline-offset: 3px;
 }
 
 .spread-card-art {

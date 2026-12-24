@@ -18,7 +18,7 @@ export function MenuScreen({ entries, onOpenEntry }: MenuScreenProps) {
           <p className="eyebrow">Tu estudio</p>
           <h1 id="menu-title">Aprende tarot.</h1>
           <p className="menu-subtitle">
-            Abre tu grimorio y descubre los secretos de los arcanos.
+            Abre tu grimorio, estudia las cartas y aprende a leer cada tirada.
           </p>
         </div>
 
@@ -44,7 +44,7 @@ export function MenuScreen({ entries, onOpenEntry }: MenuScreenProps) {
                     </span>
                   ) : (
                     <span className="menu-entry-symbol" aria-hidden="true">
-                      ✳
+                      {entry.symbol ?? '✳'}
                     </span>
                   )}
                   <span className="menu-entry-copy">

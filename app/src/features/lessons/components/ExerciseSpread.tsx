@@ -1,33 +1,36 @@
 import { useCallback, useState } from 'react'
-import type { Card, CardExercise, TemporalPosition } from '../data/types'
-import { CelticCardDialog } from './CelticCardDialog'
-
-const temporalLabels: Record<TemporalPosition, string> = {
-  past: 'Pasado', present: 'Presente', 'possible-future': 'Futuro posible',
-}
-
-const celticPositions = [
-  { label: 'Situación central', meaning: 'Muestra qué está pasando ahora. Es el punto de partida para interpretar las demás cartas.' },
-  { label: 'Desafío', meaning: 'Muestra qué dificulta avanzar o qué tensión hay que resolver. Se lee junto con la carta central.' },
-  { label: 'Raíz', meaning: 'Revela qué sostiene la situación, aunque la persona todavía no sea consciente de ello.' },
-  { label: 'Pasado', meaning: 'Indica qué experiencia anterior sigue influyendo en el presente.' },
-  { label: 'Objetivo consciente', meaning: 'Muestra qué quiere conseguir la persona, aunque el resultado pueda ser distinto.' },
-  { label: 'Próximo desarrollo', meaning: 'Señala qué podría ocurrir a continuación. Es un paso cercano, no el desenlace.' },
-  { label: 'Postura personal', meaning: 'Muestra cómo afronta la persona lo que ocurre y qué actitud adopta.' },
-  { label: 'Entorno', meaning: 'Señala cómo influyen otras personas o las circunstancias externas.' },
-  { label: 'Esperanzas o temores', meaning: 'Muestra lo que la persona desea o teme que ocurra y cómo eso puede afectar su mirada.' },
-  { label: 'Resultado posible', meaning: 'Indica hacia dónde podría ir la situación si se mantiene el rumbo actual. No es un destino fijo.' },
-]
+import { CardDetailDialog, type CardDetailDialogPosition } from '../../../shared/components/CardDetailDialog'
+import type { Card, CardExercise, CardOrientation, TemporalPosition } from '../data/types'
+import { celticPositionMeta, temporalPositionMeta } from '../data/spreadPositions'
 
 type ExerciseSpreadProps = {
   exercise: CardExercise
   cardsById: Record<string, Card>
 }
 
-function CelticSpread({ exercise, cardsById }: ExerciseSpreadProps) {
-  const [selected, setSelected] = useState<{ position: number; trigger: HTMLButtonElement } | null>(null)
-  const close = useCallback(() => setSelected(null), [])
-  const positions = celticPositions.flatMap(({ label, meaning }, index) => {
+type SelectedCardState = {
+  exerciseId: string
+  trigger: HTMLButtonElement
+  card: Card
+  position: CardDetailDialogPosition
+  orientation: CardOrientation
+}
+
+type OpenCard = (
+  card: Card,
+  position: CardDetailDialogPosition,
+  orientation: CardOrientation,
+  trigger: HTMLButtonElement,
+) => void
+
+type CelticSpreadProps = {
+  exercise: CardExercise
+  cardsById: Record<string, Card>
+  onOpenCard: OpenCard
+}
+
+function CelticSpread({ exercise, cardsById, onOpenCard }: CelticSpreadProps) {
+  const positions = celticPositionMeta.flatMap(({ label, meaning }, index) => {
     const position = index + 1
     const entry = exercise.cards.find((card) => card.position === position)
     if (!entry) return []
@@ -38,7 +41,6 @@ function CelticSpread({ exercise, cardsById }: ExerciseSpreadProps) {
       linked: exercise.linkedPositions.includes(position) && !target,
     }]
   })
-  const active = positions.find((item) => item.position === selected?.position)
   const linked = positions.filter((item) => item.linked).map((item) => item.position)
 
   return (
@@ -46,58 +48,81 @@ function CelticSpread({ exercise, cardsById }: ExerciseSpreadProps) {
       <p className="celtic-hint">Toca una carta para verla en grande y entender su posición. Foco: {exercise.targetPosition}
         {linked.length > 0 && ` · ${linked.length === 1 ? 'Vinculada' : 'Vinculadas'}: ${linked.join(', ')}`}.</p>
       <div className="celtic-diagram">
-        {positions.map(({ position, label, card, cardId, orientation, target, linked: isLinked }) => (
+        {positions.map(({ position, label, meaning, card, cardId, orientation, target, linked: isLinked }) => (
           <button key={position} type="button" className="celtic-diagram-card" data-position={position}
             data-target={target || undefined} data-linked={isLinked || undefined} aria-haspopup="dialog"
             aria-label={`Consultar carta ${position}: ${label}, ${card?.name ?? cardId}${target ? ', foco' : isLinked ? ', vinculada' : ''}`}
             onClick={(event) => {
-              setSelected({ position, trigger: event.currentTarget })
+              if (!card) return
+              onOpenCard(card, {
+                number: position,
+                label,
+                meaning,
+                status: target ? 'Foco' : isLinked ? 'Vinculada' : undefined,
+              }, orientation, event.currentTarget)
             }}>
             {card && <img src={card.image.localPath} alt="" loading="lazy" data-orientation={orientation} />}
             <span className="celtic-diagram-number" aria-hidden="true">{position}</span>
           </button>
         ))}
       </div>
-      {active?.card && selected && (
-        <CelticCardDialog card={active.card} position={active.position} label={active.label}
-          meaning={active.meaning} orientation={active.orientation}
-          status={active.target ? 'Foco' : active.linked ? 'Vinculada' : ''}
-          trigger={selected.trigger} onClose={close} />
-      )}
     </>
   )
 }
 
 export function ExerciseSpread({ exercise, cardsById }: ExerciseSpreadProps) {
+  const [selected, setSelected] = useState<SelectedCardState | null>(null)
+  const close = useCallback(() => setSelected(null), [])
+  const isCeltic = exercise.spread === 'celtic'
+  const active = selected?.exerciseId === exercise.id ? selected : null
+
   if (exercise.spread === 'single') return null
 
-  const isCeltic = exercise.spread === 'celtic'
+  const openCard: OpenCard = (card, position, orientation, trigger) => {
+    setSelected({ exerciseId: exercise.id, trigger, card, position, orientation })
+  }
+
   return (
-    <section className="exercise-spread" aria-label={isCeltic ? 'Cruz Celta' : 'Tirada temporal'}>
-      <h2>{isCeltic ? 'Cruz Celta' : 'Tirada temporal'}</h2>
-      {!isCeltic && <p>La posición destacada es el foco de la pregunta.</p>}
-      {isCeltic ? <CelticSpread key={exercise.id} exercise={exercise} cardsById={cardsById} /> : (
-        <ol className="spread-positions">
-          {exercise.cards.map(({ position, cardId, orientation }) => {
-            const card = cardsById[cardId]
-            const target = position === exercise.targetPosition
-            const linked = exercise.linkedPositions.includes(Number(position)) && !target
-            const label = typeof position === 'number' ? celticPositions[position - 1]?.label : temporalLabels[position]
-            return (
-              <li key={position} data-target={target || undefined} data-linked={linked || undefined}>
-                <span>{typeof position === 'number' ? `${position}. ` : ''}{label}</span>
-                {card && (
-                  <img className="spread-card-art" data-orientation={orientation ?? 'upright'}
-                    src={card.image.localPath} alt="" loading="lazy" />
-                )}
-                <strong>{card?.name ?? cardId}</strong>
-                <span className="orientation-caption">{orientation === 'reversed' ? 'Invertida' : 'Al derecho'}</span>
-                {target ? <small>Foco</small> : linked ? <small>Vinculada</small> : null}
-              </li>
-            )
-          })}
-        </ol>
+    <>
+      <section className="exercise-spread" aria-label={isCeltic ? 'Cruz Celta' : 'Tirada temporal'}>
+        <h2>{isCeltic ? 'Cruz Celta' : 'Tirada temporal'}</h2>
+        {!isCeltic && <p>La posición destacada es el foco de la pregunta.</p>}
+        {isCeltic ? <CelticSpread key={exercise.id} exercise={exercise} cardsById={cardsById} onOpenCard={openCard} /> : (
+          <ol className="spread-positions">
+            {exercise.cards.map(({ position, cardId, orientation }) => {
+              const card = cardsById[cardId]
+              const target = position === exercise.targetPosition
+              const linked = exercise.linkedPositions.includes(Number(position)) && !target
+              const meta = typeof position === 'string' ? temporalPositionMeta[position as TemporalPosition] : undefined
+              const label = meta?.label ?? (typeof position === 'number' ? celticPositionMeta[position - 1]?.label : undefined)
+              const normalizedOrientation = orientation ?? 'upright'
+              return (
+                <li key={position} data-target={target || undefined} data-linked={linked || undefined}>
+                  <span>{typeof position === 'number' ? `${position}. ` : ''}{label}</span>
+                  {card && (
+                    <button type="button" className="spread-card-trigger" aria-haspopup="dialog"
+                      aria-label={`Consultar carta ${label ?? position}: ${card.name}${normalizedOrientation === 'reversed' ? ', invertida' : ''}`}
+                      onClick={(event) => {
+                        if (!meta) return
+                        openCard(card, { label: meta.label, meaning: meta.meaning }, normalizedOrientation, event.currentTarget)
+                      }}>
+                      <img className="spread-card-art" data-orientation={normalizedOrientation}
+                        src={card.image.localPath} alt="" loading="lazy" />
+                    </button>
+                  )}
+                  <strong>{card?.name ?? cardId}</strong>
+                  <span className="orientation-caption">{normalizedOrientation === 'reversed' ? 'Invertida' : 'Al derecho'}</span>
+                  {target ? <small>Foco</small> : linked ? <small>Vinculada</small> : null}
+                </li>
+              )
+            })}
+          </ol>
+        )}
+      </section>
+      {active && (
+        <CardDetailDialog card={active.card} position={active.position} orientation={active.orientation}
+          trigger={active.trigger} onClose={close} />
       )}
-    </section>
+    </>
   )
 }
