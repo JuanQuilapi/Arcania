@@ -555,3 +555,62 @@
 .lesson-shell .answer-choice {
   grid-template-columns: 24px minmax(0, 1fr) auto;
 }
+
+.lesson-shell .question-panel {
+  min-width: 0;
+  flex: none;
+  overflow: visible;
+}
+
+.lesson-shell .question-context {
+  color: #543e4f;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.lesson-shell .question-introduction h1 {
+  color: var(--card-heading-color);
+  font-size: clamp(19px, 5vw, 22px);
+  line-height: 1.3;
+}
+
+.lesson-shell .answer-choice {
+  padding: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.lesson-shell .answer-choice[data-state='correct'] {
+  border-color: #718568;
+  background: #f0f4ea;
+}
+
+.lesson-shell .answer-choice[data-state='incorrect'] {
+  border-color: #a26c67;
+  background: #f8eeeb;
+}
+
+.lesson-shell .answer-feedback {
+  padding: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.lesson-shell .answer-feedback .feedback-sources a {
+  font-size: 14px;
+}
+
+.lesson-shell .feedback-interpretations strong {
+  color: var(--card-heading-color);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.lesson-shell .feedback-interpretations p {
+  color: #543e4f;
+}
+
+.lesson-shell .feedback-letter {
+  color: var(--card-heading-color);
+}

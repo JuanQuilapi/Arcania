@@ -20,17 +20,26 @@ export function AnswerOption({ choice, index, selectedChoice, onAnswer }: Answer
   const selected = selectedChoice === index
   const letter = String.fromCharCode(65 + index)
 
+  const state = getAnswerState(choice, index, selectedChoice)
+  const annotation = selectedChoice === null ? '' : [
+    choice.correct ? 'Correcta' : '',
+    selected ? 'Tu respuesta' : '',
+  ].filter(Boolean).join(' · ')
+
   return (
     <button
       className="answer-choice"
-      data-state={getAnswerState(choice, index, selectedChoice)}
+      data-state={state}
       onClick={() => onAnswer(index)}
       disabled={selectedChoice !== null}
       aria-pressed={selected}
-      aria-label={`${letter}. ${choice.label}`}
+      aria-label={`${letter}. ${choice.label}${annotation ? `. ${annotation}` : ''}`}
     >
       <span className="choice-letter" aria-hidden="true">{letter}</span>
-      <span>{choice.label}</span>
+      <span className="choice-content">
+        <span>{choice.label}</span>
+        {annotation && <small>{annotation}</small>}
+      </span>
       {selected && <span className="choice-check" aria-hidden="true">{choice.correct ? '✓' : '×'}</span>}
     </button>
   )

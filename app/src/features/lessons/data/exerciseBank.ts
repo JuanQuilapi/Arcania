@@ -35,7 +35,7 @@ function lexicon(cardId: string) {
   if (!found) throw new Error(`Missing exercise lexicon: ${cardId}`)
   return found
 }
-type ExerciseInput = Omit<CardExercise, 'choices' | 'sources' | 'explanation' | 'prompt'>
+type ExerciseInput = Omit<CardExercise, 'choices' | 'sources'>
 type Answer = { label: string; rationale: string }
 
 function compose(input: ExerciseInput, answers: Answer[]): CardExercise {
@@ -48,9 +48,7 @@ function compose(input: ExerciseInput, answers: Answer[]): CardExercise {
     .filter((id) => id !== input.targetCardId)
   return {
     ...input,
-    prompt: `${input.context} ${input.question}`,
     choices: [...choices.slice(rotation), ...choices.slice(0, rotation)],
-    explanation: answers[0]!.rationale,
     sources: [source(input.targetCardId), ...supportingIds.map(source), ...(input.spread === 'celtic' ? [{ title: 'Las diez posiciones de la Cruz Celta — Joan Bunning', url: 'https://www.learntarot.com/chcc.htm' }] : [])],
   }
 }

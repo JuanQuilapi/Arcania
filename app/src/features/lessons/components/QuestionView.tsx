@@ -19,7 +19,6 @@ type QuestionViewProps = {
 export function QuestionView({
   card, cardsById, exercise, questionIndex, selectedChoice, roundLabel, onAnswer, onNext,
 }: QuestionViewProps) {
-  const correct = selectedChoice !== null && exercise.choices[selectedChoice]?.correct === true
   return (
     <section className="lesson-layout" aria-label="Ronda de práctica">
       <div className="lesson-top">
@@ -31,7 +30,10 @@ export function QuestionView({
       </div>
       <ExerciseSpread exercise={exercise} cardsById={cardsById} />
       <div className="question-panel">
-        <h1 id="lesson-title">{exercise.prompt}</h1>
+        <div className="question-introduction">
+          <p className="question-context">{exercise.context}</p>
+          <h1 id="lesson-title">{exercise.question}</h1>
+        </div>
         {exercise.spread === 'single' ? (
           <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
         ) : (
@@ -40,7 +42,7 @@ export function QuestionView({
             <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
           </details>
         )}
-        {selectedChoice !== null && <AnswerFeedback exercise={exercise} correct={correct} />}
+        {selectedChoice !== null && <AnswerFeedback exercise={exercise} selectedChoice={selectedChoice} />}
       </div>
       {selectedChoice !== null && (
         <button className="continue-button" onClick={onNext}>

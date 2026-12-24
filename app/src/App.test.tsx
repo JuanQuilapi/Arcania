@@ -128,8 +128,8 @@ function startRound() {
 function finishRound(cardId: string, difficulty: LessonDifficulty, correctCount: number) {
   const bank = getLessonExerciseBank(cardId, difficulty)
   for (let index = 0; index < 5; index += 1) {
-    const prompt = screen.getByRole('heading', { level: 1 }).textContent
-    const exercise = bank.find((item) => item.prompt === prompt)
+    const question = screen.getByRole('heading', { level: 1 }).textContent
+    const exercise = bank.find((item) => item.question === question && screen.queryByText(item.context) !== null)
     expect(exercise).toBeTruthy()
     const reveal = screen.queryByText('Mostrar opciones')
     if (reveal) fireEvent.click(reveal)
@@ -137,8 +137,12 @@ function finishRound(cardId: string, difficulty: LessonDifficulty, correctCount:
     const button = screen.getAllByRole('button', { name: /^[a-c]\./i })
       .find((item) => item.textContent?.includes(wanted.label))
     expect(button).toBeTruthy()
+    const displayed = screen.getAllByRole('button', { name: /^[a-c]\./i })
+      .map((item) => exercise!.choices.find((choice) => item.textContent?.includes(choice.label))!)
     fireEvent.click(button!)
     expect(screen.getByRole('status')).toBeTruthy()
+    const rows = screen.getByRole('list', { name: 'Interpretaciones' }).querySelectorAll('li')
+    displayed.forEach((choice, i) => expect(rows[i]?.textContent).toContain(choice.rationale))
     fireEvent.click(screen.getByRole('button', { name: index === 4 ? /ver resultado/i : /^siguiente$/i }))
   }
 }
@@ -255,19 +259,24 @@ describe('Práctica libre', () => {
     const cardsSeen = new Set<string>()
     const ids = new Set<string>()
     for (let index = 0; index < 5; index += 1) {
-      const prompt = screen.getByRole('heading', { level: 1 }).textContent
-      const exercise = bank.find((item) => item.prompt === prompt)!
+      const question = screen.getByRole('heading', { level: 1 }).textContent
+      const exercise = bank.find((item) => item.question === question && screen.queryByText(item.context) !== null)!
       expect(exercise).toBeTruthy()
       cardsSeen.add(exercise.targetCardId)
       ids.add(exercise.id)
-      const correct = exercise.choices.find((choice) => choice.correct)!
-      const button = screen.getAllByRole('button', { name: /^[a-c]\./i }).find((item) => item.textContent?.includes(correct.label))!
+      const chosen = exercise.choices.find((choice) => choice.correct === (index !== 0))!
+      const buttons = screen.getAllByRole('button', { name: /^[a-c]\./i })
+      const button = buttons.find((item) => item.textContent?.includes(chosen.label))!
+      const displayed = buttons.map((item) => exercise.choices.find((choice) => item.textContent?.includes(choice.label))!)
       fireEvent.click(button)
+      const review = screen.getByRole('region', { name: 'Revisión de respuestas' })
+      const rows = review.querySelectorAll('.feedback-interpretations li')
+      displayed.forEach((choice, i) => expect(rows[i]?.textContent).toContain(choice.rationale))
       fireEvent.click(screen.getByRole('button', { name: index === 4 ? /ver resultado/i : /^siguiente$/i }))
     }
     expect(cardsSeen.size).toBe(2)
     expect(ids.size).toBe(5)
-    expect(screen.getByText(/5 de 5/i)).toBeTruthy()
+    expect(screen.getByText(/4 de 5/i)).toBeTruthy()
     expect(JSON.parse(window.localStorage.getItem('arcania.lesson-progress.v1')!)).toEqual(['fool-basic', 'magician-basic'])
     fireEvent.click(screen.getByRole('button', { name: /nueva ronda/i }))
     expect(screen.getByRole('heading', { level: 1 })).toBeTruthy()

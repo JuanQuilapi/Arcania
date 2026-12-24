@@ -14,8 +14,6 @@ const targetPositions = ['past', 'present', 'possible-future'] as const
 function expectValidExercise(exercise: ReturnType<typeof getSingleCardExercises>[number], cardIds: Set<string>) {
   expect(exercise.id).toBeTruthy()
   expect(exercise.scenarioId).toBeTruthy()
-  expect(exercise.prompt).toBeTruthy()
-  expect(exercise.explanation).toBeTruthy()
   expect(exercise.choices).toHaveLength(3)
   expect(new Set(exercise.choices.map((choice) => choice.label)).size).toBe(3)
   expect(exercise.choices.filter((choice) => choice.correct)).toHaveLength(1)
@@ -26,7 +24,7 @@ function expectValidExercise(exercise: ReturnType<typeof getSingleCardExercises>
   expect(exercise.cards.every((item) => cardIds.has(item.cardId))).toBe(true)
   expect(exercise.cards.some((item) => item.cardId === exercise.targetCardId)).toBe(true)
   expect(exercise.choices.every((choice) => !/copas|espadas|bastos|oros|paje|caballero|reina|rey/i.test(choice.label))).toBe(true)
-  const prose = [exercise.prompt, exercise.explanation, ...exercise.choices.map((choice) => choice.label), ...exercise.sources.map((source) => source.title)].join(' ')
+  const prose = [exercise.context, exercise.question, ...exercise.choices.map((choice) => choice.label), ...exercise.sources.map((source) => source.title)].join(' ')
   expect(prose).not.toMatch(/\b(?:copas|espadas|bastos|oros|paje|caballero|reina|rey)\b/i)
   if (exercise.spread === 'single') expect(exercise.choices.filter((choice) => choice.correct).every((choice) => !choice.label.includes(cardNameFor(exercise.targetCardId)))).toBe(true)
 }
@@ -111,7 +109,6 @@ describe('Major Arcana exercise banks', () => {
           expect(exercise.context).not.toContain('ocupa el centro')
           expect(exercise.choices.every((choice) => Boolean(choice.rationale?.trim()))).toBe(true)
           expect(new Set(exercise.choices.map((choice) => choice.rationale)).size).toBe(3)
-          expect(exercise.choices.find((choice) => choice.correct)?.rationale).toBe(exercise.explanation)
         }
       }
     }
