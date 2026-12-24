@@ -18,22 +18,6 @@ type MajorArcanaCardSeed = {
 
 const majorArcanaCardSeeds: MajorArcanaCardSeed[] = [
   {
-    id: 'high-priestess',
-    name: 'La Sacerdotisa',
-    number: 2,
-    file: '02-the-high-priestess.png',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_02_The_High_Priestess.png',
-    summary:
-      'La Sacerdotisa representa el conocimiento intuitivo, los misterios aún no revelados y la escucha interior.',
-    keywords: ['Intuición', 'Misterio', 'Sabiduría', 'Silencio'],
-    observe: [
-      { symbol: 'Rollo Tora', meaning: 'La Ley secreta se muestra parcialmente: hay cosas dichas y cosas implícitas.' },
-      { symbol: 'Columnas J. y B.', meaning: 'Los pares opuestos del templo que equilibran el conocimiento.' },
-      { symbol: 'Velo con palmas y granadas', meaning: 'Umbral del santuario que separa lo manifiesto de lo oculto.' },
-      { symbol: 'Media luna a sus pies', meaning: 'La luz reflejada de la intuición y el mundo lunar.' },
-    ],
-  },
-  {
     id: 'empress',
     name: 'La Emperatriz',
     number: 3,

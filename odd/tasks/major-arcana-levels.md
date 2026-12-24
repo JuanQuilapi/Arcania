@@ -17,7 +17,7 @@ All delegated direct: mapping required 4+ files; content work requires research,
 
 - [x] T01 Review The Fool and establish reusable three-level checks
 - [x] T02 The Magician
-- [ ] T03 The High Priestess
+- [x] T03 The High Priestess
 - [ ] T04 The Empress
 - [ ] T05 The Emperor
 - [ ] T06 The Hierophant
@@ -42,7 +42,8 @@ All delegated direct: mapping required 4+ files; content work requires research,
 ## Checks and delivery
 - Follow the existing MVP test-first approach (odd/tasks/arcania-mvp.md; explicit TDD approval there was plan-scoped). For behavioral changes observe RED → GREEN → REFACTOR. Run focused tests and, from app/, npm test -- --run, npm run lint and npm run build. Check lesson progression through the app flow tests. No test:e2e script identified.
 - Branch codex/extend-info at be66ffb. Forecast: 2,500–4,000+ authored changed lines. Strategy: single-pr, size:exception explicitly approved by the user for the entire change. One PR holds T01 → T02–T22 → T23, with tests and docs alongside each change. No chain or remote operations. Use test-first development per the approved plan.
-- Record commit IDs, counts, proof, slice membership and native assessment per unit. RDD on by default; candidate consent separate.
+- Record commit IDs, counts and proof per unit. RDD disabled globally by explicit user request before T03: disabled/unmanaged for all remaining work. No review transactions. Keep ordinary verification.
 - Checks per unit from app/: focused = npm test -- --run src/features/lessons/data/cards; full = npm test -- --run && npm run lint && npm run build; also git diff --check. Runtime harness: App.test.tsx during full suite.
 - T01: RED missing contextual question and answer positions. GREEN focused 6/6, full 53/53, lint, build and diff check passed. Updated all 15 questions, explanatory links and app flow. 5662b59 (+229/-119, cumulative 348), medium under_budget; boundary be66ffb.
-- T02: RED [1] instead of [1,2,3]. GREEN focused 9/9, full 56/56, lint, build and diff check passed. Saved magician-basic opens the intermediate lesson; rollback includes card metadata, levels, registration and app tests. Next: T03.
+- T02: RED [1] instead of [1,2,3]. GREEN focused 9/9, full 56/56, lint, build and diff check passed. Saved magician-basic opens the intermediate lesson; rollback includes card metadata, levels, registration and app tests. 9b8ec20 (+339/-91; cumulative 778; net diff 774). Medium slice_budget_reached; user disabled review before consent. Next: T03.
+- T03: RED catalog completeness expected High Priestess levels [1,2,3], observed [1]. GREEN focused 11/11, full 58/58, lint, build and diff check passed. Added card-owned metadata and three original lessons; extracted the card from the shared seed registry while preserving its image attribution, card order, lesson IDs and progress contract. Source: Bunning's card-specific meaning page and Waite's visual description. Rollback: remove high-priestess modules and restore its prior single lesson/seed registration. Commit/hash and authored count to be recorded in the next unit. Next: T04.

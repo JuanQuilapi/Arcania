@@ -8,7 +8,7 @@ import { foolCard, foolLessons } from './fool'
 import { hangedManLesson } from './hanged-man'
 import { hermitLesson } from './hermit'
 import { hierophantLesson } from './hierophant'
-import { highPriestessLesson } from './high-priestess'
+import { highPriestessCard, highPriestessLessons } from './high-priestess'
 import { judgementLesson } from './judgement'
 import { justiceLesson } from './justice'
 import { loversLesson } from './lovers'
@@ -23,12 +23,12 @@ import { towerLesson } from './tower'
 import { wheelOfFortuneLesson } from './wheel-of-fortune'
 import { worldLesson } from './world'
 
-export const cards: Card[] = [foolCard, magicianCard, ...majorArcanaCards]
+export const cards: Card[] = [foolCard, magicianCard, highPriestessCard, ...majorArcanaCards]
 
 export const lessons: Lesson[] = [
   ...foolLessons,
   ...magicianLessons,
-  highPriestessLesson,
+  ...highPriestessLessons,
   empressLesson,
   emperorLesson,
   hierophantLesson,

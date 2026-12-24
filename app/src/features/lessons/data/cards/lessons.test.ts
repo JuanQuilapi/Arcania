@@ -2,21 +2,27 @@ import { describe, expect, it } from 'vitest'
 import { cards, lessons } from '.'
 
 describe('Major Arcana lesson content', () => {
-  it('expands the Magician into three ordered lessons without changing its basic id', () => {
-    const magicianLessons = lessons.filter((lesson) => lesson.cardId === 'magician')
+  it.each(['magician', 'high-priestess'])(
+    'gives %s three ordered lessons and preserves its basic id',
+    (cardId) => {
+      const cardLessons = lessons.filter((lesson) => lesson.cardId === cardId)
 
+      expect(cardLessons.map((lesson) => lesson.level)).toEqual([1, 2, 3])
+      expect(cardLessons.map((lesson) => lesson.difficulty)).toEqual([
+        'basic',
+        'intermediate',
+        'advanced',
+      ])
+      expect(cardLessons[0]?.id).toBe(`${cardId}-basic`)
+    },
+  )
+
+  it('preserves the Fool, Magician and High Priestess card order', () => {
     expect(cards.slice(0, 3).map((card) => card.id)).toEqual([
       'fool',
       'magician',
       'high-priestess',
     ])
-    expect(magicianLessons.map((lesson) => lesson.level)).toEqual([1, 2, 3])
-    expect(magicianLessons.map((lesson) => lesson.difficulty)).toEqual([
-      'basic',
-      'intermediate',
-      'advanced',
-    ])
-    expect(magicianLessons[0]?.id).toBe('magician-basic')
   })
 
   it('gives every card at least one lesson', () => {
