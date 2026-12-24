@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { CardDetailDialog } from '../../../shared/components/CardDetailDialog'
 import type { Card, CardExercise } from '../data/types'
+import { singlePosition } from '../data/spreadPositions'
 import { questionsPerRound } from '../domain/practiceRules'
 import { AnswerFeedback } from './AnswerFeedback'
 import { AnswerList } from './AnswerList'
-import { CardArtwork } from './CardArtwork'
 import { ExerciseSpread } from './ExerciseSpread'
 import { ProgressBar } from './ProgressBar'
 
@@ -24,6 +25,10 @@ export function QuestionView({
   const layoutRef = useRef<HTMLElement>(null)
   const verdictRef = useRef<HTMLParagraphElement>(null)
   const previousId = useRef(exercise.id)
+  const [singleDetail, setSingleDetail] = useState<{ exerciseId: string; trigger: HTMLButtonElement } | null>(null)
+  const closeSingleDetail = useCallback(() => setSingleDetail(null), [])
+  const activeSingleDetail = singleDetail?.exerciseId === exercise.id ? singleDetail : null
+  const singleOrientation = exercise.orientation ?? 'upright'
 
   useEffect(() => {
     const advanced = previousId.current !== exercise.id
@@ -48,40 +53,65 @@ export function QuestionView({
   }, [exercise.id, selectedChoice])
 
   return (
-    <section ref={layoutRef} tabIndex={-1} className="lesson-layout" aria-label="Ronda de práctica">
-      <div className="lesson-top">
-        {exercise.spread === 'single' && (
-          <div className="question-card-art">
-            <CardArtwork card={card} variant="lesson" orientation={exercise.orientation ?? 'upright'} />
-            <span className="orientation-caption">{exercise.orientation === 'reversed' ? 'Invertida' : 'Al derecho'}</span>
+    <>
+      <section ref={layoutRef} tabIndex={-1} className="lesson-layout" aria-label="Ronda de práctica">
+        <div className="lesson-top">
+          {exercise.spread === 'single' && (
+            <div className="question-card-art">
+              <div className="lesson-visual" data-orientation={singleOrientation}>
+                <button
+                  type="button"
+                  className="question-card-button"
+                  aria-haspopup="dialog"
+                  aria-label={`Consultar carta: ${singlePosition.label}, ${card.name}${singleOrientation === 'reversed' ? ', invertida' : ''}`}
+                  onClick={(event) => setSingleDetail({ exerciseId: exercise.id, trigger: event.currentTarget })}
+                >
+                  <img
+                    src={card.image.localPath}
+                    alt={`${card.name}, carta del tarot${singleOrientation === 'reversed' ? ', invertida' : ''}`}
+                    data-orientation={singleOrientation}
+                  />
+                </button>
+              </div>
+              <span className="orientation-caption">{singleOrientation === 'reversed' ? 'Invertida' : 'Al derecho'}</span>
+            </div>
+          )}
+          <div className="lesson-progress">
+            <p className="eyebrow">{roundLabel}</p>
+            <ProgressBar current={questionIndex + 1} total={questionsPerRound} percent={Math.round(((questionIndex + 1) / questionsPerRound) * 100)} />
           </div>
-        )}
-        <div className="lesson-progress">
-          <p className="eyebrow">{roundLabel}</p>
-          <ProgressBar current={questionIndex + 1} total={questionsPerRound} percent={Math.round(((questionIndex + 1) / questionsPerRound) * 100)} />
         </div>
-      </div>
-      <ExerciseSpread exercise={exercise} cardsById={cardsById} />
-      <div className="question-panel">
-        <div className="question-introduction">
-          <p className="question-context">{exercise.context}</p>
-          <h1 id="lesson-title">{exercise.question}</h1>
-        </div>
-        {exercise.spread === 'single' ? (
-          <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
-        ) : (
-          <details key={exercise.id} className="reflection-options" open>
-            <summary>Mostrar opciones</summary>
+        <ExerciseSpread exercise={exercise} cardsById={cardsById} />
+        <div className="question-panel">
+          <div className="question-introduction">
+            <p className="question-context">{exercise.context}</p>
+            <h1 id="lesson-title">{exercise.question}</h1>
+          </div>
+          {exercise.spread === 'single' ? (
             <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
-          </details>
+          ) : (
+            <details key={exercise.id} className="reflection-options" open>
+              <summary>Mostrar opciones</summary>
+              <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
+            </details>
+          )}
+          {selectedChoice !== null && <AnswerFeedback exercise={exercise} selectedChoice={selectedChoice} verdictRef={verdictRef} />}
+        </div>
+        {selectedChoice !== null && (
+          <button className="continue-button" onClick={onNext}>
+            {questionIndex === questionsPerRound - 1 ? 'Ver resultado' : 'Siguiente'}
+          </button>
         )}
-        {selectedChoice !== null && <AnswerFeedback exercise={exercise} selectedChoice={selectedChoice} verdictRef={verdictRef} />}
-      </div>
-      {selectedChoice !== null && (
-        <button className="continue-button" onClick={onNext}>
-          {questionIndex === questionsPerRound - 1 ? 'Ver resultado' : 'Siguiente'}
-        </button>
+      </section>
+      {activeSingleDetail && exercise.spread === 'single' && (
+        <CardDetailDialog
+          card={card}
+          position={singlePosition}
+          orientation={singleOrientation}
+          trigger={activeSingleDetail.trigger}
+          onClose={closeSingleDetail}
+        />
       )}
-    </section>
+    </>
   )
 }

@@ -17,6 +17,7 @@ import {
   type PracticeRoundType,
 } from './features/lessons'
 import { mainMenuEntries, MenuScreen, type MainMenuEntryId } from './features/menu'
+import { spreadTutorials, SpreadsScreen } from './features/spreads'
 import { useHashRoute } from './shared/navigation'
 
 function App() {
@@ -124,6 +125,10 @@ function App() {
       onRecord={recordRound} onBack={openGrimoire} onHome={openMenu} />
   }
 
+  if (route.name === 'spreads') {
+    return <SpreadsScreen tutorials={spreadTutorials} cardsById={cardsById} onHome={openMenu} />
+  }
+
   if (route.name === 'lesson') {
     const lesson = lessons.find((item) => item.id === route.lessonId)
     const card = lesson ? cardsById[lesson.cardId] : undefined
@@ -160,6 +165,7 @@ function App() {
 
   const openMenuEntry = (id: MainMenuEntryId) => {
     if (id === 'grimoire') openGrimoire()
+    if (id === 'spreads') navigate({ name: 'spreads' })
   }
 
   return <MenuScreen entries={mainMenuEntries} onOpenEntry={openMenuEntry} />

@@ -2,7 +2,7 @@
 
 Arcania es un prototipo educativo en español. Sigue estos pasos para instalar las herramientas, ejecutar la aplicación y verificar el piloto localmente.
 
-El menú principal abre **Mi Grimorio**: un libro interactivo con las 22 cartas de los Arcanos Mayores, doce por página. Las cartas empiezan boca abajo y se voltean al pulsarlas; una vez reveladas no vuelven al dorso, y un segundo toque abre su lección. Las estrellas de cada carta revelada aparecen en la esquina superior izquierda de la carta. Puedes cambiar de página deslizando, con las flechas o con las teclas `←`/`→`.
+El menú principal ofrece **Mi Grimorio** y **Tiradas**. Mi Grimorio es un libro interactivo con las 22 cartas de los Arcanos Mayores, doce por página. Las cartas empiezan boca abajo y se voltean al pulsarlas; una vez reveladas no vuelven al dorso, y un segundo toque abre su lección. Las estrellas de cada carta revelada aparecen en la esquina superior izquierda de la carta. Puedes cambiar de página deslizando, con las flechas o con las teclas `←`/`→`.
 
 Cada carta ofrece **Descubrir**, **Observar** y **Lección** dentro del libro abierto. Las rondas incluyen lecturas de una carta, tiradas temporales y la Cruz Celta; el contenido se desplaza verticalmente cuando es necesario.
 
@@ -72,7 +72,10 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
   - `components/`: `GrimoireScreen`, la carta con volteo 3D y sus tests.
   - `useGrimoirePager.ts`: página actual, dirección de la animación y navegación.
   - `grimoire.css`: estilos y animaciones del libro.
-- `app/src/features/menu/`: menú principal temático y su entrada única «Mi Grimorio».
+- `app/src/features/menu/`: menú principal temático con las entradas «Mi Grimorio» y «Tiradas».
+- `app/src/features/spreads/`: guía y ejemplos de tiradas.
+  - `data/tutorials.ts`: contenido de Una carta, Temporal y Cruz Celta, tres preguntas de ejemplo con su lectura por posición y fuentes.
+  - `components/`: pantalla, pestañas, diagrama interactivo de 1/3/10 cartas y vista de ejemplo reutilizable.
 - `app/src/features/lessons/`: todo el feature de lecciones (datos, lógica, hook, componentes, estilos y tests).
   - `data/cards/`: cada carta conserva sus datos, atribución, símbolos y léxico de interpretación.
   - `data/exerciseBank.ts`: compone ejercicios bajo demanda a partir de esos datos.
@@ -81,13 +84,13 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
   - `components/`: pestañas, tiradas, retroalimentación y resultados.
   - `observe.css`: ilustración interactiva, indicadores, progreso y ventana de significado.
   - `useSmartPractice.ts`, `usePracticeSession.ts` y `useLessonProgress.ts`: estado de las rondas y progreso local.
-- `app/src/shared/components/`: header y estilos compartidos; `arcane.css` define el tema violeta/dorado, `ArcaneBook` la página fija de Mi Grimorio y `GrimoirePage` el fondo extensible de las fichas (tres segmentos del mismo PNG, con repetición vertical del papel central).
+- `app/src/shared/components/`: header y estilos compartidos; `arcane.css` define el tema violeta/dorado, `ArcaneBook` la página fija de Mi Grimorio, `GrimoirePage` el fondo extensible de las fichas (tres segmentos del mismo PNG, con repetición vertical del papel central) y `CardDetailDialog` el modal reutilizable de posición y mensaje de carta que usan las lecciones y los ejemplos de Tiradas.
 - `app/public/images/grimoire/`: libro del menú, página del grimorio y dorso de carta.
 - `app/content/major-arcana/`: contenido generado desde Wikimedia Commons y Wikisource; no edites las imágenes a mano.
 - `app/scripts/fetch-wiki-content.mjs`: script de desarrollo que obtiene imágenes, licencias y textos fuente.
 - `app/src/App.test.tsx` y `app/src/features/**/*.test.*`: pruebas de integración, dominio y vistas. Añade o ajusta pruebas junto con cada comportamiento o pregunta nueva.
 
-La ruta directa `#/lecciones/<id>` sigue disponible para abrir una lección concreta; el menú principal solo enlaza el grimorio y las lecciones se abren desde sus cartas.
+Las rutas directas `#/lecciones/<id>` y `#/tiradas` siguen disponibles; el menú principal enlaza el grimorio y la sección Tiradas, y las lecciones se abren desde sus cartas.
 
 La ficha de autoría, fuente y licencia de cada imagen se conserva en los datos (`data/cards/.../card.ts` y el manifiesto) y se muestra debajo de la ilustración en la vista de la carta. No presupongas una licencia general del proyecto: no se especifica una licencia de repositorio en esta guía.
 
@@ -98,6 +101,14 @@ La ficha de autoría, fuente y licencia de cada imagen se conserva en los datos 
 3. En **Lección**, pulsa **Practicar**. Una sesión completa habilita **Evaluación** para ese nivel. Ambas rondas tienen siete preguntas; una evaluación con al menos 6 de 7 correctas concede solo la estrella de ese nivel. Puedes repetir ambas sin perder estrellas.
 
 Cada una de las 22 cartas tiene 20 ejercicios de una carta, 45 de tirada temporal y 40 de Cruz Celta: **2.310 ejercicios** en total. Las dos primeras modalidades incluyen casos invertidos; la Cruz Celta permanece al derecho. Las rondas mezclan el orden y evitan repetir escenarios. **Práctica libre** combina cartas estudiadas sin conceder estrellas. El aviso **Repaso pendiente** indica ejercicios que ya corresponde revisar en la práctica; los intervalos son de 1, 3, 7, 14 y 30 días.
+
+Durante las rondas, las cartas de la tirada son tocables: abren el modal compartido con la posición, su significado y el mensaje de la carta, sin mostrar la interpretación de la respuesta para que la persona la elabore.
+
+## Tiradas y ejemplos
+
+La sección **Tiradas** (`#/tiradas`) reúne tres tutoriales en pestañas: **Una carta** (nivel 1), **Temporal** (nivel 2) y **Cruz Celta** (nivel 3). Cada uno explica cómo funciona la tirada, muestra un ejemplo de pregunta con las cartas reales, ofrece una lectura por posición y una síntesis, y enlaza las fuentes de Joan Bunning utilizadas.
+
+El botón **Ver las 3 preguntas de ejemplo** permite cambiar entre tres preguntas preparadas para cada tirada. Cada una tiene su tirada completa, contexto, lectura por posición y síntesis. Al tocar una carta se abre el modal compartido con **La posición: [nombre]**, el significado de la posición, el **Mensaje de la carta** y la **Lectura** del ejemplo. No hay tiradas aleatorias ni progreso guardado: la selección se reinicia al cambiar de pestaña, volver al tutorial o salir de la sección.
 
 ## Escalar Observar a otras cartas
 
@@ -152,6 +163,8 @@ No se requiere una cuenta ni un servidor para guardar el progreso. Esto **no** g
 - [ ] Elige el nivel 3 sin completar los anteriores. Practica, aprueba una evaluación con 6/7 y comprueba que solo se ilumina su estrella.
 - [ ] Repasa un nivel dominado sin perder estrellas y comprueba los avisos de repaso.
 - [ ] Tras estudiar dos cartas, inicia **Práctica libre** y verifica que no desbloquea niveles.
+- [ ] Abre **Tiradas** desde el menú, recorre las tres pestañas, entra en **Ver las 3 preguntas de ejemplo**, cambia entre las tres y toca una carta: el modal muestra **La posición**, **Mensaje de la carta** y **Lectura**, se cierra con `Escape` y devuelve el foco.
+- [ ] En una lección de Una carta, Temporal y Cruz Celta, toca una carta de la tirada y comprueba que el modal muestra posición y mensaje de la carta, sin revelar la interpretación; cierra con `Escape` o el botón de cerrar.
 - [ ] En una pantalla estrecha, revisa las posiciones de la tirada, las opciones y la retroalimentación.
 
 ## Despliegue

@@ -10,4 +10,10 @@ export const mainMenuEntries: MainMenuEntry[] = [
       alt: '',
     },
   },
+  {
+    id: 'spreads',
+    title: 'Tiradas',
+    subtitle: 'Guía y práctica',
+    symbol: '✦',
+  },
 ]

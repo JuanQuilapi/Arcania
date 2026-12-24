@@ -12,6 +12,12 @@ const entries: MainMenuEntry[] = [
     subtitle: '22 arcanos mayores',
     image: { src: '/menu-book.webp', alt: '' },
   },
+  {
+    id: 'spreads',
+    title: 'Tiradas',
+    subtitle: 'Guía y práctica',
+    symbol: '✦',
+  },
 ]
 
 describe('MenuScreen', () => {
@@ -21,7 +27,9 @@ describe('MenuScreen', () => {
     expect(screen.getByRole('heading', { name: /aprende tarot/i })).toBeTruthy()
     expect(screen.getByRole('navigation', { name: /menú principal/i })).toBeTruthy()
     expect(screen.getByRole('button', { name: /abrir mi grimorio/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /abrir tiradas/i })).toBeTruthy()
     expect(screen.getByText(/22 arcanos mayores/i)).toBeTruthy()
+    expect(screen.getByText('✦')).toBeTruthy()
     expect(document.querySelector('img[src="/menu-book.webp"]')).toBeTruthy()
   })
 
@@ -30,7 +38,9 @@ describe('MenuScreen', () => {
     render(<MenuScreen entries={entries} onOpenEntry={onOpenEntry} />)
 
     fireEvent.click(screen.getByRole('button', { name: /abrir mi grimorio/i }))
-
     expect(onOpenEntry).toHaveBeenCalledWith('grimoire')
+
+    fireEvent.click(screen.getByRole('button', { name: /abrir tiradas/i }))
+    expect(onOpenEntry).toHaveBeenCalledWith('spreads')
   })
 })

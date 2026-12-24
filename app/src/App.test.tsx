@@ -41,6 +41,33 @@ describe('Menú principal', () => {
     expect(screen.getByRole('heading', { name: /reconoce el comienzo/i })).toBeTruthy()
   })
 
+  it('abre Tiradas desde el menú principal y permite volver', () => {
+    render(<App />)
+
+    fireEvent.click(screen.getByRole('button', { name: /abrir tiradas/i }))
+    expect(window.location.hash).toBe('#/tiradas')
+    expect(screen.getByRole('heading', { name: /^tiradas$/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /la tirada de una carta/i })).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Cruz Celta' }))
+    expect(screen.getAllByRole('button', { name: /^Consultar carta/ })).toHaveLength(10)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Volver al menú' }))
+    expect(screen.getByRole('heading', { name: /aprende tarot/i })).toBeTruthy()
+  })
+
+  it('abre directamente Tiradas desde su ruta hash y explora los ejemplos sin guardar progreso', () => {
+    renderAt('#/tiradas')
+
+    expect(screen.getByRole('heading', { name: /^tiradas$/i })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /ver las 3 preguntas de ejemplo/i }))
+
+    expect(screen.getByRole('heading', { name: /tres preguntas de ejemplo/i })).toBeTruthy()
+    expect(screen.getAllByRole('radio')).toHaveLength(3)
+    expect(screen.getAllByRole('button', { name: /^Consultar carta/ })).toHaveLength(1)
+    expect(window.localStorage.getItem('arcania.lesson-progress.v1')).toBeNull()
+  })
+
   it('muestra estrellas no contiguas sobre cartas reveladas sin mostrar las ocultas', () => {
     window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-advanced', 'magician-basic', 'magician-advanced']))
     renderAt('#/grimorio')
