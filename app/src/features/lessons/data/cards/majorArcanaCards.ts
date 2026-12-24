@@ -1,4 +1,4 @@
-﻿import type { Card } from '../types'
+﻿import type { Card, CardSymbol } from '../types'
 
 const majorArcanaEdition = 'Rider-Waite-Smith · 1910'
 const majorArcanaLicenseName = 'Etiqueta de dominio público 1.0 Universal'
@@ -13,7 +13,7 @@ type MajorArcanaCardSeed = {
   sourceUrl: string
   summary: string
   keywords: string[]
-  observe: Array<{ symbol: string; meaning: string }>
+  observe: CardSymbol[]
 }
 
 const majorArcanaCardSeeds: MajorArcanaCardSeed[] = [

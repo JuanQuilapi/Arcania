@@ -79,6 +79,8 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
   - `domain/`: reducer puro, selectores, estados de desbloqueo por carta, estrellas y etiquetas de dificultad.
   - `components/`: bienvenida con pestañas, preguntas, retroalimentación y resumen final; reciben los datos por props.
   - `lesson-book.css`: adaptación de la ficha al libro abierto y variables visuales `--card-*`; `lessons.css` conserva los estilos base.
+  - `observe.css`: estilos y variables `--observe-*` de la ilustración interactiva, indicadores, progreso y ventana de significado. `InteractiveTarotCard` (exportado por el feature) recibe la carta, símbolos y estado por props; `ObserveView` presenta el progreso y los símbolos sin coordenadas, y `SymbolSheet` (también exportado) gestiona la consulta accesible.
+  - `data/cards/fool/card.ts`: coordenadas porcentuales editables de El Loco (referidas a la imagen original, desde la esquina superior izquierda); las demás cartas siguen consultables en lista hasta disponer de sus propias coordenadas.
   - `useLessonProgress.ts`: guarda en `localStorage` los niveles completados; las estrellas de cada carta se calculan a partir de ese progreso al recargar.
 - `app/src/shared/components/`: header y estilos compartidos; `arcane.css` define el tema violeta/dorado, `ArcaneBook` la página fija de Mi Grimorio y `GrimoirePage` el fondo extensible de las fichas (tres segmentos del mismo PNG, con repetición vertical del papel central).
 - `app/public/images/grimoire/`: libro del menú, página del grimorio y dorso de carta.
@@ -95,6 +97,47 @@ La ficha de autoría, fuente y licencia de cada imagen se conserva en los datos 
 Antes de empezar el cuestionario, cada carta muestra tres pestañas: **Descubrir** (resumen y palabras clave), **Observar** (símbolos de la imagen y su significado) y **Lección** (introducción y botón para continuar). Si una carta no tuviera símbolos propios, la pestaña Observar recurre a la primera pregunta como punto de atención.
 
 El contenido de la vista se desplaza verticalmente cuando no cabe en la pantalla, tanto en móvil como en la ventana de escritorio, sin recortar el inicio del contenido; el fondo de papel se extiende junto con la ficha.
+
+## Escalar Observar a otras cartas
+
+El componente de Observar ya está implementado. Actualmente solo **El Loco** tiene coordenadas; las demás cartas muestran sus símbolos en una lista de consulta. Para incorporar otra carta normalmente basta con editar sus datos y añadir pruebas de validación: no hace falta reconstruir la ficha, el grimorio ni los componentes visuales.
+
+### Dónde editar
+
+- [El Loco: `card.ts`](app/src/features/lessons/data/cards/fool/card.ts): ejemplo completo de símbolos con `id` y `position`.
+- [Las demás cartas: `majorArcanaCards.ts`](app/src/features/lessons/data/cards/majorArcanaCards.ts): localiza la carta por su `id` (por ejemplo, `magician`) y edita únicamente los objetos de su arreglo `observe`. Los nombres, significados y textos educativos existentes se conservan tal como están.
+- [Modelo `CardSymbol`](app/src/features/lessons/data/types.ts): admite `id?`, `symbol`, `meaning`, `additionalInfo?` y `position?`. `additionalInfo` es opcional y solo debe usarse si la información ya existe y corresponde al símbolo; no se debe inventar.
+- [Lógica de exploración](app/src/features/lessons/domain/observation.ts): si un símbolo no tiene `id`, usa el nombre existente como identificador de respaldo. Al añadir un `id`, usa un valor estable y único dentro de esa carta, por ejemplo `white-dog`; no cambies el nombre visible ni reutilices un identificador para otro símbolo.
+
+Ejemplo real de El Loco (no copiar estas coordenadas a otras cartas):
+
+```ts
+{
+  id: 'white-dog',
+  symbol: 'Perro blanco',
+  meaning: 'Instinto protector que acompaña y advierte durante el camino.',
+  position: { x: 80, y: 71.5 },
+}
+```
+
+### Método y alcance
+
+1. Abre la ilustración indicada por `image.localPath` de esa carta. Para las cartas del registro, se genera a partir de `file` en `app/public/images/major-arcana/`; El Loco usa `app/public/images/the-fool-rws.png`. No edites ni sustituyas la imagen original.
+2. Inspecciona visualmente esa imagen y localiza cada símbolo del arreglo `observe`. Usa las dimensiones originales y calcula `x = (pixelX / ancho) * 100` e `y = (pixelY / alto) * 100`. El origen `(0, 0)` es la esquina superior izquierda y `(100, 100)` la inferior derecha. No bases las posiciones solo en el texto ni en otras versiones de la carta.
+3. Añade `position: { x, y }` al símbolo correspondiente; no uses coordenadas en píxeles ni inventes posiciones. Si no puedes inspeccionar visualmente la imagen, deja `position` ausente e informa qué queda pendiente de revisión manual. Si solo identificas algunos símbolos, añade solo esos y deja los demás en la lista.
+4. Para zonas amplias (como un precipicio), elige un punto reconocible dentro del símbolo y registra el criterio en la entrega si hay ambigüedad. Si dos indicadores quedan demasiado cerca, revisa sus centros con la imagen real: el círculo visible es de 22 px y el área táctil de 44 × 44 px.
+5. No cambies `Descubrir`, `Lección`, las reglas de desbloqueo, el progreso global ni la experiencia (XP). El progreso de Observar cuenta los símbolos de la carta una única vez y no bloquea Continuar.
+
+### Validación de cada nueva carta
+
+- Desde `app/`: `npm test -- --run`, `npm run lint` y `npm run build`.
+- Abre `#/lecciones/<id>-basic` (por ejemplo, `#/lecciones/magician-basic`), entra en **Observar** y comprueba cada indicador y su significado. Verifica también los símbolos sin coordenadas, si los hay.
+- Revisa 360 × 800, 390 × 844, 430 × 932 y escritorio. Comprueba proporción de la carta, estabilidad de los puntos, ausencia de desbordamiento horizontal, apertura y reapertura del significado, contador sin duplicados, cierres del bottom sheet y navegación entre pestañas.
+- Añade pruebas junto al feature en [ObserveView.test.tsx](app/src/features/lessons/components/ObserveView.test.tsx) o en una prueba co-localizada; para datos nuevos, verifica posiciones y que los significados existentes no hayan cambiado. Genera capturas del estado inicial, de un significado abierto y de todos los símbolos explorados si la validación visual está disponible.
+
+### Plantilla para un futuro prompt
+
+> Implementa las coordenadas de Observar para **[nombre de la carta]** (`id`: **[id]**). Sigue la sección «Escalar Observar a otras cartas» del README. Revisa sus símbolos existentes y la ilustración real del repositorio; no modifiques nombres, significados, textos educativos ni imágenes. Añade solo posiciones verificadas con identificadores estables y deja pendientes las que no puedas inspeccionar. Reutiliza los componentes actuales; no cambies el progreso global, XP ni las otras pestañas. Ejecuta pruebas, lint, build y validación visual en los viewports indicados. Entrega archivos, coordenadas, método, pendientes y capturas.
 
 ## Progreso y estrellas
 
