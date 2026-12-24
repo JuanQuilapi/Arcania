@@ -148,8 +148,8 @@ describe('Práctica de Arcanos mayores', () => {
     renderAt('#/lecciones/magician-basic')
     expect(screen.getByText(/voluntad consciente/i)).toBeTruthy()
     fireEvent.click(screen.getByRole('tab', { name: /observar/i }))
-    expect(screen.getByRole('heading', { name: /símbolos observables/i })).toBeTruthy()
-    expect(screen.getByText(/vara alzada/i)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /explora sus símbolos/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /vara alzada/i })).toBeTruthy()
   })
 
   it('requiere práctica y dos evaluaciones distintas de 4/5 para desbloquear', () => {

@@ -28,7 +28,7 @@ describe('LessonsScreen', () => {
   it('supports keyboard tabs and keeps locked levels unavailable', () => {
     const { onOpenLesson } = renderLesson()
     fireEvent.keyDown(screen.getByRole('tab', { name: /descubrir/i }), { key: 'ArrowRight' })
-    expect(screen.getByRole('heading', { name: /símbolos observables/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /explora sus símbolos/i })).toBeTruthy()
     expect((screen.getByRole('button', { name: /nivel 2/i }) as HTMLButtonElement).disabled).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: /nivel 2/i }))
     expect(onOpenLesson).not.toHaveBeenCalled()

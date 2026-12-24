@@ -15,20 +15,28 @@ export const card: Card = {
   },
   observe: [
     {
+      id: 'white-dog',
       symbol: 'Perro blanco',
       meaning: 'Instinto protector que acompaña y advierte durante el camino.',
+      position: { x: 80, y: 71.5 },
     },
     {
+      id: 'precipice',
       symbol: 'Precipicio',
       meaning: 'Umbral entre lo conocido y el salto de fe hacia una nueva etapa.',
+      position: { x: 53, y: 82 },
     },
     {
+      id: 'white-rose',
       symbol: 'Rosa blanca',
       meaning: 'Pureza de intención y apertura para vivir una experiencia sin prejuicios.',
+      position: { x: 87, y: 28 },
     },
     {
+      id: 'sun',
       symbol: 'Sol',
       meaning: 'Claridad y energía vital que iluminan el inicio del viaje.',
+      position: { x: 48.5, y: 6.8 },
     },
   ],
   image: {
