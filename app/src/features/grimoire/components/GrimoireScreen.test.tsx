@@ -51,8 +51,9 @@ const cards: GrimoireCard[] = names.map((name, index) => ({
     statuses[index] === 'available' || statuses[index] === 'completed'
       ? `lesson-${index}`
       : undefined,
-  stars: statuses[index] === 'completed' ? 3 : 0,
-  maxStars: 3,
+  levels: Array.from({ length: 3 }, (_, level) => ({
+    id: `lesson-${index}-${level + 1}`, level: level + 1, earned: statuses[index] === 'completed',
+  })),
   completedLessons: statuses[index] === 'completed' ? 3 : 0,
   totalLessons: 3,
 }))
@@ -76,12 +77,12 @@ function getBook() {
 }
 
 describe('GrimoireScreen', () => {
-  it('deals nine face-down cards per page when there is room', () => {
+  it('deals twelve face-down cards per page when there is room', () => {
     renderScreen()
 
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
     expect(screen.getByText(/página 1 de 2/i)).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(9)
+    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(12)
 
     for (const label of [
       /revelar el loco$/i,
@@ -103,7 +104,7 @@ describe('GrimoireScreen', () => {
     expect(screen.queryByRole('button', { name: /ocultar/i })).toBeNull()
     expect(screen.getAllByText(/nivel 1/i).length).toBeGreaterThan(0)
     expect(
-      screen.getByRole('img', { name: /progreso de el loco: 0 de 3 estrellas/i }),
+      screen.getByRole('img', { name: /progreso de el loco: nivel 1 sin estrella, nivel 2 sin estrella, nivel 3 sin estrella/i }),
     ).toBeTruthy()
 
     fireEvent.click(card)
@@ -159,7 +160,7 @@ describe('GrimoireScreen', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /ir a la página 2/i }))
     expect(screen.getByText(/página 2 de 2/i)).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(5)
+    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(2)
     expect((screen.getByRole('button', { name: /página siguiente/i }) as HTMLButtonElement).disabled).toBe(true)
   })
 

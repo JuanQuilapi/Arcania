@@ -15,8 +15,6 @@ type GrimoireCardProps = {
   canOpenLesson: boolean
   dealIndex: number
   onActivate: () => void
-  onSelectLevels?: () => void
-  levelsSelected?: boolean
 }
 
 export function GrimoireCard({
@@ -25,8 +23,6 @@ export function GrimoireCard({
   canOpenLesson,
   dealIndex,
   onActivate,
-  onSelectLevels,
-  levelsSelected = false,
 }: GrimoireCardProps) {
   const statusLabel = statusLabels[card.status].toLowerCase()
   const actionLabel = revealed
@@ -69,28 +65,25 @@ export function GrimoireCard({
             )}
             <span className="grimoire-card-caption">
               <strong>{card.name}</strong>
-              {!card.levels && metaLabel && <small>{metaLabel}</small>}
-              {!card.levels && card.reviewDue && <small>Por repasar</small>}
+              {metaLabel && <small>{metaLabel}</small>}
+              {card.reviewDue && <small>Por repasar</small>}
             </span>
           </span>
         </span>
 
       </button>
-      {revealed && card.levels && onSelectLevels ? (
-        <button type="button" className="grimoire-level-trigger" aria-controls="grimoire-level-panel"
-          aria-pressed={levelsSelected} aria-label={`Niveles de ${card.name}: ${card.stars} de ${card.maxStars} estrellas`}
-          onClick={onSelectLevels}>
-          <span aria-hidden="true">★</span> {card.stars}/{card.maxStars} <span aria-hidden="true">▾</span>
-        </button>
-      ) : revealed ? (
-        <span className="grimoire-card-stars" role="img" aria-label={`Progreso de ${card.name}: ${card.stars} de ${card.maxStars} estrellas`}>
-          {Array.from({ length: card.maxStars }, (_, index) => (
-            <span key={index} aria-hidden="true" className={index < card.stars ? 'star star-filled' : 'star star-empty'}>
-              {index < card.stars ? '★' : '☆'}
+      {revealed && (
+        <span className="grimoire-card-stars" role="img"
+          aria-label={`Progreso de ${card.name}: ${card.levels.map((level) =>
+            `nivel ${level.level} ${level.earned ? 'con estrella' : 'sin estrella'}`,
+          ).join(', ')}`}>
+          {card.levels.map((level) => (
+            <span key={level.id} aria-hidden="true" className={level.earned ? 'star star-filled' : 'star star-empty'}>
+              {level.earned ? '★' : '☆'}
             </span>
           ))}
         </span>
-      ) : null}
+      )}
     </li>
   )
 }

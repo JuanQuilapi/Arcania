@@ -9,10 +9,8 @@ export type GrimoireCard = {
   status: GrimoireCardStatus
   levelLabel?: string
   lessonId?: string
-  stars: number
-  maxStars: number
   completedLessons: number
   totalLessons: number
-  levels?: Array<{ id: string; level: number; earned: boolean }>
+  levels: Array<{ id: string; level: number; earned: boolean }>
   reviewDue?: boolean
 }

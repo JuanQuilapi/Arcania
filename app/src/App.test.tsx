@@ -31,7 +31,7 @@ describe('Menú principal', () => {
 
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
     expect(screen.getByText(/página 1 de \d+/i)).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(9)
+    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(12)
 
     fireEvent.click(screen.getByRole('button', { name: /revelar el loco$/i }))
     expect(screen.getByRole('button', { name: /abrir lección de el loco/i })).toBeTruthy()
@@ -41,38 +41,26 @@ describe('Menú principal', () => {
     expect(screen.getByRole('heading', { name: /reconoce el comienzo/i })).toBeTruthy()
   })
 
-  it('abre una estrella concreta desde una carta revelada sin anidar botones', () => {
+  it('restaura estrellas no contiguas debajo de cartas reveladas sin mostrar las ocultas', () => {
+    window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-advanced', 'magician-basic', 'magician-advanced']))
+    renderAt('#/grimorio')
+    const fool = screen.getByRole('img', { name: /progreso de el loco: nivel 1 sin estrella, nivel 2 sin estrella, nivel 3 con estrella/i })
+    const magician = screen.getByRole('img', { name: /progreso de el mago: nivel 1 con estrella, nivel 2 sin estrella, nivel 3 con estrella/i })
+    expect([...fool.children].map((star) => star.textContent)).toEqual(['☆', '☆', '★'])
+    expect([...magician.children].map((star) => star.textContent)).toEqual(['★', '☆', '★'])
+    expect(fool.parentElement?.querySelector('.grimoire-card')).toBeTruthy()
+    expect(screen.queryByRole('img', { name: /progreso de la sacerdotisa/i })).toBeNull()
+    expect(screen.queryByRole('region', { name: /niveles de el loco/i })).toBeNull()
+  })
+
+  it('abre la ficha desde la carta y permite elegir el nivel dentro de ella', () => {
     window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-advanced']))
     renderAt('#/grimorio')
-    const levels = screen.getByRole('group', { name: 'Elegir nivel de El Loco' })
-    const buttons = levels.querySelectorAll('button')
-    expect([...buttons].map((button) => button.querySelector('span')?.textContent)).toEqual(['☆', '☆', '★'])
-    expect(levels.closest('button')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: /Niveles de El Loco: 1 de 3/i }))
-    fireEvent.click(screen.getByRole('button', { name: /nivel 2 de el loco: sin estrella/i }))
-    expect(window.location.hash).toContain('fool-intermediate')
-    expect(screen.getByRole('button', { name: 'Practicar' })).toBeTruthy()
-    expect(JSON.parse(window.localStorage.getItem('arcania.lesson-progress.v1')!)).toEqual(['fool-advanced'])
-  })
-
-  it('muestra los niveles de la carta revelada en un selector separado', () => {
-    renderAt('#/grimorio')
-    fireEvent.click(screen.getByRole('button', { name: /revelar el loco$/i }))
-    const levels = screen.getByRole('group', { name: 'Elegir nivel de El Loco' })
-    expect(levels.closest('.grimoire-page')).toBeNull()
-    expect(levels.querySelectorAll('button')).toHaveLength(3)
-  })
-
-  it('cambia el selector entre cartas reveladas sin abrir otra lección', () => {
-    renderAt('#/grimorio')
-    fireEvent.click(screen.getByRole('button', { name: /revelar el loco$/i }))
-    fireEvent.click(screen.getByRole('button', { name: /revelar el mago$/i }))
-    expect(screen.getByRole('group', { name: 'Elegir nivel de El Mago' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /niveles de el loco:/i }))
-    expect(screen.getByRole('group', { name: 'Elegir nivel de El Loco' })).toBeTruthy()
-    expect(window.location.hash).toBe('#/grimorio')
-    fireEvent.click(screen.getByRole('button', { name: /nivel 3 de el loco: sin estrella/i }))
+    fireEvent.click(screen.getByRole('button', { name: /abrir lección de el loco/i }))
+    expect(window.location.hash).toContain('fool-basic')
+    fireEvent.click(screen.getByRole('button', { name: /nivel 3: estrella obtenida/i }))
     expect(window.location.hash).toContain('fool-advanced')
+    expect(screen.getByRole('button', { name: 'Practicar' })).toBeTruthy()
   })
 
   it('abre directamente el primer nivel desde su ruta hash', () => {

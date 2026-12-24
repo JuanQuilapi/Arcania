@@ -70,14 +70,14 @@
   --grimoire-grid-left: 12.5%;
   --grimoire-grid-top: 23.7%;
   --grimoire-grid-width: 77%;
-  --grimoire-grid-height: 49%;
+  --grimoire-grid-height: 52%;
 
   --grimoire-footer-left: 24%;
   --grimoire-footer-top: 78%;
   --grimoire-footer-width: 55%;
   --grimoire-footer-height: 6%;
 
-  --grimoire-columns: 3;
+  --grimoire-columns: 4;
   --grimoire-rows: 3;
   --grimoire-gap-x: 5px;
   --grimoire-gap-y: 4px;
@@ -179,9 +179,10 @@
 }
 
 .grimoire-card-slot {
-  display: flex;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 14px;
   align-items: center;
-  justify-content: center;
+  justify-items: center;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -295,29 +296,22 @@
 }
 
 .grimoire-card-stars {
-  position: absolute;
-  z-index: 3;
-  top: 3px;
-  left: 3px;
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
+  align-items: center;
   gap: 1px;
-  padding: 2px 4px;
-  border: 1px solid rgb(242 200 107 / 45%);
-  border-radius: 999px;
-  background: rgb(20 8 30 / 78%);
-  font-size: 10px;
-  line-height: 1;
+  width: 100%;
+  font-size: 12px;
+  line-height: 14px;
   pointer-events: none;
-  text-shadow: 0 0 2px rgb(44 26 8 / 45%);
 }
 
 .grimoire-card-stars .star-filled {
-  color: var(--arcane-gold);
+  color: #8b590e;
 }
 
 .grimoire-card-stars .star-empty {
-  color: rgb(217 195 234 / 55%);
+  color: #745b73;
 }
 
 .grimoire-book-footer {
@@ -450,81 +444,4 @@
   color: var(--arcane-cream);
   font-size: .85rem;
   font-weight: 700;
-}
-
-
-/* A compact card badge selects a separate, touch-sized level picker. */
-.grimoire-card-slot {
-  position: relative;
-}
-
-.grimoire-level-trigger {
-  position: absolute;
-  z-index: 3;
-  top: 2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  min-width: 3.3rem;
-  min-height: 2.25rem;
-  white-space: nowrap;
-  line-height: 1;
-  padding: 0 0.25rem;
-  border: 1px solid #a77b37;
-  border-radius: 999px;
-  background: #281633;
-  color: #ffe3a0;
-  font-size: 0.75rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.grimoire-level-trigger[aria-pressed="true"] {
-  background: #633c78;
-  border-color: #ffe3a0;
-}
-
-.grimoire-level-panel {
-  box-sizing: border-box;
-  width: min(100% - 1rem, 440px);
-  margin: 0.4rem auto 1rem;
-  padding: 0.75rem;
-  border: 1px solid #b78d51;
-  border-radius: 0.65rem;
-  background: #f4dfbd;
-  color: #39223f;
-  text-align: center;
-}
-
-.grimoire-level-panel h2 {
-  margin: 0 0 0.5rem;
-  font: 700 1.1rem Georgia, serif;
-}
-
-.grimoire-level-choices {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.4rem;
-}
-
-.grimoire-level-choices button {
-  min-height: 44px;
-  padding: 0.3rem;
-  border: 1px solid #89632f;
-  border-radius: 0.4rem;
-  background: #fff1d8;
-  color: #442951;
-  font: inherit;
-  cursor: pointer;
-}
-
-.grimoire-level-choices button span {
-  display: block;
-  color: #725019;
-}
-
-.grimoire-level-trigger:focus-visible,
-.grimoire-level-choices button:focus-visible {
-  outline: 2px solid #633c78;
-  outline-offset: 2px;
 }

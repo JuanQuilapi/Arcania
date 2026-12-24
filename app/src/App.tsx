@@ -10,7 +10,6 @@ import {
   lessons,
   LessonsScreen,
   MixedPracticeScreen,
-  maxCardStars,
   useDiscoveredCards,
   useLessonProgress,
   useSmartPractice,
@@ -98,8 +97,6 @@ function App() {
       levelLabel: level ? `Nivel ${level}` : undefined,
       lessonId: selectedLesson?.lesson.id,
       levels: lessonStates.map(({ lesson, status }) => ({ id: lesson.id, level: lesson.level, earned: status === 'completed' })),
-      stars: progress.stars,
-      maxStars: maxCardStars,
       completedLessons: progress.completedLessons,
       totalLessons: progress.totalLessons,
       reviewDue: cardLessons.some((lesson) => dueLessonIds.has(lesson.id)),
@@ -113,7 +110,6 @@ function App() {
       onDiscoverCard={discoverCard}
       onHome={openMenu}
       onOpenLesson={openLesson}
-      onOpenLevel={openLevel}
       onMixedPractice={() => navigate({ name: 'mixed-practice' })}
       hasDueReview={dueLessonIds.size > 0}
     />

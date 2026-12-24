@@ -2,7 +2,7 @@
 
 Arcania es un prototipo educativo en español. Sigue estos pasos para instalar las herramientas, ejecutar la aplicación y verificar el piloto localmente.
 
-El menú principal abre **Mi Grimorio**: un libro interactivo con las 22 cartas de los Arcanos Mayores, nueve por página. Las cartas empiezan boca abajo y se voltean al pulsarlas; una vez reveladas no vuelven al dorso, y un segundo toque abre su lección. El distintivo de estrellas de una carta revelada abre su selector de nivel debajo del libro. Puedes cambiar de página deslizando, con las flechas o con las teclas `←`/`→`.
+El menú principal abre **Mi Grimorio**: un libro interactivo con las 22 cartas de los Arcanos Mayores, doce por página. Las cartas empiezan boca abajo y se voltean al pulsarlas; una vez reveladas no vuelven al dorso, y un segundo toque abre su lección. Las estrellas de cada carta revelada aparecen debajo de ella. Puedes cambiar de página deslizando, con las flechas o con las teclas `←`/`→`.
 
 Cada carta ofrece **Descubrir**, **Observar** y **Lección** dentro del libro abierto. Las rondas incluyen lecturas de una carta, tiradas temporales y la Cruz Celta; el contenido se desplaza verticalmente cuando es necesario.
 
@@ -68,7 +68,7 @@ Las imágenes existentes se conservan; usa `npm run fetch:content -- --force` pa
 
 - `app/src/App.tsx`: composición de la aplicación; resuelve rutas, progreso y pantallas de menú, grimorio y lecciones.
 - `app/src/features/grimoire/`: libro interactivo de cartas.
-  - `domain/`: paginación pura (9 cartas por página).
+  - `domain/`: paginación pura (12 cartas por página).
   - `components/`: `GrimoireScreen`, la carta con volteo 3D y sus tests.
   - `useGrimoirePager.ts`: página actual, dirección de la animación y navegación.
   - `grimoire.css`: estilos y animaciones del libro.
@@ -94,7 +94,7 @@ La ficha de autoría, fuente y licencia de cada imagen se conserva en los datos 
 ## Estudiar y repasar
 
 1. Revela una carta y consulta **Descubrir** y **Observar**. Alterna **Al derecho** e **Invertida**: la imagen gira, pero los nombres y las características físicas de los símbolos no cambian. Sus interpretaciones sí cambian; son lecturas posibles, no predicciones.
-2. Pulsa el distintivo de estrellas de una carta revelada para elegir un nivel en el selector del grimorio, o elígelo desde la ficha. No necesitas completar niveles anteriores. Cambiar de nivel durante una ronda la abandona.
+2. Abre la ficha de una carta revelada y elige cualquiera de sus tres niveles. No necesitas completar niveles anteriores. Cambiar de nivel durante una ronda la abandona.
 3. En **Lección**, pulsa **Practicar**. Una sesión completa habilita **Evaluación** para ese nivel. Ambas rondas tienen siete preguntas; una evaluación con al menos 6 de 7 correctas concede solo la estrella de ese nivel. Puedes repetir ambas sin perder estrellas.
 
 Cada una de las 22 cartas tiene 20 ejercicios de una carta, 45 de tirada temporal y 40 de Cruz Celta: **2.310 ejercicios** en total. Las dos primeras modalidades incluyen casos invertidos; la Cruz Celta permanece al derecho. Las rondas mezclan el orden y evitan repetir escenarios. **Práctica libre** combina cartas estudiadas sin conceder estrellas. El aviso **Repaso pendiente** indica ejercicios que ya corresponde revisar en la práctica; los intervalos son de 1, 3, 7, 14 y 30 días.
