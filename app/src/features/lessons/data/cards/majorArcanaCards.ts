@@ -18,22 +18,6 @@ type MajorArcanaCardSeed = {
 
 const majorArcanaCardSeeds: MajorArcanaCardSeed[] = [
   {
-    id: 'emperor',
-    name: 'El Emperador',
-    number: 4,
-    file: '04-the-emperor.png',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_04_The_Emperor.png',
-    summary:
-      'El Emperador representa la estructura, la autoridad y la capacidad de sostener un orden con voluntad.',
-    keywords: ['Autoridad', 'Estructura', 'Estabilidad', 'Voluntad'],
-    observe: [
-      { symbol: 'Cetro con cruz ansada', meaning: 'Poder que une lo espiritual y lo material en el gobierno.' },
-      { symbol: 'Cabezas de carnero en el trono', meaning: 'Energía iniciadora y firmeza del mando.' },
-      { symbol: 'Globo en la mano', meaning: 'Dominio y responsabilidad sobre el mundo concreto.' },
-      { symbol: 'Corona y trono', meaning: 'Autoridad instituida y límites que dan seguridad.' },
-    ],
-  },
-  {
     id: 'hierophant',
     name: 'El Hierofante',
     number: 5,
