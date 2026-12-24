@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { cards, lessons } from '.'
 
 describe('Major Arcana lesson content', () => {
-  it.each(['magician', 'high-priestess', 'empress', 'emperor', 'hierophant'])(
+  it.each(['magician', 'high-priestess', 'empress', 'emperor', 'hierophant', 'lovers'])(
     'gives %s three ordered lessons and preserves its basic id',
     (cardId) => {
       const cardLessons = lessons.filter((lesson) => lesson.cardId === cardId)
@@ -17,14 +17,15 @@ describe('Major Arcana lesson content', () => {
     },
   )
 
-  it('preserves card order through the Hierophant', () => {
-    expect(cards.slice(0, 6).map((card) => card.id)).toEqual([
+  it('preserves card order through the Lovers', () => {
+    expect(cards.slice(0, 7).map((card) => card.id)).toEqual([
       'fool',
       'magician',
       'high-priestess',
       'empress',
       'emperor',
       'hierophant',
+      'lovers',
     ])
   })
 

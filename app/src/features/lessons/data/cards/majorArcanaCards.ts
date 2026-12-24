@@ -18,22 +18,6 @@ type MajorArcanaCardSeed = {
 
 const majorArcanaCardSeeds: MajorArcanaCardSeed[] = [
   {
-    id: 'lovers',
-    name: 'Los Enamorados',
-    number: 6,
-    file: '06-the-lovers.png',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_06_The_Lovers.png',
-    summary:
-      'Los Enamorados representan la atracción, la unión y las decisiones que nacen del vínculo afectivo.',
-    keywords: ['Amor', 'Unión', 'Elección', 'Armonía'],
-    observe: [
-      { symbol: 'Ángel con alas extendidas', meaning: 'Influencia superior que bendice y guía la unión.' },
-      { symbol: 'Árbol de la Vida', meaning: 'Plenitud y continuidad del vínculo.' },
-      { symbol: 'Árbol del Conocimiento y serpiente', meaning: 'La experiencia del límite y la tentación.' },
-      { symbol: 'Dos figuras desnudas', meaning: 'Inocencia y transparencia antes del deseo posesivo.' },
-    ],
-  },
-  {
     id: 'chariot',
     name: 'El Carro',
     number: 7,
