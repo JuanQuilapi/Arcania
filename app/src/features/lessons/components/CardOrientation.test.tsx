@@ -12,7 +12,7 @@ function openCard(id: string) {
     eyebrow: '', title: 'Lección de prueba', intro: '', estimatedMinutes: 5 }
   const onRecord = vi.fn((round) => recordPracticeRound(createPracticeState(), { ...round, now: 1 }))
   render(<LessonsScreen card={card} lesson={lesson} cardsById={cardsById}
-    cardLessons={[{ lesson, unlocked: true, mastered: false }]} mastered={false}
+    cardLessons={[{ lesson, mastered: false }]} mastered={false}
     practiceState={createPracticeState()} onRecord={onRecord} onOpenLesson={() => {}}
     onHome={() => {}} onBackToGrimoire={() => {}} />)
   return { card, onRecord }

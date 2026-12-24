@@ -1,6 +1,6 @@
+import { questionsPerRound } from './practiceRules'
 import type { CardExercise, Lesson } from '../data/types'
 import type { PracticeState } from './smartPractice'
-import { getCardLessonStatus } from './progress'
 
 function exerciseScope(id: string): string | null {
   const match = /^(.*)-(single|temporal|celtic)-/.exec(id)
@@ -11,8 +11,7 @@ function exerciseScope(id: string): string | null {
 
 export function getStudiedLessons(lessons: Lesson[], completed: readonly string[], state: PracticeState): Lesson[] {
   return lessons.filter((lesson) =>
-    (completed.includes(lesson.id) || state.scopes[lesson.id]?.practiceCompleted) &&
-    getCardLessonStatus(lessons, lesson.id, completed) !== 'locked',
+    (completed.includes(lesson.id) || state.scopes[lesson.id]?.practiceCompleted),
   )
 }
 
@@ -46,7 +45,7 @@ export function planMixedLessons(
     .sort((a, b) => a.score - b.score || a.tie - b.tie)
   const cards = new Set<string>()
   return ordered.flatMap(({ lesson }) => {
-    if (cards.has(lesson.cardId) || cards.size >= 5) return []
+    if (cards.has(lesson.cardId) || cards.size >= questionsPerRound) return []
     cards.add(lesson.cardId)
     return [lesson]
   })
@@ -62,7 +61,7 @@ export function selectMixedExercises(
   const selected: CardExercise[] = []
   const ids = new Set<string>()
   const scenarios = new Set<string>()
-  while (selected.length < 5) {
+  while (selected.length < questionsPerRound) {
     let added = false
     for (const pool of pools) {
       const available = (item: CardExercise) => !ids.has(item.id) && !scenarios.has(item.scenarioId)
@@ -78,7 +77,7 @@ export function selectMixedExercises(
       ids.add(item.id)
       scenarios.add(item.scenarioId)
       added = true
-      if (selected.length === 5) break
+      if (selected.length === questionsPerRound) break
     }
     if (!added) break
   }

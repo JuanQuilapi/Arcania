@@ -1,3 +1,4 @@
+import { passingAnswers, questionsPerRound } from './practiceRules'
 import type { CardOrientation } from '../data/types'
 
 export type PracticeSpread = 'single' | 'temporal' | 'celtic'
@@ -181,15 +182,6 @@ export function selectPracticeExercises({
     return true
   })
 
-  if (roundType === 'qualification' && scopeId) {
-    const rounds = state.scopes[scopeId]?.qualifyingRounds ?? []
-    const usedIds = new Set(rounds.flatMap((round) => round.exerciseIds))
-    const usedScenarios = new Set(rounds.flatMap((round) => round.scenarioIds))
-    for (let index = candidates.length - 1; index >= 0; index -= 1) {
-      const item = candidates[index]
-      if (item && (usedIds.has(item.id) || usedScenarios.has(item.scenarioId))) candidates.splice(index, 1)
-    }
-  }
 
   const unseen = shuffled(candidates.filter((item) => !state.items[item.id]), random)
   const dueMistakes = shuffled(
@@ -208,7 +200,7 @@ export function selectPracticeExercises({
   const selected: PracticeExercise[] = []
   const add = (pool: readonly PracticeExercise[], limit: number) => {
     for (const item of pool) {
-      if (selected.length >= 5 || limit <= 0) break
+      if (selected.length >= questionsPerRound || limit <= 0) break
       if (alreadySelected.has(item.id) || selectedScenarios.has(item.scenarioId)) continue
       selected.push(item)
       alreadySelected.add(item.id)
@@ -222,22 +214,22 @@ export function selectPracticeExercises({
     ? [...dueMistakes, ...dueReviews, ...unseen]
     : [...unseen, ...dueMistakes, ...dueReviews]
   if (candidates.some((item) => item.orientation === 'reversed')) {
-    const ordered = [...priorityPool, ...shuffled(candidates, random)]
+    const ordered = [...dueMistakes, ...dueReviews, ...priorityPool, ...shuffled(candidates, random)]
     add(ordered.filter((item) => item.orientation === 'reversed'), 2)
     add(ordered.filter((item) => item.orientation !== 'reversed'), 2)
   }
 
   if (roundType === 'review') {
-    add(dueMistakes, 5)
-    add(dueReviews, 5)
-    add(unseen, 5)
+    add(dueMistakes, questionsPerRound)
+    add(dueReviews, questionsPerRound)
+    add(unseen, questionsPerRound)
   } else {
     add(unseen, 3)
     add([...dueMistakes, ...dueReviews], 2)
-    add(unseen, 5)
-    add([...dueMistakes, ...dueReviews], 5)
+    add(unseen, questionsPerRound)
+    add([...dueMistakes, ...dueReviews], questionsPerRound)
   }
-  add(shuffled(candidates, random), 5 - selected.length)
+  add(shuffled(candidates, random), questionsPerRound - selected.length)
   return selected
 }
 
@@ -266,7 +258,7 @@ export function recordPracticeRound(
     }
   }
   const uniqueExerciseIds = new Set(answers.map((answer) => answer.exerciseId))
-  if (answers.length !== 5 || uniqueExerciseIds.size !== 5) {
+  if (answers.length !== questionsPerRound || uniqueExerciseIds.size !== questionsPerRound) {
     return { state: previous, qualifies: false, mastered: previous.scopes[scopeId]?.masteredAt != null, duplicate: false }
   }
 
@@ -301,21 +293,15 @@ export function recordPracticeRound(
 
   if (roundType === 'practice') scope.practiceCompleted = true
   let qualifies = false
-  if (roundType === 'qualification' && scope.masteredAt === null && scope.practiceCompleted && answers.filter((answer) => answer.correct).length >= 4) {
-    const priorExerciseIds = new Set(scope.qualifyingRounds.flatMap((round) => round.exerciseIds))
-    const priorScenarioIds = new Set(scope.qualifyingRounds.flatMap((round) => round.scenarioIds))
+  if (roundType === 'qualification' && scope.masteredAt === null && scope.practiceCompleted &&
+    answers.filter((answer) => answer.correct).length >= passingAnswers) {
     const scenarioIds = answers.map((answer) => answer.scenarioId)
-    const distinctScenarios = new Set(scenarioIds).size === scenarioIds.length
-    const disjoint = answers.every((answer) => !priorExerciseIds.has(answer.exerciseId) && !priorScenarioIds.has(answer.scenarioId))
-    if (distinctScenarios && disjoint) {
+    if (new Set(scenarioIds).size === scenarioIds.length) {
       qualifies = true
       scope.qualifyingRounds.push({
-        roundId,
-        exerciseIds: answers.map((answer) => answer.exerciseId),
-        scenarioIds,
-        completedAt: now,
+        roundId, exerciseIds: answers.map((answer) => answer.exerciseId), scenarioIds, completedAt: now,
       })
-      if (scope.qualifyingRounds.length >= 2 && scope.masteredAt === null) scope.masteredAt = now
+      scope.masteredAt = now
     }
   }
   next.scopes[scopeId] = scope

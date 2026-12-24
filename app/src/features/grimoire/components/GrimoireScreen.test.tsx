@@ -76,12 +76,12 @@ function getBook() {
 }
 
 describe('GrimoireScreen', () => {
-  it('deals twelve face-down cards per page when there is room', () => {
+  it('deals nine face-down cards per page when there is room', () => {
     renderScreen()
 
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
     expect(screen.getByText(/página 1 de 2/i)).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(12)
+    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(9)
 
     for (const label of [
       /revelar el loco$/i,
@@ -159,7 +159,7 @@ describe('GrimoireScreen', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /ir a la página 2/i }))
     expect(screen.getByText(/página 2 de 2/i)).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(2)
+    expect(screen.getAllByRole('button', { name: /^revelar/i })).toHaveLength(5)
     expect((screen.getByRole('button', { name: /página siguiente/i }) as HTMLButtonElement).disabled).toBe(true)
   })
 

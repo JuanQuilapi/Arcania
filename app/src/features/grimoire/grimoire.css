@@ -77,7 +77,7 @@
   --grimoire-footer-width: 55%;
   --grimoire-footer-height: 6%;
 
-  --grimoire-columns: 4;
+  --grimoire-columns: 3;
   --grimoire-rows: 3;
   --grimoire-gap-x: 5px;
   --grimoire-gap-y: 4px;
@@ -450,4 +450,48 @@
   color: var(--arcane-cream);
   font-size: .85rem;
   font-weight: 700;
+}
+
+/* Level controls are siblings of the card button, never nested inside it. */
+.grimoire-card-slot:has(.grimoire-level-stars) {
+  flex-direction: column;
+}
+
+.grimoire-card-slot:has(.grimoire-level-stars) .grimoire-card {
+  height: calc(100% - 1.7rem);
+}
+
+.grimoire-level-stars {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  flex: 0 0 1.7rem;
+}
+
+.grimoire-level-stars button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  flex: 1;
+  max-width: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #664315;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.grimoire-level-stars button:focus-visible {
+  outline: 2px solid #664315;
+  outline-offset: -2px;
+}
+
+.grimoire-card-slot:has(.grimoire-level-stars) {
+  overflow: visible;
+}
+
+.grimoire-level-stars button {
+  flex: 0 0 24px;
+  min-height: 28px;
 }

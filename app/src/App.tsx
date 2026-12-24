@@ -23,6 +23,7 @@ import { useHashRoute } from './shared/navigation'
 function App() {
   const { route, navigate } = useHashRoute()
   const [now, setNow] = useState(() => Date.now())
+  const [lessonTabTarget, setLessonTabTarget] = useState<string | null>(null)
   useEffect(() => {
     const refresh = () => setNow(Date.now())
     window.addEventListener('hashchange', refresh)
@@ -42,9 +43,16 @@ function App() {
     lessons,
   )
 
-  const openLesson = (lessonId: string) => navigate({ name: 'lesson', lessonId })
-  const openGrimoire = () => navigate({ name: 'grimoire' })
-  const openMenu = () => navigate({ name: 'menu' })
+  const openLesson = (lessonId: string) => {
+    setLessonTabTarget(null)
+    navigate({ name: 'lesson', lessonId })
+  }
+  const openLevel = (lessonId: string) => {
+    setLessonTabTarget(lessonId)
+    navigate({ name: 'lesson', lessonId })
+  }
+  const openGrimoire = () => { setLessonTabTarget(null); navigate({ name: 'grimoire' }) }
+  const openMenu = () => { setLessonTabTarget(null); navigate({ name: 'menu' }) }
   const recordRound = (round: {
     roundId: string
     scopeId: string
@@ -66,7 +74,7 @@ function App() {
       lesson,
       status: getCardLessonStatus(lessons, lesson.id, completedLessonIds),
     }))
-    const availableLesson = lessonStates.find((item) => item.status === 'available')
+    const availableLesson = lessonStates.find((item) => item.status !== 'completed' && item.status !== 'locked')
     const completedLesson = [...lessonStates].reverse().find((item) => item.status === 'completed')
     const selectedLesson = availableLesson ?? completedLesson
 
@@ -89,6 +97,7 @@ function App() {
       status,
       levelLabel: level ? `Nivel ${level}` : undefined,
       lessonId: selectedLesson?.lesson.id,
+      levels: lessonStates.map(({ lesson, status }) => ({ id: lesson.id, level: lesson.level, earned: status === 'completed' })),
       stars: progress.stars,
       maxStars: maxCardStars,
       completedLessons: progress.completedLessons,
@@ -104,6 +113,7 @@ function App() {
       onDiscoverCard={discoverCard}
       onHome={openMenu}
       onOpenLesson={openLesson}
+      onOpenLevel={openLevel}
       onMixedPractice={() => navigate({ name: 'mixed-practice' })}
       hasDueReview={dueLessonIds.size > 0}
     />
@@ -128,7 +138,6 @@ function App() {
     if (lesson && card && isUnlocked) {
       const cardLessons = lessons.filter((item) => item.cardId === card.id).map((item) => ({
         lesson: item,
-        unlocked: getCardLessonStatus(lessons, item.id, completedLessonIds) !== 'locked',
         mastered: completedLessonIds.includes(item.id),
       }))
 
@@ -142,7 +151,8 @@ function App() {
           mastered={completedLessonIds.includes(lesson.id)}
           practiceState={practiceState}
           onRecord={recordRound}
-          onOpenLesson={openLesson}
+          initialTab={lessonTabTarget === lesson.id ? 'lesson' : 'discover'}
+          onOpenLesson={openLevel}
           onHome={openMenu}
           onBackToGrimoire={openGrimoire}
         />

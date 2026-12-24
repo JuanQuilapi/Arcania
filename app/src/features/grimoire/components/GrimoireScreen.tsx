@@ -10,7 +10,7 @@ import { GrimoireCard } from './GrimoireCard'
 import '../grimoire.css'
 
 const swipeThreshold = 42
-const cardsPerPage = 12
+const cardsPerPage = 9
 
 type GrimoireScreenProps = {
   cards: GrimoireCardModel[]
@@ -18,11 +18,12 @@ type GrimoireScreenProps = {
   onDiscoverCard: (cardId: string) => void
   onHome: () => void
   onOpenLesson?: (lessonId: string) => void
+  onOpenLevel?: (lessonId: string) => void
   onMixedPractice?: () => void
   hasDueReview?: boolean
 }
 
-export function GrimoireScreen({ cards, discoveredCardIds, onDiscoverCard, onHome, onOpenLesson, onMixedPractice, hasDueReview }: GrimoireScreenProps) {
+export function GrimoireScreen({ cards, discoveredCardIds, onDiscoverCard, onHome, onOpenLesson, onOpenLevel, onMixedPractice, hasDueReview }: GrimoireScreenProps) {
   const pages = useMemo(() => paginate(cards, cardsPerPage), [cards])
   const { pageIndex, direction, goTo, next, prev, isFirstPage, isLastPage } =
     useGrimoirePager(pages.length)
@@ -144,6 +145,7 @@ export function GrimoireScreen({ cards, discoveredCardIds, onDiscoverCard, onHom
                     canOpenLesson={Boolean(card.lessonId && onOpenLesson)}
                     dealIndex={index}
                     onActivate={() => activateCard(card)}
+                    onOpenLevel={onOpenLevel ?? onOpenLesson}
                   />
                 ))}
               </ol>

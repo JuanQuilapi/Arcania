@@ -662,3 +662,28 @@
   margin: 0.25rem auto;
   border-radius: 0.2rem;
 }
+
+.lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.lesson-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.level-star-button {
+  border: 1px solid currentColor;
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.level-star-button[aria-current="page"] {
+  background: rgb(151 100 40 / 16%);
+  font-weight: 700;
+}

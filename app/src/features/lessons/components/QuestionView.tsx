@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { Card, CardExercise } from '../data/types'
+import { questionsPerRound } from '../domain/practiceRules'
 import { AnswerFeedback } from './AnswerFeedback'
 import { AnswerList } from './AnswerList'
 import { CardArtwork } from './CardArtwork'
@@ -57,7 +58,7 @@ export function QuestionView({
         )}
         <div className="lesson-progress">
           <p className="eyebrow">{roundLabel}</p>
-          <ProgressBar current={questionIndex + 1} total={5} percent={(questionIndex + 1) * 20} />
+          <ProgressBar current={questionIndex + 1} total={questionsPerRound} percent={Math.round(((questionIndex + 1) / questionsPerRound) * 100)} />
         </div>
       </div>
       <ExerciseSpread exercise={exercise} cardsById={cardsById} />
@@ -78,7 +79,7 @@ export function QuestionView({
       </div>
       {selectedChoice !== null && (
         <button className="continue-button" onClick={onNext}>
-          {questionIndex === 4 ? 'Ver resultado' : 'Siguiente'}
+          {questionIndex === questionsPerRound - 1 ? 'Ver resultado' : 'Siguiente'}
         </button>
       )}
     </section>

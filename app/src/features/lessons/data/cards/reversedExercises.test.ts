@@ -29,30 +29,23 @@ describe('reversed practice cases', () => {
     }
   })
 
-  it('keeps upright identities and separates reversed review history and qualifying scenarios', () => {
+  it('keeps upright identities and separates reversed review history', () => {
     for (const card of cards) {
       const bank = getLessonExerciseBank(card.id, 'basic')
       expect(bank.some((item) => item.id === `${card.id}-single-1` && !item.orientation)).toBe(true)
       let state = createPracticeState()
-      const seen = new Set<string>()
-      for (const [roundIndex, roundType] of (['practice', 'qualification', 'qualification'] as const).entries()) {
+      for (const [roundIndex, roundType] of (['practice', 'qualification'] as const).entries()) {
         const selected = selectPracticeExercises({
           exercises: bank, state, scopeId: `${card.id}-basic`, roundType, now: roundIndex, random: () => 0.5,
         })
-        expect(selected).toHaveLength(5)
+        expect(selected).toHaveLength(7)
         expect(new Set(selected.map((item) => item.orientation ?? 'upright'))).toEqual(new Set(['upright', 'reversed']))
-        if (roundType === 'qualification') {
-          for (const item of selected) {
-            expect(seen.has(item.scenarioId)).toBe(false)
-            seen.add(item.scenarioId)
-          }
-        }
         state = recordPracticeRound(state, {
           roundId: String(roundIndex), scopeId: `${card.id}-basic`, roundType, now: roundIndex,
           answers: selected.map((item) => ({ exerciseId: item.id, scenarioId: item.scenarioId, correct: true })),
         }).state
       }
-      expect(state.scopes[`${card.id}-basic`]?.masteredAt).toBe(2)
+      expect(state.scopes[`${card.id}-basic`]?.masteredAt).toBe(1)
       expect(Object.keys(state.items).some((id) => id.includes('-reversed-'))).toBe(true)
     }
   })
@@ -68,16 +61,16 @@ describe('reversed practice cases', () => {
     expect(new Set(selected.map((item) => item.scenarioId)).size).toBe(selected.length)
   })
 
-  it('selects both orientations without repeating scenarios in disjoint rounds', () => {
+  it('selects both orientations without repeating scenarios in a round', () => {
     for (const card of cards) {
       const bank = getLessonExerciseBank(card.id, 'basic')
       const state = createPracticeState()
       const selection = selectPracticeExercises({
         exercises: bank, state, scopeId: card.id + '-basic', roundType: 'practice', now: 0, random: () => 0.5,
       })
-      expect(selection).toHaveLength(5)
+      expect(selection).toHaveLength(7)
       expect(new Set(selection.map((item) => 'orientation' in item ? item.orientation : 'upright'))).toEqual(new Set(['upright', 'reversed']))
-      expect(new Set(selection.map((item) => item.scenarioId)).size).toBe(5)
+      expect(new Set(selection.map((item) => item.scenarioId)).size).toBe(7)
     }
   })
 })

@@ -277,7 +277,7 @@ function reversedSingles(cardId: string): CardExercise[] {
   return reversedSingleScenes.map((scene, index) => {
     const alternatives = [pool[index % pool.length]!, pool[(index + 1) % pool.length]!].map((id) => {
       const other = reversedProfile(id).answers[index]!
-      return { label: other.label, rationale: `Esta lectura pone el foco en «${cardName(id)}»: ${other.rationale} Para la carta invertida, ${lowerFirst(profile.answers[index]!.rationale)}` }
+      return { label: other.label, rationale: `La carta «${cardName(id)}» invertida propone otro matiz: ${other.rationale}` }
     })
     return compose({
       id: `${cardId}-single-reversed-${index + 1}`, scenarioId: `single-reversed-${index + 1}`,
@@ -318,7 +318,7 @@ function reversedTemporal(cardId: string, target: TemporalPosition): CardExercis
       id: `${cardId}-temporal-${target}-reversed-${index + 1}`, scenarioId: `${target}-reversed-${index + 1}`,
       scopeId: `${cardId}-intermediate`, spread: 'temporal', targetCardId: cardId, orientation: 'reversed',
       targetPosition: target, cards, linkedPositions: others.map((i) => i + 1),
-      context: `${scene.context} En «${positionNames[target]}» aparece ${cardName(cardId)} invertida.`,
+      context: `${scene.context} En «${positionNames[target]}» aparece la carta «${cardName(cardId)}» invertida.`,
       question: scene.question, format: scene.format,
     }, answers)
   })

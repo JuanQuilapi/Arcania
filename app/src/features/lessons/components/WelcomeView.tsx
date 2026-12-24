@@ -1,3 +1,4 @@
+import { passingAnswers, questionsPerRound } from '../domain/practiceRules'
 import { useState, type KeyboardEvent } from 'react'
 import type { Card, CardOrientation, CardSymbol, Lesson } from '../data/types'
 import { exploreSymbol, getSymbolId } from '../domain/observation'
@@ -9,10 +10,11 @@ type WelcomeViewProps = {
   card: Card
   activeTab: WelcomeTab
   onTabChange: (tab: WelcomeTab) => void
-  onBegin: () => void
-  onReview?: () => void
-  actionLabel: string
-  progressLabel: string
+  onPractice: () => void
+  onEvaluate: () => void
+  evaluationUnlocked: boolean
+  mastered: boolean
+  due: boolean
 }
 
 export type WelcomeTab = 'discover' | 'observe' | 'lesson'
@@ -23,7 +25,7 @@ const tabs = [
   { id: 'lesson', label: 'Lección', icon: '▤' },
 ] as const
 
-export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin, onReview, actionLabel, progressLabel }: WelcomeViewProps) {
+export function WelcomeView({ lesson, card, activeTab, onTabChange, onPractice, onEvaluate, evaluationUnlocked, mastered, due }: WelcomeViewProps) {
 
   const [orientations, setOrientations] = useState<Record<string, CardOrientation>>({})
   const orientation = orientations[card.id] ?? 'upright'
@@ -148,13 +150,17 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onBegin, onR
             <h2>{lesson.title}</h2>
             <p>{lesson.intro}</p>
             <p className="lesson-length">
-              5 preguntas <span aria-hidden="true">·</span>{' '}
+              {questionsPerRound} preguntas <span aria-hidden="true">·</span>{' '}
               {lesson.estimatedMinutes} min
             </p>
-            <p>{progressLabel}</p>
-            <p>Primero practica. Después, completa dos evaluaciones distintas con al menos 4 de 5 respuestas correctas.</p>
-            <button className="primary-button" onClick={onBegin}>{actionLabel}</button>
-            {onReview && <button className="text-button" onClick={onReview}>Repasar ahora</button>}
+            <p>{mastered ? 'Estrella obtenida. Puedes volver a practicar o evaluarte.' :
+              evaluationUnlocked ? 'Evaluación disponible.' : 'Completa una sesión de práctica para desbloquear la evaluación de este nivel.'}</p>
+            <p>Obtén la estrella con al menos {passingAnswers} de {questionsPerRound} respuestas correctas.</p>
+            {due && <p>Hay respuestas pendientes de repaso en la práctica.</p>}
+            <div className="lesson-actions">
+              <button className="primary-button" onClick={onPractice}>Practicar</button>
+              <button className="text-button" disabled={!evaluationUnlocked} onClick={onEvaluate}>Evaluación</button>
+            </div>
           </article>
       </div>
     </section>

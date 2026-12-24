@@ -13,5 +13,6 @@ export type GrimoireCard = {
   maxStars: number
   completedLessons: number
   totalLessons: number
+  levels?: Array<{ id: string; level: number; earned: boolean }>
   reviewDue?: boolean
 }

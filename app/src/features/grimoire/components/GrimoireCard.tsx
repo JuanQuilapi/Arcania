@@ -15,6 +15,7 @@ type GrimoireCardProps = {
   canOpenLesson: boolean
   dealIndex: number
   onActivate: () => void
+  onOpenLevel?: (lessonId: string) => void
 }
 
 export function GrimoireCard({
@@ -23,6 +24,7 @@ export function GrimoireCard({
   canOpenLesson,
   dealIndex,
   onActivate,
+  onOpenLevel,
 }: GrimoireCardProps) {
   const statusLabel = statusLabels[card.status].toLowerCase()
   const actionLabel = revealed
@@ -70,24 +72,24 @@ export function GrimoireCard({
             </span>
           </span>
         </span>
-        {revealed && (
-          <span
-            className="grimoire-card-stars"
-            role="img"
-            aria-label={`Progreso de ${card.name}: ${card.stars} de ${card.maxStars} estrellas`}
-          >
-            {Array.from({ length: card.maxStars }, (_, index) => (
-              <span
-                key={index}
-                aria-hidden="true"
-                className={index < card.stars ? 'star star-filled' : 'star star-empty'}
-              >
-                {index < card.stars ? '★' : '☆'}
-              </span>
-            ))}
-          </span>
-        )}
+
       </button>
+      {revealed && card.levels && onOpenLevel ? (
+        <div className="grimoire-level-stars" role="group" aria-label={`Niveles de ${card.name}`}>
+          {card.levels.map((level) => (
+            <button key={level.id} type="button" aria-label={`Nivel ${level.level} de ${card.name}: ${level.earned ? 'estrella obtenida' : 'sin estrella'}`}
+              onClick={() => onOpenLevel(level.id)}>{level.earned ? '★' : '☆'}</button>
+          ))}
+        </div>
+      ) : revealed ? (
+        <span className="grimoire-card-stars" role="img" aria-label={`Progreso de ${card.name}: ${card.stars} de ${card.maxStars} estrellas`}>
+          {Array.from({ length: card.maxStars }, (_, index) => (
+            <span key={index} aria-hidden="true" className={index < card.stars ? 'star star-filled' : 'star star-empty'}>
+              {index < card.stars ? '★' : '☆'}
+            </span>
+          ))}
+        </span>
+      ) : null}
     </li>
   )
 }

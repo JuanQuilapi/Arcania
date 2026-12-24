@@ -13,9 +13,10 @@ import '../lesson-book.css'
 
 type LessonsScreenProps = {
   lesson: Lesson
+  initialTab?: WelcomeTab
   card: Card
   cardsById: Record<string, Card>
-  cardLessons: Array<{ lesson: Lesson; unlocked: boolean; mastered: boolean }>
+  cardLessons: Array<{ lesson: Lesson; mastered: boolean }>
   mastered: boolean
   practiceState: PracticeState
   onRecord: (round: RoundInput) => PracticeRoundResult
@@ -25,18 +26,16 @@ type LessonsScreenProps = {
 }
 
 export function LessonsScreen({
-  lesson, card, cardsById, cardLessons, mastered, practiceState, onRecord,
+  lesson, initialTab = 'discover', card, cardsById, cardLessons, mastered, practiceState, onRecord,
   onOpenLesson, onHome, onBackToGrimoire,
 }: LessonsScreenProps) {
-  const [tab, setTab] = useState<WelcomeTab>('discover')
+  const [tab, setTab] = useState<WelcomeTab>(initialTab)
   const { session, result, startLesson, answer, next } = usePracticeSession(practiceState, onRecord)
   const [openedAt] = useState(() => Date.now())
   const scope = practiceState.scopes[lesson.id]
   const cardStars = cardLessons.filter((item) => item.mastered).length
-  const qualifyingCount = Math.min(scope?.qualifyingRounds.length ?? 0, 2)
   const nextLesson = cardLessons.find((item) => item.lesson.level === lesson.level + 1)?.lesson
-  const roundType: PracticeRoundType = mastered ? 'review' : scope?.practiceCompleted ? 'qualification' : 'practice'
-  const actionLabel = mastered ? 'Repasar' : roundType === 'qualification' ? 'Continuar a la evaluación' : 'Comenzar práctica'
+  const evaluationUnlocked = mastered || Boolean(scope?.practiceCompleted)
   const prefix = `${card.id}-${lesson.difficulty === 'basic' ? 'single' : lesson.difficulty === 'intermediate' ? 'temporal' : 'celtic'}-`
   const due = Object.entries(practiceState.items).some(([id, item]) => id.startsWith(prefix) && item.nextReviewAt <= openedAt)
 
@@ -61,25 +60,14 @@ export function LessonsScreen({
         <GrimoirePage className="card-detail-book">
           <div className={`lesson-page lesson-page--${session ? 'in-progress' : 'welcome'}`}>
             {!session ? (
-              <>
-                <WelcomeView lesson={lesson} card={card} activeTab={tab} onTabChange={setTab}
-                  onBegin={() => begin(roundType)} actionLabel={actionLabel}
-                  progressLabel={mastered ? 'Nivel dominado · 1 estrella' : `${qualifyingCount} de 2 evaluaciones aprobadas`}
-                  onReview={!mastered && due ? () => begin('review') : undefined} />
-                <nav className="lesson-levels" aria-label="Niveles de esta carta">
-                  <p>{cardStars} de 3 estrellas</p>
-                  {cardLessons.map(({ lesson: item, unlocked }) => (
-                    <button key={item.id} className="text-button" disabled={!unlocked}
-                      aria-current={item.id === lesson.id ? 'page' : undefined}
-                      onClick={() => onOpenLesson(item.id)}>Nivel {item.level}</button>
-                  ))}
-                </nav>
-              </>
+              <WelcomeView lesson={lesson} card={card} activeTab={tab} onTabChange={setTab}
+                  onPractice={() => begin('practice')} onEvaluate={() => begin('qualification')}
+                  evaluationUnlocked={evaluationUnlocked} mastered={mastered} due={due} />
             ) : result ? (
               <CompletionView roundType={session.type} score={session.answers.filter((item) => item.correct).length}
                 qualifies={result.qualifies} mastered={mastered || result.mastered}
-                qualifyingCount={qualifyingCount} hasNext={Boolean(nextLesson)}
-                onContinue={() => begin(mastered || result.mastered ? 'review' : scope?.practiceCompleted ? 'qualification' : 'practice')}
+                hasNext={Boolean(nextLesson)} evaluationUnlocked={evaluationUnlocked}
+                onPractice={() => begin('practice')} onEvaluate={() => begin('qualification')}
                 onNextLesson={nextLesson ? () => onOpenLesson(nextLesson.id) : undefined}
                 onBackToGrimoire={onBackToGrimoire} />
             ) : (
@@ -88,6 +76,21 @@ export function LessonsScreen({
                 roundLabel={session.type === 'review' || session.type === 'mixed' ? 'Repaso' : session.type === 'practice' ? 'Práctica' : 'Evaluación'}
                 onAnswer={answer} onNext={next} />
             )}
+                <nav className="lesson-levels" aria-label="Niveles de esta carta">
+                  <p>{cardStars} de 3 estrellas</p>
+                  {session && !result && <p>Cambiar de nivel abandona la ronda actual.</p>}
+                  {cardLessons.map(({ lesson: item, mastered: earned }) => (
+                    <button key={item.id} className="level-star-button"
+                      aria-label={`Nivel ${item.level}: ${earned ? 'estrella obtenida' : 'sin estrella'}`}
+                      aria-current={item.id === lesson.id ? 'page' : undefined}
+                      onClick={() => {
+                        if (item.id !== lesson.id) onOpenLesson(item.id)
+                        else if (!session) setTab('lesson')
+                      }}>
+                      <span aria-hidden="true">{earned ? '★' : '☆'}</span> Nivel {item.level}
+                    </button>
+                  ))}
+                </nav>
           </div>
         </GrimoirePage>
       </section>

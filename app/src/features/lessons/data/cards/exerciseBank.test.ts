@@ -249,22 +249,22 @@ describe('Major Arcana exercise banks', () => {
     expect(celtic.linkedPositions).toEqual([1, 6])
   })
 
-  it('supports practice and two disjoint qualifying rounds for every lesson', () => {
+  it('supports practice and one qualifying round for every lesson', () => {
     for (const card of cards) {
       for (const difficulty of ['basic', 'intermediate', 'advanced'] as const) {
         const scopeId = `${card.id}-${difficulty}`
         const exercises = getLessonExerciseBank(card.id, difficulty)
         let state = createPracticeState()
-        for (const [index, roundType] of (['practice', 'qualification', 'qualification'] as const).entries()) {
+        for (const [index, roundType] of (['practice', 'qualification'] as const).entries()) {
           const selected = selectPracticeExercises({ exercises, state, scopeId, roundType, now: index, random: () => 0.5 })
-          expect(selected).toHaveLength(5)
+          expect(selected).toHaveLength(7)
           const result = recordPracticeRound(state, {
             roundId: `round-${index}`, scopeId, roundType, now: index,
             answers: selected.map((exercise) => ({ exerciseId: exercise.id, scenarioId: exercise.scenarioId, correct: true })),
           })
           state = result.state
         }
-        expect(state.scopes[scopeId]?.masteredAt).toBe(2)
+        expect(state.scopes[scopeId]?.masteredAt).toBe(1)
       }
     }
   })
