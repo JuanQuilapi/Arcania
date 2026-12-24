@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué información falta para juzgar con equidad?',
   cautions: ['la carta no anticipa una sanción predeterminada', 'equidad no significa tratar circunstancias distintas como idénticas'],
   singleAnswers: [
-    'Reuniría los hechos y valoraría qué riesgo es razonable asumir.',
-    'Escucharía ambas perspectivas antes de evaluar el equilibrio del vínculo.',
-    'Distribuiría responsabilidades según los acuerdos y las circunstancias.',
-    'Revisaría con honestidad qué resultado puede sostener la idea.',
-    'Separaría hechos y suposiciones para conversar de manera justa.',
-    'Evaluaría la meta según criterios realistas y responsabilidad personal.',
-    'Reconocería las consecuencias de cerrar la etapa para quienes participan.',
-    'Compararía las condiciones de la oferta con lo que realmente promete.',
-    'Buscaría información verificable antes de emitir un juicio.',
-    'Haría explícitos los términos para que el compromiso sea equilibrado.',
-    'Asumiría la parte propia del resultado y corregiría el plan.',
-    'Mediría el progreso con criterios claros en vez de compararse sin contexto.',
-    'Ponderaría consecuencias y valores antes de decidir entre prioridades.',
-    'Reconocería sus límites sin culparse por necesitar recuperación.',
-    'Examinaría con claridad qué consecuencias tendría cerrar esta etapa.',
+    {
+      label: 'Medir la luz del patio y repartir los recursos según lo que necesite cada planta.',
+      rationale: 'La decisión pondera hechos antes de asignar recursos.',
+    },
+    {
+      label: 'Revisar si el reparto de fines de semana resulta justo para ambos.',
+      rationale: 'La equidad considera circunstancias distintas, no una igualdad automática.',
+    },
+    {
+      label: 'Comparar las funciones ofrecidas con el tiempo y la autoridad disponibles.',
+      rationale: 'Una evaluación justa contrasta responsabilidades y condiciones.',
+    },
+    {
+      label: 'Revisar el boceto con criterios claros y distinguir errores de preferencias personales.',
+      rationale: 'El juicio equilibrado separa criterios verificables del gusto.',
+    },
+    {
+      label: 'Escuchar las versiones del horario y aclarar qué acuerdo se incumplió realmente.',
+      rationale: 'La imparcialidad necesita hechos antes de atribuir responsabilidad.',
+    },
+    {
+      label: 'Comparar el entrenamiento con la meta y corregir cargas desiguales.',
+      rationale: 'La medida permite ajustar el esfuerzo a condiciones reales.',
+    },
+    {
+      label: 'Aclarar qué tareas quedan pendientes y quién asumirá cada una al salir.',
+      rationale: 'El cierre reconoce responsabilidades y consecuencias concretas.',
+    },
+    {
+      label: 'Leer las condiciones de la tienda y compararlas con lo que se espera de Nora.',
+      rationale: 'Un acuerdo justo exige contrastar promesas y obligaciones.',
+    },
+    {
+      label: 'Distinguir las palabras del mensaje de la interpretación de Pablo.',
+      rationale: 'La evidencia limita un juicio que podría ser injusto.',
+    },
+    {
+      label: 'Comparar horas y tareas antes de acordar un reparto equitativo.',
+      rationale: 'La balanza del acuerdo depende de la carga real.',
+    },
+    {
+      label: 'Revisar compromisos y costos antes de elegir un local alternativo.',
+      rationale: 'La elección considera consecuencias para todas las personas.',
+    },
+    {
+      label: 'Medir qué cambio de notas falla y corregirlo con un criterio claro.',
+      rationale: 'La evaluación precisa evita atribuir cada error a falta de talento.',
+    },
+    {
+      label: 'Comparar el costo del viaje con el ahorro necesario para estudiar.',
+      rationale: 'Ponderar consecuencias ayuda a elegir con responsabilidad.',
+    },
+    {
+      label: 'Revisar los requisitos del puesto y distinguir lo comprobable de lo supuesto sobre el rechazo.',
+      rationale: 'Un juicio justo no convierte una respuesta laboral en una valoración personal.',
+    },
+    {
+      label: 'Revisar costos, plazos y responsabilidades de la mudanza antes de cerrar acuerdos.',
+      rationale: 'La claridad permite asumir las consecuencias de la transición.',
+    },
   ],
 }

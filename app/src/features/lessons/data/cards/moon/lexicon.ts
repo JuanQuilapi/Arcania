@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué sabes y qué estás imaginando?',
   cautions: ['una impresión no demuestra engaño o peligro', 'la incertidumbre merece cuidado, no una conclusión precipitada'],
   singleAnswers: [
-    'Nombraría el temor y comprobaría qué información falta.',
-    'Reconocería la inquietud sin atribuir engaño a la otra persona.',
-    'Aclararía la incertidumbre antes de aceptar la responsabilidad.',
-    'Exploraría la imagen que inspira la idea sin confundirla con un plan.',
-    'Preguntaría qué se sabe en realidad antes de responder al malentendido.',
-    'Distinguiría una preocupación de una razón concreta para detener la meta.',
-    'Aceptaría la ambivalencia que acompaña el cierre de una etapa.',
-    'No decidiría hasta comprender qué parte de la propuesta permanece oculta.',
-    'Tomaría una sospecha como pregunta y buscaría hechos verificables.',
-    'Conversaría sobre el temor que complica sostener el compromiso.',
-    'Revisaría qué expectativa confusa está desviando el plan.',
-    'Continuaría aprendiendo aunque no comprenda todavía cada resultado.',
-    'Separaría el temor a elegir de los valores que quiere seguir.',
-    'Escucharía la emoción sin exigir que desaparezca de inmediato.',
-    'Avanzaría con cautela y comprobaría las condiciones del cambio.',
+    {
+      label: 'Reconocer la inquietud por la luz y comprobar cuánto sol llega al patio.',
+      rationale: 'La incertidumbre invita a observar antes de sacar conclusiones.',
+    },
+    {
+      label: 'Nombrar los temores sobre los fines de semana separados sin darles por ciertos.',
+      rationale: 'La emoción aporta información, no prueba lo que siente la otra persona.',
+    },
+    {
+      label: 'Preguntar qué aspectos de la coordinación le resultan confusos a Marta.',
+      rationale: 'La ambigüedad pide aclaraciones antes de interpretar la oferta.',
+    },
+    {
+      label: 'Explorar las imágenes inquietantes del boceto sin tomarlas como un plan cerrado.',
+      rationale: 'La imaginación puede aportar material aunque todavía sea confuso.',
+    },
+    {
+      label: 'Distinguir el temor a una pelea de lo que cada familiar dijo realmente.',
+      rationale: 'La incertidumbre puede amplificar un malentendido.',
+    },
+    {
+      label: 'Notar si el miedo a quedarse atrás está alterando el ritmo de Elena.',
+      rationale: 'Una sensación intensa merece atención sin sustituir la observación.',
+    },
+    {
+      label: 'Reconocer la mezcla de alivio y temor que despierta la despedida de Raúl.',
+      rationale: 'La transición puede traer emociones difíciles de nombrar.',
+    },
+    {
+      label: 'Preguntar qué detalles de la invitación siguen siendo confusos para Nora.',
+      rationale: 'Lo ambiguo requiere información antes de decidir.',
+    },
+    {
+      label: 'Contrastar el temor de Pablo con las palabras exactas del mensaje.',
+      rationale: 'La inquietud no demuestra que la amiga esté enojada.',
+    },
+    {
+      label: 'Nombrar la inseguridad de pedir un reparto distinto y comprobar las expectativas del otro.',
+      rationale: 'El temor puede nublar lo que aún necesita conversarse.',
+    },
+    {
+      label: 'Investigar qué se sabe del nuevo local antes de dejarse llevar por rumores.',
+      rationale: 'La falta de claridad exige distinguir indicios de hechos.',
+    },
+    {
+      label: 'Observar si Clara anticipa el error antes de intentar el cambio de notas.',
+      rationale: 'La expectativa ansiosa puede influir en cómo se vive la práctica.',
+    },
+    {
+      label: 'Separar el temor de perderse el viaje de los datos del presupuesto.',
+      rationale: 'La emoción y los hechos aportan información distinta.',
+    },
+    {
+      label: 'Reconocer la incertidumbre de Sofía sin convertir el rechazo en prueba de incapacidad.',
+      rationale: 'La duda posterior al rechazo no explica por sí sola la decisión laboral.',
+    },
+    {
+      label: 'Nombrar lo desconocido de la ciudad y averiguar qué información falta a Valeria.',
+      rationale: 'La incertidumbre del cambio se aborda con preguntas concretas.',
+    },
   ],
 }

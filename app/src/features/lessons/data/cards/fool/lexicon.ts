@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué conviene mirar antes de avanzar?',
   cautions: ['el entusiasmo no vuelve seguro cualquier paso', 'empezar no significa renunciar al criterio'],
   singleAnswers: [
-    'Probaría una posibilidad nueva y revisaría el terreno antes de comprometerse.',
-    'Mantendría la curiosidad, pero dejaría espacio para hablar de los límites del vínculo.',
-    'Exploraría la responsabilidad paso a paso, sin fingir que ya domina todo.',
-    'Daría lugar al ensayo creativo y observaría qué aprende al probarlo.',
-    'Escucharía el desacuerdo como parte de una experiencia todavía abierta.',
-    'Empezaría con una meta concreta y aprendería durante el recorrido.',
-    'Reconocería que cerrar una etapa puede abrir una experiencia distinta.',
-    'Recibiría la propuesta con curiosidad antes de dar una respuesta definitiva.',
-    'Separaría una impresión inicial de los hechos que aún necesita conocer.',
-    'Probaría una forma nueva de colaborar sin dar por resuelto el compromiso.',
-    'Preguntaría qué supuesto dejó de servir antes de volver a empezar.',
-    'Aprendería la habilidad practicando, no esperando sentirse experto.',
-    'Exploraría una prioridad nueva sin negar lo que deja en segundo plano.',
-    'Se permitiría volver a intentar, tomando en cuenta lo aprendido.',
-    'Consideraría el cambio como posibilidad, no como promesa de éxito.',
+    {
+      label: 'Explorar el patio y probar con una planta antes de ampliar el huerto.',
+      rationale: 'El comienzo admite experimentar sin conocer aún todo el terreno.',
+    },
+    {
+      label: 'Probar una nueva rutina de fines de semana y conversar sobre cómo se sienten.',
+      rationale: 'La apertura permite ensayar otra forma de estar juntos sin darla por definitiva.',
+    },
+    {
+      label: 'Preguntar por las tareas y aceptar que parte del aprendizaje llegará al empezar.',
+      rationale: 'Un comienzo responsable no exige dominar de antemano cada tarea.',
+    },
+    {
+      label: 'Hacer un boceto libre, aunque todavía no se parezca a la ilustración final.',
+      rationale: 'El ensayo sin expectativas abre una posibilidad creativa.',
+    },
+    {
+      label: 'Preguntar qué entendió cada persona antes de retomar el acuerdo.',
+      rationale: 'La curiosidad permite empezar la conversación desde otro lugar.',
+    },
+    {
+      label: 'Probar un recorrido nuevo y aprender de la primera salida.',
+      rationale: 'La exploración acompaña la meta sin exigir una ruta perfecta.',
+    },
+    {
+      label: 'Entrar en la siguiente etapa dispuesto a aprender un entorno distinto.',
+      rationale: 'El cierre deja espacio para un comienzo aún desconocido.',
+    },
+    {
+      label: 'Visitar la tienda y conocer al equipo antes de comprometerse.',
+      rationale: 'La invitación abre una experiencia que todavía conviene explorar.',
+    },
+    {
+      label: 'Preguntar con naturalidad qué quiso decir la amiga.',
+      rationale: 'Una pregunta abierta permite descubrir algo distinto de la primera impresión.',
+    },
+    {
+      label: 'Ensayar otro reparto durante una semana y luego revisarlo.',
+      rationale: 'Un acuerdo provisional permite aprender antes de fijar la rutina.',
+    },
+    {
+      label: 'Explorar un lugar alternativo para el taller antes de abandonar la idea.',
+      rationale: 'El imprevisto puede abrir una ruta nueva.',
+    },
+    {
+      label: 'Tocar lentamente un pasaje nuevo y observar qué ocurre al equivocarse.',
+      rationale: 'Aprender mediante pruebas es parte del comienzo.',
+    },
+    {
+      label: 'Probar una salida breve que no consuma el ahorro para estudiar.',
+      rationale: 'Una experiencia pequeña permite explorar el deseo de viajar.',
+    },
+    {
+      label: 'Empezar por una nueva solicitud sin esperar a que desaparezca toda inseguridad.',
+      rationale: 'Volver a intentar abre una posibilidad, no garantiza el empleo.',
+    },
+    {
+      label: 'Recorrer el barrio nuevo y descubrir sus servicios sobre la marcha.',
+      rationale: 'La mudanza invita a explorar sin exigir una rutina completa.',
+    },
   ],
 }

@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué recurso concreto puede poner en práctica?',
   cautions: ['la voluntad no decide por las demás personas', 'una intención clara no garantiza el resultado'],
   singleAnswers: [
-    'Nombraría un recurso disponible y lo usaría para abrir la conversación.',
-    'Expresaría con claridad qué puede aportar, sin prometer la respuesta ajena.',
-    'Elegiría una habilidad concreta para asumir la nueva responsabilidad.',
-    'Transformaría la idea creativa en una prueba pequeña y observable.',
-    'Propondría una manera clara de conversar, sin manipular el acuerdo.',
-    'Pondría la atención en una acción que acerque a la meta.',
-    'Usaría lo aprendido para iniciar otra etapa con propósito.',
-    'Preguntaría qué recursos requiere la propuesta antes de aceptarla.',
-    'Reuniría la información disponible y señalaría lo que aún falta.',
-    'Tomaría la iniciativa para aclarar el compromiso compartido.',
-    'Cambiaría de estrategia y probaría una acción diferente.',
-    'Practicaría de forma deliberada la habilidad que quiere desarrollar.',
-    'Haría explícito el criterio que guía su elección.',
-    'Canalizaría su energía en una acción que sí depende de ella.',
-    'Convertiría la intención de cambiar en un primer paso medible.',
+    {
+      label: 'Elegir una planta adecuada a la luz disponible y preparar una prueba medible.',
+      rationale: 'La iniciativa convierte los recursos del patio en una acción concreta.',
+    },
+    {
+      label: 'Proponer una forma clara de organizar los días juntos y separados.',
+      rationale: 'La comunicación deliberada transforma la intención en un acuerdo posible.',
+    },
+    {
+      label: 'Identificar una habilidad que Marta ya domina y cómo usarla para coordinar.',
+      rationale: 'El recurso disponible permite dar un primer paso competente.',
+    },
+    {
+      label: 'Elegir una herramienta y crear una versión pequeña del dibujo.',
+      rationale: 'La creatividad se vuelve tangible mediante una acción deliberada.',
+    },
+    {
+      label: 'Proponer una conversación con turnos y formular el acuerdo por escrito.',
+      rationale: 'La capacidad de comunicar ayuda a convertir el diálogo en un resultado.',
+    },
+    {
+      label: 'Usar el equipo disponible para diseñar un entrenamiento semanal.',
+      rationale: 'La intención se traduce en recursos y pasos concretos.',
+    },
+    {
+      label: 'Anotar las habilidades adquiridas y usarlas para preparar la siguiente etapa.',
+      rationale: 'El aprendizaje se convierte en un recurso para actuar.',
+    },
+    {
+      label: 'Preguntar qué aportación concreta espera la tienda y mostrar una habilidad útil.',
+      rationale: 'La propuesta se evalúa desde lo que se puede hacer con los recursos propios.',
+    },
+    {
+      label: 'Redactar una pregunta clara para comprobar qué quiso decir la amiga.',
+      rationale: 'La comunicación puede aclarar el mensaje sin controlar la respuesta.',
+    },
+    {
+      label: 'Crear una lista de tareas y proponer una herramienta para repartirlas.',
+      rationale: 'La iniciativa ofrece un medio concreto para organizar el trabajo.',
+    },
+    {
+      label: 'Buscar un recurso alternativo y probar una nueva distribución del taller.',
+      rationale: 'La capacidad de adaptar herramientas permite actuar ante el obstáculo.',
+    },
+    {
+      label: 'Aislar el cambio de notas y practicarlo con una técnica concreta.',
+      rationale: 'Usar una técnica convierte la práctica en una acción dirigida.',
+    },
+    {
+      label: 'Hacer un presupuesto que muestre qué combinación de ahorro y viaje es viable.',
+      rationale: 'Las herramientas disponibles permiten convertir deseos en un plan.',
+    },
+    {
+      label: 'Preparar una solicitud nueva destacando una habilidad relevante y revisando el texto.',
+      rationale: 'La iniciativa consiste en presentar mejor los recursos propios.',
+    },
+    {
+      label: 'Preparar una lista de recursos de la ciudad y usarlos para organizar la llegada.',
+      rationale: 'La transición se aborda con herramientas disponibles y acciones concretas.',
+    },
   ],
 }

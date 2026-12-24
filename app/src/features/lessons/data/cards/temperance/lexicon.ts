@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué proporción puede sostenerse sin borrar una necesidad?',
   cautions: ['equilibrar no significa complacer a todas las partes', 'la moderación no sustituye un límite necesario'],
   singleAnswers: [
-    'Combinaría iniciativa y cautela con un paso que pueda revisar.',
-    'Buscaría un ritmo compartido que respete las diferencias del vínculo.',
-    'Ajustaría las responsabilidades para equilibrar capacidad y demanda.',
-    'Mezclaría recursos distintos y observaría qué combinación funciona.',
-    'Integraría dos perspectivas sin forzar un acuerdo superficial.',
-    'Alternaría esfuerzo y descanso para sostener la meta a largo plazo.',
-    'Equilibraría lo que termina con lo que merece ser conservado.',
-    'Compararía cuidadosamente las condiciones antes de comprometer recursos.',
-    'Bajaría el ritmo para separar la inquietud de la evidencia.',
-    'Negociaría tareas y necesidades sin borrar diferencias importantes.',
-    'Ajustaría los elementos del plan en vez de insistir en un extremo.',
-    'Practicaría con constancia moderada y atendería a la salud.',
-    'Buscaría una proporción justa entre sus prioridades.',
-    'Avanzaría con un ritmo gradual que cuide su bienestar.',
-    'Integraría los cambios sin exigir que todo se resuelva de inmediato.',
+    {
+      label: 'Combinar plantas de distintas necesidades y ajustar el riego de manera gradual.',
+      rationale: 'La combinación cuidadosa adapta recursos a las condiciones del patio.',
+    },
+    {
+      label: 'Alternar tiempo juntos y separados con una rutina que ambos puedan ajustar.',
+      rationale: 'El equilibrio del vínculo admite necesidades distintas.',
+    },
+    {
+      label: 'Ajustar las horas de coordinación para que Marta pueda combinar tareas nuevas y actuales.',
+      rationale: 'La proporción sostenible importa más que aceptar toda la carga.',
+    },
+    {
+      label: 'Combinar los dos bocetos y probar cuánto aporta cada uno a la imagen.',
+      rationale: 'Integrar elementos distintos puede dar equilibrio a la composición.',
+    },
+    {
+      label: 'Buscar un horario de visitas que combine las necesidades de la familia.',
+      rationale: 'La integración no exige que todos tengan idénticos horarios.',
+    },
+    {
+      label: 'Alternar caminatas y descanso según la respuesta del cuerpo.',
+      rationale: 'La moderación sostiene el entrenamiento a largo plazo.',
+    },
+    {
+      label: 'Conservar algunas rutinas útiles y dejar espacio para las nuevas.',
+      rationale: 'La transición puede integrar lo aprendido sin conservarlo todo.',
+    },
+    {
+      label: 'Negociar un horario que combine la colaboración con las otras tareas de Nora.',
+      rationale: 'El ajuste gradual permite probar una carga sostenible.',
+    },
+    {
+      label: 'Bajar el ritmo de la conversación y combinar lo que Pablo siente con lo que sabe.',
+      rationale: 'La moderación evita que una sola impresión domine la respuesta.',
+    },
+    {
+      label: 'Ajustar las tareas de ambos hasta lograr una carga que puedan sostener.',
+      rationale: 'La mezcla de esfuerzos requiere revisar su proporción.',
+    },
+    {
+      label: 'Combinar recursos del grupo para adaptar un espacio pequeño al taller.',
+      rationale: 'La adaptación integra lo disponible en vez de exigir el local anterior.',
+    },
+    {
+      label: 'Alternar ejercicios lentos y pasajes completos hasta integrar el cambio de notas.',
+      rationale: 'La práctica graduada une movimientos que aún cuestan.',
+    },
+    {
+      label: 'Reservar una parte del dinero para viajar y otra para estudiar si el presupuesto lo permite.',
+      rationale: 'Una proporción realista puede conciliar prioridades.',
+    },
+    {
+      label: 'Alternar descanso y búsqueda de empleo para sostener el ritmo de postulaciones.',
+      rationale: 'La recuperación gradual protege la continuidad sin convertirla en carrera.',
+    },
+    {
+      label: 'Combinar una rutina conocida con hábitos nuevos mientras Valeria se instala.',
+      rationale: 'La integración gradual facilita adaptarse sin exigir un cambio inmediato.',
+    },
   ],
 }

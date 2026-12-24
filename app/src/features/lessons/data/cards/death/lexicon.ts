@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué ya cumplió su función y qué permanece?',
   cautions: ['la carta no predice una muerte literal', 'el cambio no elimina el duelo ni sus matices'],
   singleAnswers: [
-    'Nombraría qué etapa concluye y qué aprendizaje conserva para el paso siguiente.',
-    'Aceptaría que un vínculo puede cambiar de forma y hablaría de ese cierre.',
-    'Dejaría una obligación que ya cumplió su función y aclararía sus efectos.',
-    'Retiraría una idea agotada para abrir espacio a otra forma de crear.',
-    'Reconocería el final de una dinámica antes de construir un nuevo acuerdo.',
-    'Cambiaría un hábito que ya no ayuda a sostener la meta.',
-    'Cerraría la etapa con respeto y conservaría lo aprendido.',
-    'Preguntaría qué aspecto de la oferta exige dejar atrás.',
-    'Soltaría una interpretación antigua y revisaría lo que muestran los hechos.',
-    'Reformularía el compromiso si la forma anterior ya no es viable.',
-    'Eliminaría una parte del plan que ya no cumple su función.',
-    'Dejaría un método ineficaz y aprendería una práctica nueva.',
-    'Aceptaría que elegir una prioridad implica dejar otra en segundo plano.',
-    'Dejaría atrás una exigencia que dificulta recuperarse.',
-    'Despediría una etapa simbólica y prepararía espacio para lo nuevo.',
+    {
+      label: 'Dejar atrás el diseño inicial del huerto si la falta de luz lo vuelve inviable.',
+      rationale: 'El cierre de una forma agotada permite construir otra.',
+    },
+    {
+      label: 'Reconocer que la rutina anterior terminó y hablar de una forma distinta de vínculo.',
+      rationale: 'Una transformación puede cerrar una etapa sin borrar el vínculo.',
+    },
+    {
+      label: 'Identificar qué responsabilidad anterior tendría que dejar Marta al coordinar.',
+      rationale: 'El cambio implica soltar una forma de trabajo que ya no encaja.',
+    },
+    {
+      label: 'Retirar del dibujo la idea que ya no funciona y empezar otra composición.',
+      rationale: 'La transformación necesita dejar atrás una forma agotada.',
+    },
+    {
+      label: 'Cerrar el acuerdo de visitas anterior antes de proponer otro.',
+      rationale: 'Reconocer el final de una dinámica permite cambiarla.',
+    },
+    {
+      label: 'Abandonar un método de entrenamiento que ya no sirve y elegir otro.',
+      rationale: 'La renovación requiere soltar la práctica que dejó de ayudar.',
+    },
+    {
+      label: 'Despedirse de la oficina y reconocer qué parte de su vida laboral termina.',
+      rationale: 'El cierre es real aunque parte del aprendizaje continúe.',
+    },
+    {
+      label: 'Preguntar qué actividad tendría que dejar Nora si acepta la colaboración.',
+      rationale: 'Una etapa nueva puede requerir cerrar un compromiso anterior.',
+    },
+    {
+      label: 'Soltar la interpretación de que el mensaje prueba enojo y abrir otra conversación.',
+      rationale: 'Dejar atrás una lectura agotada permite responder de otra forma.',
+    },
+    {
+      label: 'Cerrar el reparto anterior y acordar una distribución distinta.',
+      rationale: 'La transformación cambia la dinámica, no solo sus detalles.',
+    },
+    {
+      label: 'Descartar el plan del local perdido y diseñar otra forma de realizar el taller.',
+      rationale: 'Cerrar el plan inviable abre espacio para otra organización.',
+    },
+    {
+      label: 'Dejar el ejercicio que se repite sin avance y probar una técnica distinta.',
+      rationale: 'El cambio de método implica soltar una práctica agotada.',
+    },
+    {
+      label: 'Reconocer qué opción deberá dejar Andrés en segundo plano al elegir.',
+      rationale: 'Toda elección puede cerrar una posibilidad para abrir otra.',
+    },
+    {
+      label: 'Aceptar que esa postulación terminó y preparar una búsqueda distinta.',
+      rationale: 'El cierre de una oportunidad no determina el futuro laboral.',
+    },
+    {
+      label: 'Despedirse de la rutina de la ciudad anterior y preparar una nueva.',
+      rationale: 'La transición transforma la vida cotidiana sin borrar lo vivido.',
+    },
   ],
 }

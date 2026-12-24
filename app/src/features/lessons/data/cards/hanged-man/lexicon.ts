@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué expectativa puede dejarse en suspenso?',
   cautions: ['la espera no debe ser indefinida por obligación', 'mirar distinto no significa renunciar a toda acción'],
   singleAnswers: [
-    'Suspendería la prisa para descubrir qué perspectiva falta.',
-    'Dejaría en pausa una expectativa y preguntaría qué necesita el vínculo.',
-    'Esperaría a comprender la responsabilidad desde otro ángulo.',
-    'Soltaría el primer enfoque para encontrar otra forma de crear.',
-    'Haría una pausa para escuchar el conflicto sin defenderse de inmediato.',
-    'Revisaría si una espera voluntaria ayuda o solo posterga la meta.',
-    'Aceptaría que el cierre requiere soltar algo que ya no puede sostener.',
-    'Dejaría reposar la propuesta antes de asumir un costo que no comprende.',
-    'Tomaría distancia y cuestionaría la interpretación nacida del temor.',
-    'Reconsideraría qué sacrificio compartido tiene sentido para el compromiso.',
-    'Miraría el plan desde el lugar de quien vive sus consecuencias.',
-    'Cambiaría de método antes de insistir en una práctica que no funciona.',
-    'Pondría en pausa una opción para reconocer qué valor está sacrificando.',
-    'Dejaría de exigir rapidez y cuidaría el ritmo real de recuperación.',
-    'Aceptaría una transición gradual sin quedar atrapada en la espera.',
+    {
+      label: 'Aplazar la compra de plantas y observar el patio desde otro ángulo.',
+      rationale: 'La pausa permite revisar un supuesto antes de actuar.',
+    },
+    {
+      label: 'Dejar en suspenso la rutina habitual y mirar la separación desde la necesidad del otro.',
+      rationale: 'Cambiar de perspectiva puede transformar el sentido del tiempo a solas.',
+    },
+    {
+      label: 'No responder aún y preguntarse qué tendría que dejar Marta para coordinar.',
+      rationale: 'La pausa revela el costo de asumir otra perspectiva.',
+    },
+    {
+      label: 'Girar el boceto y trabajar desde una perspectiva que Iván no había probado.',
+      rationale: 'Soltar el enfoque anterior puede desbloquear la imagen.',
+    },
+    {
+      label: 'Escuchar la versión ajena antes de defender el horario preferido.',
+      rationale: 'Suspender la reacción abre espacio a otro punto de vista.',
+    },
+    {
+      label: 'Reducir temporalmente el ritmo y observar qué cambia en la técnica.',
+      rationale: 'Renunciar a la prisa permite aprender de la pausa.',
+    },
+    {
+      label: 'Dejar ir una rutina de oficina que ya no tiene lugar en la nueva etapa.',
+      rationale: 'Soltar una expectativa puede cambiar la relación con el cierre.',
+    },
+    {
+      label: 'Esperar antes de aceptar y considerar qué implicaría renunciar a otras horas.',
+      rationale: 'La espera permite mirar la propuesta desde su costo.',
+    },
+    {
+      label: 'Poner en pausa la respuesta y considerar cómo pudo escribir la amiga el mensaje.',
+      rationale: 'Suspender la interpretación inicial abre otra perspectiva.',
+    },
+    {
+      label: 'Preguntar qué tarea podría dejar temporalmente cada compañero y qué se vería distinto.',
+      rationale: 'Soltar una forma de reparto permite examinar su efecto.',
+    },
+    {
+      label: 'Detener la reserva y mirar el taller desde las necesidades de quienes asistirán.',
+      rationale: 'La pausa permite reconsiderar el plan desde otra posición.',
+    },
+    {
+      label: 'Dejar de repetir el pasaje completo y observar el movimiento de una sola mano.',
+      rationale: 'Renunciar al método habitual permite percibir el bloqueo.',
+    },
+    {
+      label: 'Suspender la compra del viaje y reconsiderar qué representa para Andrés.',
+      rationale: 'La pausa ayuda a ver el deseo desde otro ángulo.',
+    },
+    {
+      label: 'Dejar de enviar solicitudes por un momento y mirar el rechazo desde otra perspectiva.',
+      rationale: 'Suspender la urgencia puede revelar qué conviene reconsiderar.',
+    },
+    {
+      label: 'Dejar en pausa la expectativa de tener todo resuelto al llegar.',
+      rationale: 'Soltar la rutina anterior permite mirar la ciudad de otra forma.',
+    },
   ],
 }

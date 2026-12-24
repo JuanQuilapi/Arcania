@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué verdad obliga a revisar la estructura?',
   cautions: ['un cambio brusco no es un castigo', 'revelar una falla no determina el desenlace'],
   singleAnswers: [
-    'Revisaría con rapidez el supuesto que ya no sostiene el proyecto.',
-    'Haría explícita una verdad incómoda que altera la dinámica del vínculo.',
-    'Reorganizaría responsabilidades si una estructura dejó de funcionar.',
-    'Dejaría caer una forma creativa que no puede sostener la idea.',
-    'Nombraría la tensión expuesta y establecería un límite seguro.',
-    'Cambiaría el plan al reconocer qué base no resiste la presión.',
-    'Permitiría que una etapa caiga para construir con mayor honestidad.',
-    'Examinaría qué condición inesperada cambia el valor de la propuesta.',
-    'Buscaría datos antes de llamar desastre a una impresión intensa.',
-    'Reconocería la verdad que hace necesario renegociar el compromiso.',
-    'Retiraría el supuesto frágil que hizo colapsar la estrategia.',
-    'Ajustaría la práctica al descubrir que el método no era sostenible.',
-    'Revisaría el marco de la decisión cuando aparece un hecho nuevo.',
-    'Reduciría las exigencias si el ritmo de recuperación se ha quebrado.',
-    'Reorganizaría la transición después de ver qué ya no puede sostenerse.',
+    {
+      label: 'Revisar si la falta de luz invalida la base del diseño del huerto.',
+      rationale: 'Un supuesto derrumbado exige revisar la estructura del plan.',
+    },
+    {
+      label: 'Aclarar una expectativa no dicha que, al hacerse visible, cambia el acuerdo de pareja.',
+      rationale: 'Una revelación puede alterar la estructura del vínculo.',
+    },
+    {
+      label: 'Comprobar si la coordinación descansa en una autoridad que Marta en realidad no tendrá.',
+      rationale: 'Una base falsa obliga a reorganizar las responsabilidades.',
+    },
+    {
+      label: 'Identificar qué supuesto del dibujo dejó de funcionar y reconstruir la composición.',
+      rationale: 'La ruptura del enfoque revela qué parte necesita reconstruirse.',
+    },
+    {
+      label: 'Nombrar el desacuerdo sobre las visitas que el horario ocultaba.',
+      rationale: 'Una tensión expuesta puede cambiar la conversación familiar.',
+    },
+    {
+      label: 'Revisar el plan de entrenamiento si una lesión vuelve inviable su base actual.',
+      rationale: 'Un hecho nuevo puede exigir reconstruir el plan, no solo insistir.',
+    },
+    {
+      label: 'Reconocer qué cambio inesperado altera la salida de Raúl y reorganizar la entrega.',
+      rationale: 'La ruptura de una estructura pide responder al hecho descubierto.',
+    },
+    {
+      label: 'Comprobar si la oferta de la tienda tiene una condición inesperada que cambia su sentido.',
+      rationale: 'Un dato que contradice lo supuesto puede exigir replantear la propuesta.',
+    },
+    {
+      label: 'Verificar qué hecho provocó la impresión de enojo antes de sacar conclusiones.',
+      rationale: 'La sorpresa no prueba por sí sola que una relación se haya roto.',
+    },
+    {
+      label: 'Señalar que el reparto ocultaba una carga desigual y rehacer el acuerdo.',
+      rationale: 'La tensión que sale a la luz exige revisar la base del reparto.',
+    },
+    {
+      label: 'Reconocer que el local ya no está disponible y rehacer el plan del taller.',
+      rationale: 'La base logística cambió de golpe y necesita reconstrucción.',
+    },
+    {
+      label: 'Revisar la postura o el método si Clara descubre que impide el cambio de notas.',
+      rationale: 'Un problema en la base exige revisar la técnica.',
+    },
+    {
+      label: 'Preguntar qué gasto imprevisto cambiaría por completo el presupuesto de Andrés.',
+      rationale: 'Un hecho nuevo puede obligar a rehacer la decisión.',
+    },
+    {
+      label: 'Reconocer qué requisito desconocido pudo invalidar la solicitud de Sofía y revisar el proceso.',
+      rationale: 'Una sorpresa concreta puede revelar un supuesto frágil, sin demostrar la causa del rechazo.',
+    },
+    {
+      label: 'Reorganizar la llegada si cambia de pronto la vivienda prevista.',
+      rationale: 'Una alteración de la base exige preparar otra estructura.',
+    },
   ],
 }

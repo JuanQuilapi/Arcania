@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué se ve con claridad sin prometer más de la cuenta?',
   cautions: ['la confianza no elimina las condiciones difíciles', 'celebrar un avance no significa que todo esté resuelto'],
   singleAnswers: [
-    'Reconocería lo que ya se sabe y celebraría el primer avance.',
-    'Expresaría con sencillez la alegría del vínculo sin prometer perfección.',
-    'Nombraría con claridad qué responsabilidad puede asumir.',
-    'Mostraría la idea con confianza y aceptaría observaciones concretas.',
-    'Aclararía el malentendido y conversaría con apertura.',
-    'Celebraría el progreso visible y mantendría un ritmo sostenible.',
-    'Reconocería qué se cumplió y qué aprendizaje queda por integrar.',
-    'Examinaría la propuesta con confianza y leería también sus condiciones.',
-    'Pondría en claro qué hechos ayudan a aliviar la confusión.',
-    'Compartiría honestamente qué compromiso puede ofrecer cada parte.',
-    'Usaría la claridad recién obtenida para ajustar el plan.',
-    'Disfrutaría del aprendizaje y seguiría practicando con constancia.',
-    'Elegiría con confianza después de nombrar sus prioridades.',
-    'Reconocería una mejora sin exigir que la recuperación sea lineal.',
-    'Vería con claridad qué posibilidad está abierta en esta transición.',
+    {
+      label: 'Observar dónde llega la luz y celebrar lo que ya crece en el patio.',
+      rationale: 'La claridad hace visible lo que está funcionando.',
+    },
+    {
+      label: 'Hablar abiertamente de la alegría de estar juntos y de la libertad de separarse.',
+      rationale: 'La expresión franca permite reconocer lo bueno del vínculo.',
+    },
+    {
+      label: 'Preguntar qué responsabilidades puede asumir Marta y hacer visible su capacidad.',
+      rationale: 'La claridad muestra lo que puede aportar sin exagerarlo.',
+    },
+    {
+      label: 'Mostrar el boceto a alguien de confianza y escuchar comentarios concretos.',
+      rationale: 'Compartir la obra permite reconocer sus logros.',
+    },
+    {
+      label: 'Aclarar en voz alta qué quiso decir cada persona sobre las visitas.',
+      rationale: 'La comunicación abierta hace visible el malentendido.',
+    },
+    {
+      label: 'Reconocer el progreso de Elena y celebrar la constancia de sus salidas.',
+      rationale: 'El avance visible aporta confianza para continuar.',
+    },
+    {
+      label: 'Compartir lo que Raúl logró en la oficina antes de despedirse.',
+      rationale: 'Reconocer el logro da claridad al cierre.',
+    },
+    {
+      label: 'Leer la oferta a la luz de lo que Nora sabe hacer y preguntar lo que falta.',
+      rationale: 'La claridad permite valorar una oportunidad sin idealizarla.',
+    },
+    {
+      label: 'Preguntar directamente a la amiga qué quiso decir y escuchar la respuesta.',
+      rationale: 'La franqueza puede disipar una confusión.',
+    },
+    {
+      label: 'Hacer visible cuánto aporta cada compañero y reconocer el trabajo de ambos.',
+      rationale: 'La transparencia permite ver una carga antes ignorada.',
+    },
+    {
+      label: 'Explicar al grupo qué parte del taller sigue siendo posible y compartir la noticia.',
+      rationale: 'La claridad distingue el obstáculo de lo que aún funciona.',
+    },
+    {
+      label: 'Celebrar que Clara ya logra una parte del pasaje y mostrar el avance.',
+      rationale: 'El progreso observable merece reconocimiento.',
+    },
+    {
+      label: 'Decir qué ilusiona a Andrés de cada opción y comparar los datos a la vista.',
+      rationale: 'La claridad permite decidir sin ocultar las prioridades.',
+    },
+    {
+      label: 'Reconocer las habilidades de Sofía y revisar qué mostró en la entrevista.',
+      rationale: 'Ver las capacidades propias evita confundir rechazo con falta de valor.',
+    },
+    {
+      label: 'Identificar qué entusiasma a Valeria de la mudanza y qué necesita aclarar aún.',
+      rationale: 'La confianza puede convivir con preguntas abiertas.',
+    },
   ],
 }

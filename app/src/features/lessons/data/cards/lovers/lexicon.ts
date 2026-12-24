@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué elección refleja los valores de cada persona?',
   cautions: ['la carta no permite decidir por otra persona', 'la armonía requiere atender a las diferencias'],
   singleAnswers: [
-    'Elegiría con honestidad, sin confundir entusiasmo con compatibilidad.',
-    'Conversaría sobre expectativas y escucharía la decisión de la otra persona.',
-    'Compararía la responsabilidad con los valores que quiere sostener.',
-    'Conectaría dos ideas creativas y decidiría cuál expresa mejor su intención.',
-    'Buscaría un diálogo honesto en vez de imponer una reconciliación.',
-    'Aclararía qué compromisos personales acompañan la meta.',
-    'Aceptaría que el vínculo o etapa puede cambiar sin borrar lo vivido.',
-    'Evaluaría si la propuesta está alineada con lo que valora.',
-    'Preguntaría qué siente cada parte antes de interpretar la relación.',
-    'Revisaría si el compromiso se elige libremente por ambas partes.',
-    'Nombraría los valores que el plan dejó de considerar.',
-    'Elegiría con quién aprender y qué habilidades quiere practicar.',
-    'Decidiría según sus principios, no por evitar la incomodidad de elegir.',
-    'Aceptaría apoyo y mantendría sus propios límites al recuperarse.',
-    'Conversaría sobre qué forma de cambio puede elegir cada persona.',
+    {
+      label: 'Elegir qué quiere Lucía del huerto antes de comprometerse con un diseño.',
+      rationale: 'La elección expresa una afinidad consciente con sus valores.',
+    },
+    {
+      label: 'Preguntar a Diego y Ana qué necesitan y elegir juntos el acuerdo.',
+      rationale: 'La unión no elimina la libertad de cada persona.',
+    },
+    {
+      label: 'Comparar la coordinación con lo que Marta valora antes de aceptar.',
+      rationale: 'El compromiso necesita ser coherente con sus valores.',
+    },
+    {
+      label: 'Elegir entre dos ideas de dibujo según cuál exprese mejor su intención.',
+      rationale: 'La elección une una intención personal con una forma concreta.',
+    },
+    {
+      label: 'Pedir a cada familiar que diga qué desea y elegir un acuerdo libremente.',
+      rationale: 'El diálogo permite decidir sin imponer la conexión.',
+    },
+    {
+      label: 'Elegir una meta de caminata que Elena quiera sostener por motivos propios.',
+      rationale: 'La constancia se apoya en un compromiso elegido.',
+    },
+    {
+      label: 'Conversar sobre qué quiere conservar Raúl del vínculo con sus colegas.',
+      rationale: 'El cierre permite elegir qué lazos continuar.',
+    },
+    {
+      label: 'Comparar la colaboración con los valores de Nora antes de responder.',
+      rationale: 'La afinidad con la propuesta importa tanto como la invitación.',
+    },
+    {
+      label: 'Preguntar qué quiso decir la amiga y escuchar su respuesta sin asumirla.',
+      rationale: 'El vínculo requiere comunicación y libertad para responder.',
+    },
+    {
+      label: 'Preguntar a ambos compañeros qué reparto aceptarían de forma libre.',
+      rationale: 'Un compromiso compartido requiere consentimiento real.',
+    },
+    {
+      label: 'Elegir otro lugar según lo que el grupo quiere ofrecer a los asistentes.',
+      rationale: 'La decisión refleja los valores compartidos del taller.',
+    },
+    {
+      label: 'Elegir una pieza que Clara quiera aprender y comprometerse a practicarla.',
+      rationale: 'El deseo propio da sentido al compromiso de aprender.',
+    },
+    {
+      label: 'Poner en palabras qué valora Andrés del viaje y de estudiar antes de elegir.',
+      rationale: 'La elección requiere reconocer valores que compiten.',
+    },
+    {
+      label: 'Preguntarse qué empleo desea buscar Sofía y por qué antes de postularse.',
+      rationale: 'La decisión laboral puede expresar una prioridad elegida.',
+    },
+    {
+      label: 'Conversar con quienes la acompañan sobre qué vínculos desea cuidar al mudarse.',
+      rationale: 'La transición permite elegir compromisos sin exigir cercanía forzada.',
+    },
   ],
 }

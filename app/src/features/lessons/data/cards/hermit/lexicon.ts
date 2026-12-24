@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué experiencia puede orientar el siguiente paso?',
   cautions: ['retirarse no resuelve por sí solo una conversación', 'buscar calma no requiere aislarse de toda ayuda'],
   singleAnswers: [
-    'Buscaría un momento de reflexión y después pediría orientación concreta.',
-    'Tomaría distancia para distinguir lo que necesita de lo que espera la otra persona.',
-    'Revisaría en silencio qué experiencia previa orienta su decisión.',
-    'Trabajaría a solas un borrador y luego compartiría lo aprendido.',
-    'Pediría tiempo para reflexionar y volvería a la conversación.',
-    'Estudiaría la meta con paciencia antes de decidir cómo avanzar.',
-    'Integraría el aprendizaje de la etapa antes de iniciar otra.',
-    'Tomaría distancia para evaluar la oferta a la luz de su experiencia.',
-    'Buscaría una perspectiva confiable en vez de alimentar una sospecha.',
-    'Reflexionaría sobre su parte del compromiso y luego la comunicaría.',
-    'Se apartaría del ruido para identificar qué necesita revisar.',
-    'Practicaría en privado y buscaría mentoría cuando surja una duda.',
-    'Escucharía su criterio con calma antes de elegir una prioridad.',
-    'Se daría espacio y también aceptaría apoyo durante la recuperación.',
-    'Tomaría el tiempo necesario para comprender qué transición desea.',
+    {
+      label: 'Observar a solas el patio y revisar qué aprendió antes de elegir las plantas.',
+      rationale: 'La reflexión deliberada ayuda a iluminar el siguiente paso.',
+    },
+    {
+      label: 'Tomarse tiempo por separado para reconocer qué necesita cada uno del vínculo.',
+      rationale: 'La distancia reflexiva ayuda a distinguir necesidades propias.',
+    },
+    {
+      label: 'Revisar qué experiencias de coordinación puede aportar Marta antes de aceptar.',
+      rationale: 'La experiencia interior ofrece orientación para evaluar la responsabilidad.',
+    },
+    {
+      label: 'Retirarse un rato con el boceto para reconocer qué parte necesita trabajar.',
+      rationale: 'El trabajo solitario puede aclarar el bloqueo creativo.',
+    },
+    {
+      label: 'Pedir un momento para pensar qué entendió cada persona y volver al diálogo.',
+      rationale: 'La pausa reflexiva ayuda a revisar la propia interpretación.',
+    },
+    {
+      label: 'Revisar el registro de entrenamientos para identificar qué le ha enseñado el camino.',
+      rationale: 'La experiencia acumulada orienta la práctica futura.',
+    },
+    {
+      label: 'Integrar a solas lo aprendido en la oficina antes de buscar otra etapa.',
+      rationale: 'La reflexión sobre la experiencia permite conservar su enseñanza.',
+    },
+    {
+      label: 'Tomarse tiempo para evaluar la invitación a la luz de trabajos anteriores.',
+      rationale: 'La orientación nace de revisar la propia experiencia.',
+    },
+    {
+      label: 'Revisar qué experiencias hacen que Pablo lea el mensaje como enojo.',
+      rationale: 'La mirada interior examina la interpretación antes de atribuirla a otra persona.',
+    },
+    {
+      label: 'Pensar qué parte del reparto puede asumir cada uno y luego comunicarlo.',
+      rationale: 'La claridad personal ayuda a expresar límites propios.',
+    },
+    {
+      label: 'Apartarse del ruido de la discusión y revisar qué necesita el taller.',
+      rationale: 'La reflexión permite distinguir el problema del ruido del grupo.',
+    },
+    {
+      label: 'Practicar a solas un pasaje y consultar a la profesora sobre una duda concreta.',
+      rationale: 'La práctica reflexiva se complementa con una guía cuando hace falta.',
+    },
+    {
+      label: 'Revisar qué busca Andrés en el viaje antes de comparar sus prioridades.',
+      rationale: 'La reflexión distingue el deseo de lo que realmente necesita.',
+    },
+    {
+      label: 'Tomarse un momento a solas para revisar qué aprendió Sofía de la entrevista.',
+      rationale: 'La experiencia ilumina preguntas para la siguiente búsqueda.',
+    },
+    {
+      label: 'Darse tiempo para reconocer qué necesita Valeria en la ciudad nueva.',
+      rationale: 'La orientación interior ayuda a elegir qué explorar primero.',
+    },
   ],
 }

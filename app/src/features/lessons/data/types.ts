@@ -66,6 +66,10 @@ export type ExerciseCard = {
   cardId: string
 }
 
+export type ExerciseFormat = 'direct' | 'consultation' | 'decision' | 'reader'
+
+export type SingleAnswer = { label: string; rationale: string }
+
 export type CardExercise = {
   id: string
   scenarioId: string
@@ -77,6 +81,7 @@ export type CardExercise = {
   linkedPositions: number[]
   prompt: string
   context: string
+  format?: ExerciseFormat
   question: string
   choices: LessonChoice[]
   explanation: string
@@ -92,5 +97,5 @@ export type CardExerciseLexicon = {
   tension: string
   reflection: string
   cautions: readonly [string, string]
-  singleAnswers: readonly string[]
+  singleAnswers: readonly SingleAnswer[]
 }

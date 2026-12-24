@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué aprendizaje pide una respuesta nueva?',
   cautions: ['la revisión no es una condena', 'renovarse no exige cambiar antes de estar preparado'],
   singleAnswers: [
-    'Revisaría la experiencia y respondería con un paso consciente.',
-    'Conversaría sobre qué aprendizaje invita a renovar el vínculo.',
-    'Evaluaría con honestidad qué responsabilidades debe asumir ahora.',
-    'Retomaría una idea con una visión renovada del proceso.',
-    'Reconocería su parte en el conflicto sin reducirse a la culpa.',
-    'Revisaría el progreso y respondería a lo que todavía requiere atención.',
-    'Integraría lo aprendido antes de responder al llamado de otra etapa.',
-    'Evaluaría con atención qué cambio real implica aceptar la propuesta.',
-    'Revisaría la interpretación a la luz de la información nueva.',
-    'Preguntaría si el acuerdo anterior necesita renovarse con honestidad.',
-    'Reconocería que el plan requiere una decisión distinta para continuar.',
-    'Evaluaría su práctica y elegiría qué habilidad desarrollar a continuación.',
-    'Escucharía qué compromiso personal vuelve significativa la decisión.',
-    'Trataría la recuperación como un proceso de revisión sin juicio.',
-    'Respondería a la transición cuando comprenda qué aprendizaje deja.',
+    {
+      label: 'Revisar lo aprendido con el patio y responder a la necesidad de cambiar el diseño.',
+      rationale: 'Una revisión consciente permite tomar una decisión renovada.',
+    },
+    {
+      label: 'Preguntar qué aprendieron Diego y Ana de su rutina y si desean renovarla.',
+      rationale: 'Evaluar el vínculo permite responder a un cambio necesario.',
+    },
+    {
+      label: 'Revisar experiencias previas de Marta y decidir si está lista para asumir el papel.',
+      rationale: 'La revisión del recorrido prepara una respuesta consciente.',
+    },
+    {
+      label: 'Releer el boceto y decidir qué parte merece una segunda oportunidad.',
+      rationale: 'La evaluación puede revelar una idea que merece retomarse.',
+    },
+    {
+      label: 'Reconocer la propia parte en la discusión y responder con una propuesta de cambio.',
+      rationale: 'Asumir lo aprendido permite responder sin quedarse en la culpa.',
+    },
+    {
+      label: 'Revisar el entrenamiento de Elena y decidir qué necesita cambiar para seguir.',
+      rationale: 'La revisión del progreso orienta una respuesta nueva.',
+    },
+    {
+      label: 'Mirar el recorrido de Raúl y decidir qué aprendizaje quiere llevar a otro empleo.',
+      rationale: 'Evaluar la etapa permite responder al siguiente llamado.',
+    },
+    {
+      label: 'Revisar qué cambiaría en la vida de Nora si acepta y responder desde esa evaluación.',
+      rationale: 'Una decisión consciente considera el cambio que exige la oferta.',
+    },
+    {
+      label: 'Revisar la primera interpretación de Pablo cuando conozca la respuesta de su amiga.',
+      rationale: 'Reconsiderar el juicio permite responder a información nueva.',
+    },
+    {
+      label: 'Reconocer cómo cada compañero sostuvo el reparto y acordar qué debe cambiar.',
+      rationale: 'La revisión compartida permite renovar un compromiso.',
+    },
+    {
+      label: 'Evaluar qué aprendió el grupo del problema del local antes de relanzar el taller.',
+      rationale: 'La experiencia revisada orienta una respuesta distinta.',
+    },
+    {
+      label: 'Escuchar una grabación de Clara y decidir qué habilidad trabajar después.',
+      rationale: 'Evaluar la práctica señala un siguiente paso consciente.',
+    },
+    {
+      label: 'Revisar por qué Andrés empezó a ahorrar y decidir si esa meta sigue vigente.',
+      rationale: 'La revisión de prioridades permite responder a una intención renovada.',
+    },
+    {
+      label: 'Revisar con Sofía lo aprendido en la entrevista y decidir cómo responder al rechazo.',
+      rationale: 'La evaluación consciente abre una respuesta distinta sin juzgarla.',
+    },
+    {
+      label: 'Preguntar qué aprendizaje de su etapa anterior quiere convertir Valeria en una decisión nueva.',
+      rationale: 'La transición invita a responder con lo aprendido.',
+    },
   ],
 }

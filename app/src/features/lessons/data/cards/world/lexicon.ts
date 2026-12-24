@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué aprendizaje puede llevarse al siguiente ciclo?',
   cautions: ['un logro no elimina todo trabajo futuro', 'cerrar bien no significa aferrarse a lo que ya terminó'],
   singleAnswers: [
-    'Integraría lo aprendido y cerraría el proyecto con una visión amplia.',
-    'Reconocería lo que el vínculo ha completado y qué puede continuar.',
-    'Reuniría los aprendizajes antes de asumir la siguiente responsabilidad.',
-    'Concluiría una etapa creativa y compartiría lo que llegó a realizar.',
-    'Buscaría cerrar el desacuerdo con una comprensión más completa.',
-    'Celebraría lo alcanzado y diseñaría una meta para el siguiente ciclo.',
-    'Reconocería el ciclo completo y abriría espacio para el siguiente.',
-    'Evaluaría la propuesta dentro del recorrido que ya ha completado.',
-    'Integraría las señales observadas antes de cerrar una interpretación.',
-    'Concluiría el compromiso de forma clara y equitativa.',
-    'Tomaría el logro del plan como cierre y punto de partida.',
-    'Integraría las habilidades practicadas y compartiría su experiencia.',
-    'Consideraría el conjunto de sus valores antes de completar la decisión.',
-    'Reconocería el avance sin exigir que ya no quede nada por cuidar.',
-    'Cerraría el ciclo con gratitud y disponibilidad para aprender otra vez.',
+    {
+      label: 'Reunir lo aprendido sobre luz, tierra y riego en un diseño completo del huerto.',
+      rationale: 'La integración conecta las partes en una visión de conjunto.',
+    },
+    {
+      label: 'Reconocer qué funciona ya en la relación y cómo encaja la nueva rutina.',
+      rationale: 'La visión amplia integra cambios dentro de un vínculo construido.',
+    },
+    {
+      label: 'Reunir las experiencias de Marta y las tareas ofrecidas para valorar el papel completo.',
+      rationale: 'La integración muestra cómo encaja la responsabilidad en su recorrido.',
+    },
+    {
+      label: 'Terminar la composición reuniendo las partes que Iván ya desarrolló.',
+      rationale: 'Completar la obra integra sus elementos en un conjunto.',
+    },
+    {
+      label: 'Recapitular el acuerdo familiar completo y confirmar cómo encajan las visitas.',
+      rationale: 'La integración permite cerrar el malentendido con una visión compartida.',
+    },
+    {
+      label: 'Revisar el entrenamiento completo de Elena y reconocer la meta alcanzada por etapas.',
+      rationale: 'La plenitud integra avances parciales en un recorrido.',
+    },
+    {
+      label: 'Reunir las entregas de Raúl y cerrar el contrato reconociendo el trabajo completo.',
+      rationale: 'El cierre integra lo realizado antes del siguiente ciclo.',
+    },
+    {
+      label: 'Valorar cómo encaja la colaboración de Nora en el conjunto de sus compromisos.',
+      rationale: 'La visión de conjunto sitúa la oferta dentro de su vida.',
+    },
+    {
+      label: 'Integrar lo que ambos dijeron y cerrar la confusión sin borrar la historia de amistad.',
+      rationale: 'La comprensión completa reúne señales antes aisladas.',
+    },
+    {
+      label: 'Revisar el trabajo total de ambos y completar un reparto que incluya todas las tareas.',
+      rationale: 'El conjunto permite reconocer aportes que antes quedaban invisibles.',
+    },
+    {
+      label: 'Reunir recursos y tareas del taller en un plan completo para el nuevo local.',
+      rationale: 'La integración conecta las piezas de una solución viable.',
+    },
+    {
+      label: 'Tocar el pasaje completo para integrar el cambio de notas ya practicado.',
+      rationale: 'La habilidad se consolida al reunir movimientos antes separados.',
+    },
+    {
+      label: 'Mirar el presupuesto completo de Andrés y cerrar una decisión que contemple ambas metas.',
+      rationale: 'La visión global integra prioridades antes de completar la elección.',
+    },
+    {
+      label: 'Reconocer el recorrido laboral de Sofía más allá de una solicitud y reunir lo aprendido.',
+      rationale: 'Una candidatura es solo una parte de un recorrido mayor.',
+    },
+    {
+      label: 'Reunir vivienda, trabajo y apoyos en una rutina que Valeria pueda considerar completa.',
+      rationale: 'La nueva etapa integra distintas partes de la vida cotidiana.',
+    },
   ],
 }

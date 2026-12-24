@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué norma merece conservarse y cuál revisar?',
   cautions: ['la costumbre no es automáticamente justa', 'seguir una guía no elimina el juicio personal'],
   singleAnswers: [
-    'Buscaría orientación en alguien con experiencia y contrastaría sus consejos.',
-    'Conversaría sobre qué valores compartidos dan forma al vínculo.',
-    'Consultaría las normas del grupo antes de aceptar la responsabilidad.',
-    'Aprendería una técnica probada y luego la adaptaría a la idea.',
-    'Recurriría a un acuerdo común sin asumir que todos lo viven igual.',
-    'Seguiría una práctica constante que pueda sostener junto a otras personas.',
-    'Reconocería qué tradición termina con esta etapa y qué aprendizaje queda.',
-    'Preguntaría qué expectativas y acuerdos incluye la propuesta.',
-    'Buscaría una perspectiva confiable para comprender mejor los hechos.',
-    'Definiría un compromiso compartido a partir de valores conversados.',
-    'Revisaría qué regla heredada ya no responde al problema actual.',
-    'Aprendería con una guía y pondría en práctica lo recibido.',
-    'Elegiría según sus valores, no solo para cumplir con la expectativa del grupo.',
-    'Aceptaría apoyo comunitario sin delegar su propio cuidado.',
-    'Usaría un acuerdo como punto de partida para una etapa distinta.',
+    {
+      label: 'Consultar una guía de cultivo local y comparar sus recomendaciones con el patio.',
+      rationale: 'La experiencia compartida ofrece un método para empezar.',
+    },
+    {
+      label: 'Conversar sobre los acuerdos que otras parejas usan y elegir cuáles comparten.',
+      rationale: 'Las prácticas compartidas pueden orientar un acuerdo propio.',
+    },
+    {
+      label: 'Pedir consejo a quien coordinaba antes y revisar las normas del equipo.',
+      rationale: 'La orientación de alguien experimentado aclara el papel.',
+    },
+    {
+      label: 'Aprender una técnica de ilustración de un docente y adaptarla al boceto.',
+      rationale: 'Una técnica transmitida aporta una base para practicar.',
+    },
+    {
+      label: 'Recurrir a la costumbre familiar de hablar por turnos y revisar si aún sirve.',
+      rationale: 'Una práctica compartida ofrece un marco para el diálogo.',
+    },
+    {
+      label: 'Consultar un plan de entrenamiento elaborado por alguien con experiencia.',
+      rationale: 'Una guía probada orienta la práctica sostenida.',
+    },
+    {
+      label: 'Identificar qué métodos aprendidos en la oficina puede transmitir a otros.',
+      rationale: 'El conocimiento recibido puede continuar después del cierre.',
+    },
+    {
+      label: 'Preguntar qué normas y expectativas sigue el equipo de la tienda.',
+      rationale: 'La invitación incluye entrar en una práctica compartida.',
+    },
+    {
+      label: 'Pedir consejo a alguien confiable sin atribuir intenciones a la amiga.',
+      rationale: 'La orientación ajena puede ayudar a interpretar con prudencia.',
+    },
+    {
+      label: 'Recuperar las reglas de colaboración que ambos habían aceptado y revisarlas.',
+      rationale: 'El compromiso compartido necesita acuerdos conocidos.',
+    },
+    {
+      label: 'Consultar cómo resolvieron otros grupos un cambio de local para el taller.',
+      rationale: 'La experiencia de otros ofrece una práctica adaptable.',
+    },
+    {
+      label: 'Pedir a la profesora una técnica para cambiar de notas y practicarla.',
+      rationale: 'La enseñanza guiada ayuda a desarrollar la habilidad.',
+    },
+    {
+      label: 'Revisar qué aprendió Andrés de su familia sobre ahorrar y decidir si lo comparte.',
+      rationale: 'Los valores transmitidos se pueden examinar antes de elegir.',
+    },
+    {
+      label: 'Buscar orientación de alguien que haya pasado por un rechazo laboral.',
+      rationale: 'El apoyo de una comunidad ofrece experiencia sin decidir por Sofía.',
+    },
+    {
+      label: 'Preguntar a residentes qué rutinas y costumbres facilitan instalarse.',
+      rationale: 'El conocimiento local ayuda a participar en la nueva comunidad.',
+    },
   ],
 }

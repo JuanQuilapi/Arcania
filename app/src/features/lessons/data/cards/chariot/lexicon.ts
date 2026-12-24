@@ -1,7 +1,7 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
-  contrasts: ['strength', 'hanged-man'],
+  contrasts: ['hermit', 'temperance'],
   companions: ['strength', 'hermit', 'magician', 'fool', 'emperor', 'temperance', 'tower', 'sun', 'world'],
   facets: [
     'sostener una dirección elegida',
@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué necesita coordinar para seguir avanzando?',
   cautions: ['el control no garantiza la victoria', 'avanzar con firmeza no exige ignorar límites'],
   singleAnswers: [
-    'Definiría un rumbo y revisaría qué obstáculo requiere atención primero.',
-    'Coordinaría expectativas distintas antes de avanzar como pareja o equipo.',
-    'Organizaría la responsabilidad en pasos con una dirección clara.',
-    'Mantendría el proyecto en movimiento y ajustaría la técnica al proceso.',
-    'Sostendría el diálogo sin intentar controlar la reacción ajena.',
-    'Dividiría la meta en avances verificables y mantendría la constancia.',
-    'Conduciría el cierre con decisión sin quedarse atrapado en lo anterior.',
-    'Aclararía hacia dónde conduce la propuesta y qué requiere de ella.',
-    'Separaría los hechos de la urgencia por obtener una respuesta.',
-    'Coordinaría esfuerzos y límites antes de pedir un compromiso mayor.',
-    'Cambiaría de ruta cuando el plan ya no permite avanzar.',
-    'Practicaría con disciplina y atendería las señales de cansancio.',
-    'Elegiría una dirección y evitaría perseguir objetivos incompatibles.',
-    'Avanzaría gradualmente sin tratar la recuperación como una carrera.',
-    'Prepararía los pasos siguientes sin asumir que controla las circunstancias.',
+    {
+      label: 'Elegir un objetivo para el huerto y coordinar el riego con la luz del patio.',
+      rationale: 'La dirección organiza recursos distintos hacia una meta concreta.',
+    },
+    {
+      label: 'Coordinar los días compartidos y separados para que el acuerdo funcione.',
+      rationale: 'La voluntad se expresa al conducir necesidades distintas sin anularlas.',
+    },
+    {
+      label: 'Definir qué quiere lograr Marta al coordinar y qué recursos necesita movilizar.',
+      rationale: 'Una meta clara permite orientar esfuerzos frente a una responsabilidad nueva.',
+    },
+    {
+      label: 'Elegir qué parte del dibujo terminar primero y ajustar la técnica para avanzar.',
+      rationale: 'La dirección sostiene el avance cuando la técnica necesita ajustes.',
+    },
+    {
+      label: 'Mantener el propósito de aclarar las visitas y coordinar las distintas propuestas.',
+      rationale: 'Conducir el diálogo permite avanzar sin controlar a cada familiar.',
+    },
+    {
+      label: 'Dividir la caminata en metas semanales y ajustar el entrenamiento ante obstáculos.',
+      rationale: 'La disciplina orienta el esfuerzo hacia una meta elegida.',
+    },
+    {
+      label: 'Decidir qué entrega debe cerrar Raúl y conducir los pasos pendientes.',
+      rationale: 'La dirección permite completar la etapa sin quedar inmóvil.',
+    },
+    {
+      label: 'Preguntar qué rumbo ofrece la colaboración y qué esfuerzo exigiría a Nora.',
+      rationale: 'La propuesta se valora según la dirección que la persona quiere seguir.',
+    },
+    {
+      label: 'Elegir aclarar el mensaje mediante una conversación y sostener ese propósito.',
+      rationale: 'La voluntad puede orientar la respuesta sin controlar a la amiga.',
+    },
+    {
+      label: 'Acordar una meta común y coordinar los esfuerzos de ambos compañeros.',
+      rationale: 'Conducir fuerzas distintas ayuda a recuperar el rumbo compartido.',
+    },
+    {
+      label: 'Elegir un nuevo local y reorganizar los pasos para mantener el taller en marcha.',
+      rationale: 'Ajustar la ruta permite conservar el objetivo ante un obstáculo.',
+    },
+    {
+      label: 'Dividir el cambio de notas en tramos y avanzar cuando cada tramo sea estable.',
+      rationale: 'La disciplina dirige la práctica hacia una habilidad precisa.',
+    },
+    {
+      label: 'Elegir una prioridad para el próximo mes y orientar el dinero hacia ella.',
+      rationale: 'Una dirección elegida evita perseguir metas incompatibles a la vez.',
+    },
+    {
+      label: 'Elegir una meta concreta para la próxima solicitud y ajustar la estrategia según lo aprendido.',
+      rationale: 'La determinación se traduce en orientar el siguiente intento sin controlar la contratación.',
+    },
+    {
+      label: 'Elegir qué resolver primero en la mudanza y ajustar la ruta al llegar.',
+      rationale: 'Una dirección práctica guía los pasos aunque cambien las condiciones.',
+    },
   ],
 }

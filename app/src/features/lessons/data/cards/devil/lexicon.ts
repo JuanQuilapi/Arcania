@@ -17,20 +17,65 @@ export const lexicon: CardExerciseLexicon = {
   reflection: '¿qué vínculo de poder conviene examinar con cuidado?',
   cautions: ['la carta no condena ni etiqueta a una persona', 'identificar una limitación no prueba que exista abuso'],
   singleAnswers: [
-    'Reconocería qué deseo impulsa la decisión y qué costo podría traer.',
-    'Examinaría si una dependencia limita la libertad de alguna persona.',
-    'Preguntaría qué obligación mantiene una dinámica que ya no es justa.',
-    'Notaría qué hábito de trabajo consume la energía creativa.',
-    'Identificaría qué reacción mantiene el desacuerdo y qué margen de elección queda.',
-    'Revisaría qué apego vuelve difícil sostener la meta con libertad.',
-    'Soltaría el compromiso agotado que ya no quiere sostener por inercia.',
-    'Leería las condiciones con cuidado para ver qué dependencia implican.',
-    'Distinguiría el temor de una restricción comprobable antes de actuar.',
-    'Revisaría si el compromiso se elige libremente o por presión.',
-    'Nombraría el hábito que ata el plan a una forma de trabajo agotada.',
-    'Observaría qué deseo distrae del aprendizaje que quiere realizar.',
-    'Detectaría qué prioridad responde a presión en vez de convicción.',
-    'Reconocería el impulso de exigirse y pondría un límite al ritmo.',
-    'Preguntaría qué apego podría dificultar atravesar el cambio.',
+    {
+      label: 'Revisar si Lucía está invirtiendo en el huerto por presión de mostrar resultados.',
+      rationale: 'La presión por demostrar éxito puede limitar una decisión libre.',
+    },
+    {
+      label: 'Preguntar si la rutina de pareja nace del deseo propio o del miedo a perder al otro.',
+      rationale: 'El apego puede convertir un acuerdo elegido en una obligación.',
+    },
+    {
+      label: 'Examinar si Marta acepta por miedo a decepcionar y qué costo tendría.',
+      rationale: 'La presión por agradar puede restringir su libertad.',
+    },
+    {
+      label: 'Notar si Iván insiste en el dibujo por obligación de terminarlo y no por interés.',
+      rationale: 'Una exigencia interior puede mantener un hábito que agota.',
+    },
+    {
+      label: 'Identificar si el miedo a quedar mal mantiene la discusión por las visitas.',
+      rationale: 'La necesidad de aprobación puede sostener una dinámica incómoda.',
+    },
+    {
+      label: 'Revisar si Elena entrena por presión de compararse con otras personas.',
+      rationale: 'La comparación puede convertir una meta propia en una obligación.',
+    },
+    {
+      label: 'Preguntar si Raúl sigue atado a la oficina por miedo a perder reconocimiento.',
+      rationale: 'El apego a un papel anterior puede dificultar el cierre.',
+    },
+    {
+      label: 'Examinar si la oferta exige disponibilidad que Nora no desea ceder.',
+      rationale: 'Una condición de dependencia merece ser reconocida antes de aceptar.',
+    },
+    {
+      label: 'Notar si Pablo busca una certeza inmediata para calmar el miedo a perder la amistad.',
+      rationale: 'La necesidad de control puede alimentar la sospecha.',
+    },
+    {
+      label: 'Preguntar qué presión impide a los compañeros poner límites al reparto.',
+      rationale: 'Una obligación no elegida puede sostener una carga desigual.',
+    },
+    {
+      label: 'Revisar si el grupo insiste en el taller por miedo a perder prestigio.',
+      rationale: 'El apego al reconocimiento puede pesar más que el propósito.',
+    },
+    {
+      label: 'Notar si Clara se castiga por equivocarse y termina evitando practicar.',
+      rationale: 'La autoexigencia puede atar el aprendizaje a un hábito perjudicial.',
+    },
+    {
+      label: 'Preguntar si Andrés desea viajar o siente presión por seguir a otros.',
+      rationale: 'Distinguir deseo y presión ayuda a recuperar libertad de elección.',
+    },
+    {
+      label: 'Revisar si el rechazo hace que Sofía se sienta obligada a aceptar cualquier puesto.',
+      rationale: 'El miedo puede estrechar opciones que todavía están abiertas.',
+    },
+    {
+      label: 'Examinar si Valeria cree que debe demostrar adaptación inmediata para recibir aprobación.',
+      rationale: 'La presión por encajar puede dificultar una transición libre.',
+    },
   ],
 }

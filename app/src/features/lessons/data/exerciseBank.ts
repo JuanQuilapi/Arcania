@@ -1,6 +1,6 @@
 import { singleScenes, temporalScenes, celticScenes } from './exerciseScenes'
 import { cardsById, lexiconsById } from './cards/cardRegistry'
-import type { CardExercise, Lesson, LessonDifficulty, TemporalPosition } from './types'
+import type { CardExercise, ExerciseFormat, Lesson, LessonDifficulty, TemporalPosition } from './types'
 
 const temporalPositions: TemporalPosition[] = ['past', 'present', 'possible-future']
 const positionNames: Record<TemporalPosition, string> = {
@@ -91,60 +91,54 @@ function compose(input: ExerciseInput, answers: Answer[]): CardExercise {
   }
 }
 
-function questionFor(index: number, name: string): string {
-  return [
-    `¿Qué respuesta refleja mejor la orientación de «${name}»?`,
-    `¿Qué consejo darías en la consulta con «${name}»?`,
-    `¿Qué paso concreto sugiere «${name}» antes de aceptar?`,
-    `¿Qué orientación explicarías como tarotista con «${name}»?`,
-    `¿Cómo leerías el desacuerdo desde «${name}»?`,
-    `¿Qué consejo darías para sostener la meta con «${name}»?`,
-    `¿Qué acción sugiere «${name}» al cerrar esta etapa?`,
-    `¿Cómo explicarías la propuesta a la luz de «${name}»?`,
-    `¿Qué señala «${name}» antes de interpretar el mensaje?`,
-    `¿Qué consejo darías para revisar el compromiso con «${name}»?`,
-    `¿Qué cambio concreto propone «${name}» para el taller?`,
-    `¿Cómo explicarías el aprendizaje desde «${name}»?`,
-    `¿Qué criterio destaca «${name}» para elegir?`,
-    '¿Qué consejo darías para afrontar la decepción?',
-    `¿Qué orientación explicarías ante la mudanza con «${name}»?`,
-  ][index]!
-}
+// Four teaching formats are deliberately distributed 4/4/4/3 in each basic bank.
+const singleFormats: readonly ExerciseFormat[] = [
+  'direct', 'consultation', 'decision', 'reader', 'direct',
+  'consultation', 'decision', 'reader', 'direct', 'consultation',
+  'decision', 'reader', 'direct', 'consultation', 'decision',
+]
+
+const singleQuestions = [
+  '¿Qué orientación ofrece la carta para empezar el huerto?',
+  '¿Qué consejo darías a la pareja sobre su nueva rutina?',
+  '¿Qué paso podría dar Marta antes de aceptar?',
+  '¿Qué mensaje transmitirías a Iván sobre su dibujo?',
+  '¿Qué lectura propone la carta para el desacuerdo?',
+  '¿Qué consejo darías a Elena para sostener la preparación?',
+  '¿Qué acción podría tomar Raúl al terminar el contrato?',
+  '¿Qué mensaje transmitirías a Nora sobre la invitación?',
+  '¿Qué orientación ofrece la carta ante el mensaje?',
+  '¿Qué consejo darías a los dos compañeros?',
+  '¿Qué paso podría dar el grupo al perder el local?',
+  '¿Qué mensaje transmitirías a Clara sobre su práctica?',
+  '¿Qué criterio propone la carta para la decisión?',
+  '¿Qué consejo darías a Sofía después del rechazo?',
+  '¿Qué paso podría dar Valeria antes de la mudanza?',
+]
+
+// Rotate the contrasting archetypes across scenes rather than repeating one pair.
+// The first pair is the card's curated contrast; companions broaden later comparisons.
+const contrastOffsets = [0, 2, 4, 6, 8, 1, 3, 5, 7, 2, 4, 6, 0, 0, 3]
 
 export function getSingleCardExercises(cardId: string): CardExercise[] {
   const own = lexicon(cardId)
-  const name = cardName(cardId)
+  const pool = [...new Set([...own.contrasts, ...own.companions])].filter((id) => id !== cardId)
   return singleScenes.map((scene, index) => {
-    const alternativeIds = cardId === 'chariot' && index === 13
-      ? ['hermit', 'temperance'] : [...own.contrasts]
-    const isChariotRecovery = cardId === 'chariot' && index === 13
-    const context = `${scene} En la lectura aparece ${name}.`
-    const question = isChariotRecovery ? '¿Cómo puede Sofía recuperar su rumbo?' : questionFor(index, name)
-    const correct = isChariotRecovery
-      ? 'Elegiría una meta concreta para la próxima solicitud y ajustaría su estrategia según lo aprendido.'
-      : own.singleAnswers[index]!
-    const correctRationale = isChariotRecovery
-      ? 'El Carro destaca la dirección elegida: Sofía puede orientar su siguiente intento sin controlar la contratación.'
-      : `${name} destaca ${own.facets[index % 6]}; ${own.tension}.`
-    const alternatives = alternativeIds.map((id, alternativeIndex) => {
-      const other = lexicon(id)
-      const label = isChariotRecovery
-        ? ['Tomaría tiempo para revisar a solas qué aprendió del rechazo.', 'Ajustaría el ritmo de búsqueda para equilibrar descanso y esfuerzo.'][alternativeIndex]!
-        : other.singleAnswers[index]!
-      const contrast = isChariotRecovery
-        ? ['El Ermitaño pone el acento en la reflexión y la orientación interior.', 'La Templanza busca equilibrio mediante ajustes graduales.'][alternativeIndex]!
-        : `${cardName(id)} destaca ${other.facets[index % 6]}.`
+    const answer = own.singleAnswers[index]!
+    const offset = contrastOffsets[index]! % pool.length
+    const alternatives = [pool[offset]!, pool[(offset + 1) % pool.length]!].map((id) => {
+      const other = lexicon(id).singleAnswers[index]!
       return {
-        label,
-        rationale: isChariotRecovery
-          ? `${contrast} Aquí el foco es elegir la dirección de la próxima solicitud, no ${alternativeIndex === 0 ? 'hacer una pausa para reflexionar' : 'regular el ritmo de búsqueda'}.`
-          : `${contrast} Esa no es la orientación principal aquí: ${name} destaca ${own.facets[index % 6]}.`,
+        label: other.label,
+        rationale: `«${cardName(id)}»: ${other.rationale} «${cardName(cardId)}»: ${answer.rationale}`,
       }
     })
     return compose({
       id: `${cardId}-single-${index + 1}`, scenarioId: `single-${index + 1}`, scopeId: `${cardId}-basic`, spread: 'single',
-      targetCardId: cardId, targetPosition: 1, cards: [{ position: 1, cardId }], linkedPositions: [], context, question,
-    }, [{ label: correct, rationale: correctRationale }, ...alternatives])
+      targetCardId: cardId, targetPosition: 1, cards: [{ position: 1, cardId }], linkedPositions: [],
+      context: `${scene} En la lectura aparece ${cardName(cardId)}.`,
+      question: singleQuestions[index]!, format: singleFormats[index]!,
+    }, [answer, ...alternatives])
   })
 }
 

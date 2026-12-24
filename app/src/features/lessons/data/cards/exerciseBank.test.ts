@@ -117,10 +117,32 @@ describe('Major Arcana exercise banks', () => {
     }
   })
 
+  it('uses authored situation-specific single answers and varies contrasting cards', () => {
+    for (const card of cards) {
+      const bank = getSingleCardExercises(card.id)
+      expect(bank.map((exercise) => exercise.format).sort()).toEqual([
+        ...Array(4).fill('direct'), ...Array(4).fill('consultation'),
+        ...Array(4).fill('decision'), ...Array(3).fill('reader'),
+      ].sort())
+      const contrasts = new Set<string>()
+      for (const [index, exercise] of bank.entries()) {
+        const own = lexiconsById[card.id]!.singleAnswers[index]!
+        expect(own).toEqual(expect.objectContaining({ label: expect.any(String), rationale: expect.any(String) }))
+        expect(exercise.choices.find((choice) => choice.correct)?.label).toBe(own.label)
+        expect(exercise.choices.find((choice) => choice.correct)?.rationale).toContain(own.rationale)
+        for (const choice of exercise.choices.filter((item) => !item.correct)) {
+          expect(choice.rationale).toMatch(/«.+»/)
+          contrasts.add(choice.rationale!.split('»')[0]!)
+        }
+      }
+      expect(contrasts.size).toBeGreaterThan(4)
+    }
+  })
+
   it('uses distinct Chariot, Hermit and Temperance responses to a rejected application', () => {
     const exercise = getSingleCardExercises('chariot')[13]!
     expect(exercise.context).toContain('Sofía')
-    expect(exercise.question).toMatch(/rumbo|estrategia|dirección/)
+    expect(exercise.question).toBe('¿Qué consejo darías a Sofía después del rechazo?')
     expect(exercise.choices.find((choice) => choice.correct)?.label).toMatch(/estrategia|meta/)
     expect(exercise.choices.filter((choice) => !choice.correct).map((choice) => choice.rationale).join(' ')).toMatch(/Ermitaño/)
     expect(exercise.choices.filter((choice) => !choice.correct).map((choice) => choice.rationale).join(' ')).toMatch(/Templanza/)
