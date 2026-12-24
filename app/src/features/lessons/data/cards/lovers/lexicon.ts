@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'elegir sin ceder a la presión ajena',
+    theme: 'la elección compartida',
+    resource: 'la coherencia con los valores',
+    risk: 'la presión para elegir',
+    past: 'una elección anterior expresó ciertos valores',
+    present: 'importa elegir de acuerdo con los valores propios',
+    future: 'un acuerdo libre podría fortalecer el vínculo',
+  },
   contrasts: ['hierophant', 'hermit'],
   companions: ['hierophant', 'empress', 'justice', 'devil', 'hermit', 'star', 'temperance', 'world', 'fool'],
   facets: [

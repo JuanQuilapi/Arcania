@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'concentrar los recursos en una acción concreta',
+    theme: 'la iniciativa',
+    resource: 'el uso de recursos propios',
+    risk: 'la dispersión de esfuerzos',
+    past: 'se pusieron en juego recursos disponibles',
+    present: 'una habilidad concreta puede ponerse en práctica',
+    future: 'una acción deliberada podría dar forma a la intención',
+  },
   contrasts: ['high-priestess', 'hanged-man'],
   companions: ['fool', 'high-priestess', 'empress', 'emperor', 'lovers', 'chariot', 'justice', 'devil', 'world'],
   facets: [

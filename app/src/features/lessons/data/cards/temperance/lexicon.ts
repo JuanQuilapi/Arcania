@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'ajustar necesidades distintas a un ritmo sostenible',
+    theme: 'la integración gradual',
+    resource: 'el equilibrio ajustable',
+    risk: 'el exceso de un extremo',
+    past: 'se combinaron recursos distintos con paciencia',
+    present: 'ajustar el ritmo ayuda a equilibrar las necesidades',
+    future: 'una combinación gradual podría resultar más sostenible',
+  },
   contrasts: ['chariot', 'tower'],
   companions: ['devil', 'chariot', 'strength', 'lovers', 'star', 'death', 'hermit', 'world', 'empress'],
   facets: [

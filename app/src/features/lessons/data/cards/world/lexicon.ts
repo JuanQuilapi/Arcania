@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'reconocer lo completado e integrar las partes pendientes',
+    theme: 'la integración del conjunto',
+    resource: 'el cierre de un ciclo',
+    risk: 'la dificultad para reconocer lo logrado',
+    past: 'varias experiencias se reunieron en un ciclo completo',
+    present: 'integrar las partes permite ver el recorrido entero',
+    future: 'completar lo pendiente podría abrir otro ciclo',
+  },
   contrasts: ['fool', 'hermit'],
   companions: ['fool', 'magician', 'death', 'judgement', 'sun', 'temperance', 'hermit', 'lovers', 'wheel-of-fortune'],
   facets: [

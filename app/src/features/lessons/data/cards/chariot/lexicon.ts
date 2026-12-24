@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'coordinar esfuerzos que tiran en distintas direcciones',
+    theme: 'la dirección elegida',
+    resource: 'la coordinación del esfuerzo',
+    risk: 'el exceso de control',
+    past: 'una meta anterior dio dirección al recorrido',
+    present: 'coordinar esfuerzos distintos permite avanzar',
+    future: 'una estrategia ajustada podría acercar a la meta',
+  },
   contrasts: ['hermit', 'temperance'],
   companions: ['strength', 'hermit', 'magician', 'fool', 'emperor', 'temperance', 'tower', 'sun', 'world'],
   facets: [

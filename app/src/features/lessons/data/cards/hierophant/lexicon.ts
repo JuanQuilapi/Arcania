@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'revisar qué enseñanza compartida sigue siendo útil',
+    theme: 'la enseñanza compartida',
+    resource: 'la orientación de la experiencia',
+    risk: 'las reglas asumidas sin revisar',
+    past: 'una enseñanza transmitida dio un marco al proceso',
+    present: 'la experiencia compartida ofrece una guía',
+    future: 'una práctica común podría sostener el aprendizaje',
+  },
   contrasts: ['fool', 'lovers'],
   companions: ['fool', 'lovers', 'emperor', 'justice', 'hermit', 'hanged-man', 'judgement', 'world', 'magician'],
   facets: [

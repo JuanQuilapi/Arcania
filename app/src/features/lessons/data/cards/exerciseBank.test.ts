@@ -188,15 +188,37 @@ describe('Major Arcana exercise banks', () => {
     }
   })
 
+  it('uses scene-specific questions and narrative readings across multi-card banks', () => {
+    for (const card of cards) {
+      for (const difficulty of ['intermediate', 'advanced'] as const) {
+        const bank = getLessonExerciseBank(card.id, difficulty)
+        expect(new Set(bank.map((exercise) => exercise.format))).toEqual(new Set(['direct', 'consultation', 'decision', 'reader']))
+        for (const exercise of bank) {
+          expect(exercise.question).not.toMatch(/tres momentos|relación temporal|estas posiciones|cartas vinculadas/i)
+          for (const choice of exercise.choices) {
+            expect(choice.label).not.toMatch(/pasado \(|presente \(|futuro posible \(/i)
+            expect(choice.rationale).toBeTruthy()
+            expect(choice.rationale!.length).toBeLessThan(450)
+            expect(choice.rationale).not.toBe(choice.label)
+            if (!choice.correct) {
+              const namedCards = exercise.cards.filter((item) => choice.rationale!.includes(cardNameFor(item.cardId)))
+              expect(namedCards.length).toBeGreaterThanOrEqual(2)
+            }
+          }
+        }
+      }
+    }
+  })
+
   it('assigns interpretations to the actual temporal and Celtic positions', () => {
     const temporal = getTemporalExercises('fool', 'past')[0]!
     const temporalAnswer = temporal.choices.find((choice) => choice.correct)!.label
-    expect(temporalAnswer).toContain('pasado (El Loco): abrirse a una experiencia nueva')
-    expect(temporalAnswer).toContain('presente (')
+    expect(temporalAnswer).toContain('hubo un comienzo sin garantías')
+    expect(temporalAnswer).toContain('una habilidad concreta puede ponerse en práctica')
 
     const celtic = getCelticExercises('justice', 2)[0]!
     const celticAnswer = celtic.choices.find((choice) => choice.correct)!.label
-    expect(celticAnswer).toContain('desafío (La Justicia): ponderar hechos y responsabilidades')
+    expect(celticAnswer).toContain('el reto es ponderar los hechos sin perder de vista el contexto')
     expect(celtic.linkedPositions).toEqual([1, 6])
   })
 

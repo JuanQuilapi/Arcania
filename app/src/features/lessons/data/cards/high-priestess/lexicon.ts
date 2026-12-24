@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'distinguir la intuición de lo que ya se sabe',
+    theme: 'la información aún oculta',
+    resource: 'la escucha interior',
+    risk: 'la confusión entre intuición y certeza',
+    past: 'quedaron señales sin interpretar',
+    present: 'conviene escuchar antes de concluir',
+    future: 'una observación paciente podría aclarar lo que falta',
+  },
   contrasts: ['magician', 'sun'],
   companions: ['fool', 'magician', 'empress', 'hermit', 'hanged-man', 'moon', 'star', 'sun', 'judgement'],
   facets: [

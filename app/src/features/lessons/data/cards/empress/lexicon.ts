@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'crear condiciones de cuidado sin agotarse',
+    theme: 'el cuidado',
+    resource: 'el crecimiento sostenido',
+    risk: 'el desgaste por falta de apoyo',
+    past: 'algo creció gracias al cuidado recibido',
+    present: 'hacen falta condiciones que nutran el proceso',
+    future: 'el apoyo adecuado podría favorecer el desarrollo',
+  },
   contrasts: ['emperor', 'hermit'],
   companions: ['high-priestess', 'emperor', 'lovers', 'strength', 'temperance', 'star', 'sun', 'world', 'fool'],
   facets: [

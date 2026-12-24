@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'revisar una base que ya no sostiene el plan',
+    theme: 'la ruptura de una base',
+    resource: 'la revisión de supuestos',
+    risk: 'la resistencia a lo descubierto',
+    past: 'un hecho reveló la fragilidad de un supuesto',
+    present: 'lo descubierto exige revisar la base del plan',
+    future: 'reorganizar lo que cambió podría dar una base distinta',
+  },
   contrasts: ['death', 'emperor'],
   companions: ['death', 'star', 'devil', 'emperor', 'judgement', 'wheel-of-fortune', 'temperance', 'sun', 'hermit'],
   facets: [

@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'distinguir los temores de los hechos comprobables',
+    theme: 'la incertidumbre',
+    resource: 'la atención a las emociones',
+    risk: 'la confusión entre temor y hechos',
+    past: 'una impresión incierta influyó en la experiencia',
+    present: 'las emociones merecen atención sin tomarse como pruebas',
+    future: 'aclarar lo desconocido podría reducir la confusión',
+  },
   contrasts: ['sun', 'justice'],
   companions: ['high-priestess', 'star', 'sun', 'devil', 'hermit', 'hanged-man', 'judgement', 'fool', 'strength'],
   facets: [

@@ -1,6 +1,7 @@
-import { singleScenes, temporalScenes, celticScenes } from './exerciseScenes'
+import { singleScenes } from './exerciseScenes'
+import { temporalScenes, celticScenes } from './spreadScenes'
 import { cardsById, lexiconsById } from './cards/cardRegistry'
-import type { CardExercise, ExerciseFormat, Lesson, LessonDifficulty, TemporalPosition } from './types'
+import type { CardExercise, CardReading, ExerciseFormat, Lesson, LessonDifficulty, TemporalPosition } from './types'
 
 const temporalPositions: TemporalPosition[] = ['past', 'present', 'possible-future']
 const positionNames: Record<TemporalPosition, string> = {
@@ -18,40 +19,6 @@ const celticLinkOptions: readonly (readonly (readonly [number, number])[])[] = [
   [[5, 6], [1, 7], [2, 8], [3, 10]], [[1, 6], [2, 7], [3, 8], [4, 9]],
 ]
 
-const temporalFocus: Record<TemporalPosition, readonly string[]> = {
-  past: [
-    'el aprendizaje de la conversación', 'la decisión que condicionó el proyecto', 'el hábito que sigue influyendo',
-    'el acuerdo que ayudó a la familia', 'la expectativa que ahora necesita revisión', 'los recursos de la iniciativa anterior',
-    'la experiencia que cambió los límites', 'lo aprovechable del intento anterior', 'el cierre que abrió otra posibilidad',
-    'la tensión que aún no se comprende',
-  ],
-  present: [
-    'el reparto actual de responsabilidades', 'las prioridades en conflicto', 'la relación entre descanso y meta',
-    'el malentendido que requiere aclaración', 'la información todavía incompleta', 'los límites de la colaboración',
-    'los motivos para cambiar de rumbo', 'los avances y obstáculos vigentes', 'la urgencia ante una decisión',
-    'los compromisos que guían la elección',
-  ],
-  'possible-future': [
-    'la apertura de una etapa incierta', 'la transición que se está preparando', 'la conversación que podría retomarse',
-    'el posible cambio de rutina', 'los pasos futuros hacia la meta', 'el cierre de un compromiso',
-    'las condiciones para colaborar', 'la integración de lo vivido', 'una posibilidad aún no confirmada',
-    'la conversación que podría abrir otra opción',
-  ],
-}
-
-const celticFocus: Record<number, readonly string[]> = {
-  1: ['el cambio de rumbo', 'la negociación estancada', 'las prioridades tras la mudanza', 'la decisión familiar'],
-  2: ['la resistencia al avance', 'la diferencia de criterios', 'la duda entre actuar y esperar', 'la tensión del diálogo'],
-  3: ['el origen de la inquietud', 'la necesidad detrás del proyecto', 'la causa del desacuerdo', 'el peso de la experiencia anterior'],
-  4: ['la etapa que aún influye', 'el precedente del método actual', 'el compromiso que cambió', 'el aprendizaje familiar'],
-  5: ['el propósito de la conversación', 'la meta de la negociación', 'el objetivo propio frente a decisiones ajenas', 'el cambio que la familia desea'],
-  6: ['el siguiente paso posible', 'el asunto que requerirá atención', 'lo que podría desarrollarse', 'la conversación pendiente'],
-  7: ['la postura ante la situación', 'la relación entre estrategia y valores', 'la actitud que puede ajustarse', 'la participación propia en el conflicto'],
-  8: ['las condiciones del entorno', 'los apoyos y las presiones', 'la respuesta del contexto', 'las circunstancias externas'],
-  9: ['la diferencia entre esperanza y temor', 'las expectativas no expresadas', 'el miedo a repetir un error', 'el deseo que influye en la lectura'],
-  10: ['el resultado condicionado por las acciones', 'la dirección del enfoque actual', 'el aprendizaje que puede integrarse', 'el desenlace todavía abierto'],
-}
-
 function cardName(cardId: string) {
   const found = cardsById[cardId]
   if (!found) throw new Error(`Unknown Major Arcana card: ${cardId}`)
@@ -62,9 +29,6 @@ function source(cardId: string) {
   if (!number) throw new Error(`Missing card number: ${cardId}`)
   const page = number.padStart(2, '0')
   return { title: `Significado de «${cardName(cardId)}» — Joan Bunning`, url: `https://www.learntarot.com/maj${page}.htm` }
-}
-function directedCardName(cardId: string) {
-  return ('a ' + cardName(cardId)).replace(/^a El /, 'al ').replace(/^a La /, 'a la ')
 }
 function lexicon(cardId: string) {
   const found = lexiconsById[cardId]
@@ -130,7 +94,7 @@ export function getSingleCardExercises(cardId: string): CardExercise[] {
       const other = lexicon(id).singleAnswers[index]!
       return {
         label: other.label,
-        rationale: `«${cardName(id)}»: ${other.rationale} «${cardName(cardId)}»: ${answer.rationale}`,
+        rationale: `Esta lectura se acerca a «${cardName(id)}». ${other.rationale}`,
       }
     })
     return compose({
@@ -145,68 +109,116 @@ export function getSingleCardExercises(cardId: string): CardExercise[] {
 function temporalCards(cardId: string, index: number, target: TemporalPosition): CardExercise['cards'] {
   const pool = lexicon(cardId).companions.filter((id) => id !== cardId)
   const offset = index + temporalPositions.indexOf(target) * 3
-  const others = pool.slice(offset % pool.length).concat(pool.slice(0, offset % pool.length)).slice(0, 2)
+  const first = offset % pool.length
+  const second = (first + 1 + Math.floor(index / pool.length)) % pool.length
+  const others = [pool[first]!, pool[second]!]
   const assigned = Object.fromEntries(temporalPositions.map((position) => [position, position === target ? cardId : others.shift()])) as Record<TemporalPosition, string>
   return temporalPositions.map((position) => ({ position, cardId: assigned[position] }))
 }
 
-type Meaning = { cardId: string; facet: string }
-type PositionedMeaning = { position: string; meaning: Meaning }
+type ReadingPosition = { position: string; cardId: string; role: number }
 
-function meaning(cardId: string, index: number): Meaning {
-  return { cardId, facet: lexicon(cardId).facets[index % 6]! }
+function reading(cardId: string): CardReading {
+  return lexicon(cardId).reading
 }
 
-function variants(original: PositionedMeaning[], targetIndex: number, contrastId: string, index: number): Answer[] {
+// A position changes the question asked of a card: an obstacle is not a prediction.
+function celticClause(role: number, cardId: string): string {
+  const { theme, resource, risk, past, future, challenge } = reading(cardId)
+  switch (role) {
+    case 1: return `La situación se centra en ${theme}`
+    case 2: return `El reto es ${challenge}`
+    case 3: return `La raíz remite a ${theme}`
+    case 4: return `Antes, ${past}`
+    case 5: return `Se busca ${resource}`
+    case 6: return `En el próximo paso, ${future}`
+    case 7: return `La postura prioriza ${resource}`
+    case 8: return `El entorno pone el foco en ${theme}`
+    case 9: return `Se desea ${resource}, pero preocupa ${risk}`
+    default: return `Como resultado posible, ${future}`
+  }
+}
+
+function temporalClause(role: number, cardId: string): string {
+  const meaning = reading(cardId)
+  if (role === 0) return `Lo vivido indica que ${meaning.past}`
+  if (role === 1) return `Hoy, ${meaning.present}`
+  return `Más adelante, ${meaning.future}`
+}
+
+function lowerFirst(sentence: string) {
+  return sentence.charAt(0).toLocaleLowerCase('es') + sentence.slice(1)
+}
+
+function narrativeAnswers(positions: ReadingPosition[], spread: 'temporal' | 'celtic', targetIndex: number, topic: string): Answer[] {
+  const otherIndices = positions.map((_, i) => i).filter((i) => i !== targetIndex)
+  const render = (role: number, id: string) => spread === 'temporal' ? temporalClause(role, id) : celticClause(role, id)
   return [0, 1, 2].map((mode) => {
-    const assigned = original.map((item) => ({ ...item }))
-    const firstOther = (targetIndex + 1) % 3
-    const secondOther = (targetIndex + 2) % 3
-    if (mode === 1) {
-      [assigned[firstOther]!.meaning, assigned[secondOther]!.meaning] =
-        [assigned[secondOther]!.meaning, assigned[firstOther]!.meaning]
+    const assigned = positions.map((item) => item.cardId)
+    const swap = mode === 1 ? otherIndices : mode === 2 ? [targetIndex, otherIndices[0]!] : []
+    if (swap.length) {
+      const [a, b] = swap as [number, number]
+      ;[assigned[a], assigned[b]] = [assigned[b]!, assigned[a]!]
     }
-    if (mode === 2) {
-      if (index % 2) assigned[targetIndex]!.meaning = meaning(contrastId, index + targetIndex)
-      else [assigned[targetIndex]!.meaning, assigned[firstOther]!.meaning] =
-        [assigned[firstOther]!.meaning, assigned[targetIndex]!.meaning]
+    const clauses = positions.map((item, i) => render(item.role, assigned[i]!))
+    const label = spread === 'temporal'
+      ? `En ${topic}, ${lowerFirst(clauses[0]!)}; ${lowerFirst(clauses[1]!)}. ${clauses[2]}.`
+      : `En ${topic}, ${lowerFirst(clauses[0]!)}. A la vez, ${lowerFirst(clauses[1]!)}. ${clauses[2]}.`
+    let rationale: string
+    if (mode === 0) {
+      if (spread === 'temporal') {
+        const focus = positions[targetIndex]!
+        const adjacent = targetIndex === 0 ? 1 : 0
+        const purpose = [
+          'El pasado aporta un antecedente, no una causa inevitable',
+          'El presente describe lo que está activo, no un resultado',
+          'El futuro señala una posibilidad, no una certeza',
+        ][focus.role]
+        const linked = positions[adjacent]!
+        rationale = `${purpose}. «${cardName(focus.cardId)}» pone el foco en ${reading(focus.cardId).theme}; «${cardName(linked.cardId)}» añade ${reading(linked.cardId).theme}.`
+      } else {
+        const focus = positions[targetIndex]!
+        const { theme, resource, risk, past, future, challenge } = reading(focus.cardId)
+        const purpose = [
+          '', `La situación actual se centra en ${theme}`,
+          `El desafío pide ${challenge}`,
+          `La raíz sitúa ${theme} en el origen`,
+          `Lo anterior aporta un antecedente: ${past}`,
+          `El objetivo prioriza ${resource}`,
+          `El desarrollo es posible, no seguro: ${future}`,
+          `La postura prioriza ${resource}`,
+          `El entorno destaca ${theme}`,
+          `La expectativa combina ${resource} con la inquietud por ${risk}`,
+          `El resultado no está fijado: ${future}`,
+        ][focus.role]
+        const linked = positions[otherIndices[0]!]!
+        rationale = `${purpose}. «${cardName(linked.cardId)}» matiza la lectura desde «${linked.position}»: ${reading(linked.cardId).theme}.`
+      }
+    } else {
+      const wrong = swap[0]!
+      const actual = positions[wrong]!
+      const misplaced = positions.find((item) => item.cardId === assigned[wrong])!
+      rationale = `En «${actual.position}» está ${cardName(actual.cardId)}; ${cardName(misplaced.cardId)} está en «${misplaced.position}». ${render(actual.role, actual.cardId)}.`
     }
-    const label = assigned.map(({ position, meaning: facet }, i) => `${position} (${cardName(original[i]!.meaning.cardId)}): ${facet.facet}`).join('; ') + '.'
-    const differences = assigned.flatMap(({ position, meaning: proposed }, i) => {
-      const actual = original[i]!.meaning
-      if (proposed.cardId === actual.cardId) return []
-      return [`En «${position}», ${proposed.facet} corresponde ${directedCardName(proposed.cardId)}; la carta real, ${cardName(actual.cardId)}, invita a ${actual.facet}.`]
-    })
-    const rationale = mode === 0
-      ? original.map(({ position, meaning: facet }) => `${cardName(facet.cardId)} en ${position} invita a ${facet.facet}.`).join(' ')
-      : differences.join(' ')
     return { label, rationale }
   })
 }
 
 export function getTemporalExercises(cardId: string, targetPosition: TemporalPosition): CardExercise[] {
-  const own = lexicon(cardId)
+  lexicon(cardId)
   return temporalScenes[targetPosition].map((scene, index) => {
     const cards = temporalCards(cardId, index, targetPosition)
     const targetIndex = temporalPositions.indexOf(targetPosition)
-    const original = cards.map((card, i) => ({
-      position: positionNames[card.position as TemporalPosition],
-      meaning: meaning(card.cardId, index + i + targetIndex),
+    const positions = cards.map((card, role) => ({
+      position: positionNames[card.position as TemporalPosition], cardId: card.cardId, role,
     }))
-    const context = `${scene} En el ${positionNames[targetPosition]} aparece ${cardName(cardId)}.`
-    const focus = temporalFocus[targetPosition][index]!
-    const question = [
-      `¿Qué lectura conecta los tres momentos al valorar ${focus}?`,
-      `¿Qué consejo ofrecerías sobre ${focus} al relacionar las tres cartas?`,
-      `¿Qué secuencia ayudaría a comprender ${focus} sin dar por seguro el futuro?`,
-      `¿Cómo explicarías la relación temporal en torno a ${focus}?`,
-    ][index % 4]!
     return compose({
       id: `${cardId}-temporal-${targetPosition}-${index + 1}`, scenarioId: `${targetPosition}-${index + 1}`, scopeId: `${cardId}-intermediate`,
       spread: 'temporal', targetCardId: cardId, targetPosition, cards,
       linkedPositions: temporalPositions.filter((position) => position !== targetPosition).map((position) => temporalPositions.indexOf(position) + 1),
-      context, question,
-    }, variants(original, targetIndex, own.contrasts[0], index))
+      context: `${scene.context} En «${positionNames[targetPosition]}» aparece ${cardName(cardId)}.`,
+      question: scene.question, format: scene.format,
+    }, narrativeAnswers(positions, 'temporal', targetIndex, scene.topic))
   })
 }
 
@@ -217,22 +229,15 @@ export function getCelticExercises(cardId: string, targetPosition: number): Card
   return celticScenes[targetPosition]!.map((scene, index) => {
     const linked = [...celticLinkOptions[targetPosition - 1]![index]!]
     const cards = createCelticSpread(cardId, targetPosition, own.companions.filter((id) => id !== cardId), linked, index, usedLinkPairs)
-    const original = [targetPosition, ...linked].map((position, i) => ({
-      position: celticPositions[position - 1]!,
-      meaning: meaning(cards[position - 1]!.cardId, index + (i === 0 ? 0 : i)),
+    const positions = [targetPosition, ...linked].map((role) => ({
+      position: celticPositions[role - 1]!, cardId: cards[role - 1]!.cardId, role,
     }))
-    const context = `${scene} En la Cruz Celta, ${cardName(cardId)} aparece en «${celticPositions[targetPosition - 1]}».`
-    const focus = celticFocus[targetPosition]![index]!
-    const question = [
-      `¿Cómo aclaran las cartas vinculadas ${focus}?`,
-      `¿Qué consejo darías sobre ${focus} al relacionar estas posiciones?`,
-      `¿Qué lectura ayuda a comprender ${focus} en este caso?`,
-      `¿Cómo explicarías el papel de esta carta al valorar ${focus}?`,
-    ][index]!
     return compose({
       id: `${cardId}-celtic-${targetPosition}-${index + 1}`, scenarioId: `position-${targetPosition}-${index + 1}`, scopeId: `${cardId}-advanced`,
-      spread: 'celtic', targetCardId: cardId, targetPosition, cards, linkedPositions: linked, context, question,
-    }, variants(original, 0, own.contrasts[0], index))
+      spread: 'celtic', targetCardId: cardId, targetPosition, cards, linkedPositions: linked,
+      context: `${scene.context} En «${celticPositions[targetPosition - 1]}» aparece ${cardName(cardId)}.`,
+      question: scene.question, format: scene.format,
+    }, narrativeAnswers(positions, 'celtic', 0, scene.topic))
   })
 }
 

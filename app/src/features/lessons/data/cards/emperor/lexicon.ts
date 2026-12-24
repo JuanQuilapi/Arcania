@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'establecer límites sin volverlos rígidos',
+    theme: 'la estructura',
+    resource: 'los límites claros',
+    risk: 'la rigidez',
+    past: 'una estructura organizó las responsabilidades',
+    present: 'definir límites ayuda a ordenar las tareas',
+    future: 'un acuerdo claro podría dar estabilidad',
+  },
   contrasts: ['empress', 'fool'],
   companions: ['empress', 'hierophant', 'justice', 'chariot', 'strength', 'devil', 'tower', 'world', 'fool'],
   facets: [

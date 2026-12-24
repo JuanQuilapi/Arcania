@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'adaptarse a un cambio de condiciones',
+    theme: 'los ciclos cambiantes',
+    resource: 'la adaptación al momento',
+    risk: 'la repetición inadvertida',
+    past: 'un giro cambió las condiciones del proceso',
+    present: 'las circunstancias variables piden adaptar la respuesta',
+    future: 'otro giro podría abrir opciones distintas',
+  },
   contrasts: ['emperor', 'hanged-man'],
   companions: ['fool', 'chariot', 'justice', 'hanged-man', 'tower', 'death', 'temperance', 'sun', 'world'],
   facets: [

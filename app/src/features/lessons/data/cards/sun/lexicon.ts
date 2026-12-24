@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'hacer visible lo que se sabe sin ignorar los detalles',
+    theme: 'la claridad',
+    resource: 'el reconocimiento del avance',
+    risk: 'la confianza sin revisar detalles',
+    past: 'un logro visible dio confianza al proceso',
+    present: 'expresar con claridad lo que se sabe facilita el diálogo',
+    future: 'compartir los avances podría dar confianza para continuar',
+  },
   contrasts: ['moon', 'hermit'],
   companions: ['moon', 'star', 'fool', 'empress', 'world', 'judgement', 'lovers', 'strength', 'chariot'],
   facets: [

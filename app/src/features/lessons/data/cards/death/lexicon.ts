@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'aceptar que una forma agotada necesita terminar',
+    theme: 'el cierre transformador',
+    resource: 'la renovación',
+    risk: 'el apego a una forma agotada',
+    past: 'una etapa terminó y dejó algo por integrar',
+    present: 'dejar atrás una forma agotada abre espacio al cambio',
+    future: 'cerrar lo anterior podría permitir una etapa distinta',
+  },
   contrasts: ['tower', 'world'],
   companions: ['tower', 'fool', 'judgement', 'world', 'temperance', 'hermit', 'wheel-of-fortune', 'sun', 'empress'],
   facets: [

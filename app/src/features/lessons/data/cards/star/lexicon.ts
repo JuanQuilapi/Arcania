@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'recuperar confianza sin dar por segura la oportunidad',
+    theme: 'la esperanza',
+    resource: 'la inspiración realista',
+    risk: 'las expectativas sin sustento',
+    past: 'una experiencia dejó una razón para recuperar confianza',
+    present: 'una posibilidad inspiradora puede orientar pasos pequeños',
+    future: 'la confianza renovada podría sostener un intento',
+  },
   contrasts: ['moon', 'tower'],
   companions: ['moon', 'tower', 'sun', 'temperance', 'hermit', 'high-priestess', 'world', 'judgement', 'empress'],
   facets: [

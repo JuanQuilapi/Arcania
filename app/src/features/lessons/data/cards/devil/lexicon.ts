@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'reconocer qué presión limita la libertad de elegir',
+    theme: 'el apego',
+    resource: 'el reconocimiento de la presión',
+    risk: 'la pérdida de libertad',
+    past: 'una obligación fue ganando peso en la decisión',
+    present: 'conviene distinguir el deseo propio de la presión',
+    future: 'reconocer una dependencia podría ampliar el margen de elección',
+  },
   contrasts: ['lovers', 'temperance'],
   companions: ['lovers', 'strength', 'temperance', 'emperor', 'tower', 'moon', 'star', 'judgement', 'fool'],
   facets: [

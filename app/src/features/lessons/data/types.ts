@@ -88,7 +88,18 @@ export type CardExercise = {
   sources: LessonSource[]
 }
 
+export type CardReading = {
+  challenge: string
+  theme: string
+  resource: string
+  risk: string
+  past: string
+  present: string
+  future: string
+}
+
 export type CardExerciseLexicon = {
+  reading: CardReading
   contrasts: readonly [string, string]
   companions: readonly string[]
   facets: readonly [string, string, string, string, string, string]

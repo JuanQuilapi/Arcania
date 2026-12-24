@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'ponderar los hechos sin perder de vista el contexto',
+    theme: 'la equidad',
+    resource: 'la evaluación de hechos',
+    risk: 'el juicio sin contexto',
+    past: 'una decisión anterior tuvo consecuencias concretas',
+    present: 'comparar hechos y responsabilidades ayuda a decidir',
+    future: 'una revisión justa podría corregir un desequilibrio',
+  },
   contrasts: ['emperor', 'lovers'],
   companions: ['emperor', 'hierophant', 'lovers', 'judgement', 'wheel-of-fortune', 'hanged-man', 'tower', 'world', 'strength'],
   facets: [

@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'soltar el enfoque habitual para mirar desde otro ángulo',
+    theme: 'el cambio de perspectiva',
+    resource: 'la pausa consciente',
+    risk: 'la espera sin propósito',
+    past: 'una pausa dejó ver el costo del enfoque anterior',
+    present: 'mirar desde otro ángulo permite reconsiderar el plan',
+    future: 'soltar una expectativa podría revelar otra perspectiva',
+  },
   contrasts: ['chariot', 'magician'],
   companions: ['hermit', 'high-priestess', 'chariot', 'death', 'temperance', 'moon', 'star', 'world', 'fool'],
   facets: [

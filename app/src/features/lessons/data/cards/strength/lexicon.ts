@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'sostener un límite sin responder con dureza',
+    theme: 'la firmeza serena',
+    resource: 'la paciencia ante la tensión',
+    risk: 'la dureza contra uno mismo',
+    past: 'la paciencia permitió atravesar una tensión',
+    present: 'la firmeza puede convivir con el cuidado',
+    future: 'una respuesta serena podría sostener el esfuerzo',
+  },
   contrasts: ['chariot', 'emperor'],
   companions: ['chariot', 'temperance', 'hermit', 'devil', 'empress', 'hanged-man', 'star', 'moon', 'emperor'],
   facets: [

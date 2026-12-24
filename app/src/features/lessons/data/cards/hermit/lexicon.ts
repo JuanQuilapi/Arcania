@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'examinar la experiencia sin aislarse',
+    theme: 'la reflexión personal',
+    resource: 'la experiencia examinada',
+    risk: 'el aislamiento excesivo',
+    past: 'una pausa permitió revisar la experiencia',
+    present: 'la reflexión ayuda a distinguir una necesidad propia',
+    future: 'una revisión pausada podría orientar el siguiente paso',
+  },
   contrasts: ['lovers', 'chariot'],
   companions: ['high-priestess', 'hanged-man', 'magician', 'hierophant', 'star', 'moon', 'judgement', 'world', 'chariot'],
   facets: [

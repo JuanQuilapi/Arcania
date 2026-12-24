@@ -1,6 +1,15 @@
 import type { CardExerciseLexicon } from '../../types'
 
 export const lexicon: CardExerciseLexicon = {
+  reading: {
+    challenge: 'revisar lo vivido sin convertirlo en un juicio castigador',
+    theme: 'la revisión del recorrido',
+    resource: 'la respuesta consciente',
+    risk: 'el juicio castigador',
+    past: 'una revisión anterior permitió reconocer lo aprendido',
+    present: 'evaluar el recorrido ayuda a responder de otra manera',
+    future: 'una decisión consciente podría renovar el compromiso',
+  },
   contrasts: ['justice', 'hierophant'],
   companions: ['justice', 'death', 'hermit', 'world', 'sun', 'fool', 'tower', 'hierophant', 'hanged-man'],
   facets: [
