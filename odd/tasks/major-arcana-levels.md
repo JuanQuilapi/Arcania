@@ -29,6 +29,8 @@ Scope: app lesson data/domain, grimoire, menu and practice UI, local persistence
 - [x] P04 Integrate stable attempts, spread views, persistent progress, stars, unlocks and retry/repaso in the mobile experience.
 - [x] P05 Add independent mixed practice across studied cards with targeted reinforcement.
 - [x] P06 Validate end-to-end learning, reload, mobile layout, payload, regressions and documentation.
+- [x] P07 Synchronize local main (0bc7fdd, interactive symbol exploration) into codex/extend-info. Delegated direct: seven conflicts across UI, per-card metadata, exports, tests and Spanish docs. Preserve both features and keep the retired shared seed file removed. Verify feature tests, full suite, lint, build, diff and both merge parents. Existing single-PR policy; no remote operation.
+  - 0feaf38 verified parents 3b11f0b and 0bc7fdd. Preserved both features and used the lesson introduction if a card has no symbols. Regression observed before fix. Focused `cd app && npm test -- --run src/features/lessons src/App.test.tsx` 78/78; full 95/95 including app flow, lint, build, staged diff and ancestry checks passed. Merge delta against first parent +830/-30 (includes main). Rollback boundary: merge relative to first parent. RDD disabled/unmanaged.
 
 ## Checks and delivery
 - Follow the existing MVP test-first approach (odd/tasks/arcania-mvp.md; explicit TDD approval there was plan-scoped). For behavioral changes observe RED → GREEN → REFACTOR. Run focused tests and, from app/, npm test -- --run, npm run lint and npm run build. Check lesson progression through the app flow tests. No test:e2e script identified.
