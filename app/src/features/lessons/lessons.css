@@ -544,6 +544,10 @@
   .spread-positions--celtic {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .spread-positions--celtic li {
+    padding: .3rem;
+  }
 }
 
 .reflection-options summary {

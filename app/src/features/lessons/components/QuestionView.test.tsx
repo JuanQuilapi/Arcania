@@ -33,6 +33,20 @@ describe('QuestionView', () => {
     expect(screen.queryByRole('status')).toBeNull()
   })
 
+  it('renders the local artwork for all ten Celtic positions', () => {
+    const celtic = getCelticExercises('justice', 2)[0]!
+    render(<QuestionView {...props} exercise={celtic} selectedChoice={null} />)
+    const positions = within(screen.getByRole('region', { name: 'Cruz Celta' })).getAllByRole('listitem')
+    expect(positions).toHaveLength(10)
+    positions.forEach((position, index) => {
+      const card = celtic.cards[index]!
+      const image = position.querySelector('img')
+      expect(image?.getAttribute('src')).toBe(cardsById[card.cardId]!.image.localPath)
+      expect(image?.dataset.orientation).toBe(card.orientation ?? 'upright')
+      expect(position.textContent).toContain(cardsById[card.cardId]!.name)
+    })
+  })
+
   it('separates context and question without exposing feedback before selection', () => {
     render(<QuestionView {...props} exercise={exercise} selectedChoice={null} />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(exercise.question)

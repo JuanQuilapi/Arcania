@@ -242,7 +242,7 @@ describe('Práctica de Arcanos mayores', () => {
     expect(JSON.parse(window.localStorage.getItem('arcania.lesson-progress.v1')!)).toEqual(['fool-intermediate', 'fool-advanced'])
   })
 
-  it('opens temporal and Celtic practice independently without ten images', () => {
+  it('opens temporal and Celtic practice independently with artwork for every position', () => {
     renderAt('#/lecciones/fool-intermediate')
     openLessonTab()
     fireEvent.click(screen.getByRole('button', { name: 'Practicar' }))
@@ -253,7 +253,7 @@ describe('Práctica de Arcanos mayores', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Practicar' }))
     const spread = screen.getByRole('region', { name: /cruz celta/i })
     expect(spread.querySelectorAll('li')).toHaveLength(10)
-    expect(spread.querySelectorAll('img')).toHaveLength(0)
+    expect(spread.querySelectorAll('img')).toHaveLength(10)
   })
 })
 
