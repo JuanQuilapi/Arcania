@@ -18,22 +18,6 @@ type MajorArcanaCardSeed = {
 
 const majorArcanaCardSeeds: MajorArcanaCardSeed[] = [
   {
-    id: 'empress',
-    name: 'La Emperatriz',
-    number: 3,
-    file: '03-the-empress.png',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_03_The_Empress.png',
-    summary:
-      'La Emperatriz representa la fertilidad, la creatividad y el cuidado que hace crecer la vida.',
-    keywords: ['Fertilidad', 'Creatividad', 'Abundancia', 'Cuidado'],
-    observe: [
-      { symbol: 'Corona de doce estrellas', meaning: 'Ciclos cósmicos y plenitud de la creación.' },
-      { symbol: 'Campo de trigo', meaning: 'La cosecha que nace del cuidado y la paciencia.' },
-      { symbol: 'Escudo de Venus', meaning: 'Amor, belleza y atracción que fecundan la materia.' },
-      { symbol: 'Caída de agua', meaning: 'Flujo constante de vida y emoción.' },
-    ],
-  },
-  {
     id: 'emperor',
     name: 'El Emperador',
     number: 4,

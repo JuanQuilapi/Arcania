@@ -18,7 +18,7 @@ All delegated direct: mapping required 4+ files; content work requires research,
 - [x] T01 Review The Fool and establish reusable three-level checks
 - [x] T02 The Magician
 - [x] T03 The High Priestess
-- [ ] T04 The Empress
+- [x] T04 The Empress
 - [ ] T05 The Emperor
 - [ ] T06 The Hierophant
 - [ ] T07 The Lovers
@@ -46,4 +46,5 @@ All delegated direct: mapping required 4+ files; content work requires research,
 - Checks per unit from app/: focused = npm test -- --run src/features/lessons/data/cards; full = npm test -- --run && npm run lint && npm run build; also git diff --check. Runtime harness: App.test.tsx during full suite.
 - T01: RED missing contextual question and answer positions. GREEN focused 6/6, full 53/53, lint, build and diff check passed. Updated all 15 questions, explanatory links and app flow. 5662b59 (+229/-119, cumulative 348), medium under_budget; boundary be66ffb.
 - T02: RED [1] instead of [1,2,3]. GREEN focused 9/9, full 56/56, lint, build and diff check passed. Saved magician-basic opens the intermediate lesson; rollback includes card metadata, levels, registration and app tests. 9b8ec20 (+339/-91; cumulative 778; net diff 774). Medium slice_budget_reached; user disabled review before consent. Next: T03.
-- T03: RED catalog completeness expected High Priestess levels [1,2,3], observed [1]. GREEN focused 11/11, full 58/58, lint, build and diff check passed. Added card-owned metadata and three original lessons; extracted the card from the shared seed registry while preserving its image attribution, card order, lesson IDs and progress contract. Source: Bunning's card-specific meaning page and Waite's visual description. Rollback: remove high-priestess modules and restore its prior single lesson/seed registration. Commit/hash and authored count to be recorded in the next unit. Next: T04.
+- T03: RED completeness expected High Priestess levels [1,2,3], observed [1]. GREEN focused 11/11, full 58/58, lint, build and diff check passed. Added card-owned metadata and three original lessons; preserved image attribution, order and stable IDs. Bunning/Waite verified. Rollback: remove high-priestess modules and restore prior lesson/seed registration. 2e34f0e (+183/-95; 278 authored lines). Next: T04.
+- T04: RED completeness expected Empress levels [1,2,3], observed [1]. GREEN focused 12/12, full 59/59, lint, build and diff check passed. Added three original levels and extracted Empress metadata from the shared seed list. Used Bunning's card-specific page and Waite's description. Rollback: remove Empress modules and restore prior lesson/seed registration. Commit/hash and authored count to be recorded in the next unit. Next: T05.
