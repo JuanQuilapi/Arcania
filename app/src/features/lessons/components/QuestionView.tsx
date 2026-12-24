@@ -70,7 +70,7 @@ export function QuestionView({
         {exercise.spread === 'single' ? (
           <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
         ) : (
-          <details key={exercise.id} className="reflection-options">
+          <details key={exercise.id} className="reflection-options" open>
             <summary>Mostrar opciones</summary>
             <AnswerList choices={exercise.choices} selectedChoice={selectedChoice} onAnswer={onAnswer} />
           </details>

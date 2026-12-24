@@ -151,8 +151,6 @@ function finishRound(cardId: string, difficulty: LessonDifficulty, correctCount:
     const question = screen.getByRole('heading', { level: 1 }).textContent
     const exercise = bank.find((item) => item.question === question && screen.queryByText(item.context) !== null)
     expect(exercise).toBeTruthy()
-    const reveal = screen.queryByText('Mostrar opciones')
-    if (reveal) fireEvent.click(reveal)
     const wanted = exercise!.choices.find((choice) => choice.correct === (index < correctCount))!
     const buttons = screen.getAllByRole('button', { name: /^[a-c]\./i })
     const button = buttons.find((item) => item.textContent?.includes(wanted.label))!

@@ -88,16 +88,26 @@ describe('QuestionView', () => {
     }
   })
 
-  it('keeps multi-card choices hidden until revealed and explains after selection', () => {
+  it('opens choices for each multi-card question and allows closing and reopening', () => {
     const multi = getCelticExercises('justice', 2)[0]!
     const view = render(<QuestionView {...props} exercise={multi} selectedChoice={null} />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(multi.question)
-    fireEvent.click(screen.getByText('Mostrar opciones'))
+    const summary = screen.getByText('Mostrar opciones')
+    const disclosure = summary.closest('details')!
+    expect(disclosure.open).toBe(true)
+    fireEvent.click(summary)
+    expect(disclosure.open).toBe(false)
+    fireEvent.click(summary)
+    expect(disclosure.open).toBe(true)
     const buttons = screen.getAllByRole('button', { name: /^[a-c]\./i })
     fireEvent.click(buttons[0]!)
     expect(props.onAnswer).toHaveBeenCalledWith(0)
     view.rerender(<QuestionView {...props} exercise={multi} selectedChoice={0} />)
     expect(within(screen.getByRole('list', { name: 'Interpretaciones' })).getAllByRole('listitem')).toHaveLength(3)
     expect(screen.getByRole('button', { name: 'Siguiente' })).toBeTruthy()
+    fireEvent.click(summary)
+    const temporal = getLessonExerciseBank('chariot', 'intermediate')[0]!
+    view.rerender(<QuestionView {...props} exercise={temporal} selectedChoice={null} />)
+    expect(screen.getByText('Mostrar opciones').closest('details')?.open).toBe(true)
   })
 })
