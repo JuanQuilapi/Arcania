@@ -46,6 +46,45 @@ describe('smart practice sampling', () => {
     expect(selected.filter((item) => !state.items[item.id]).length).toBeGreaterThan(0)
   })
 
+  it('uses all unseen basic items across practice and two successful evaluations when nothing is due', () => {
+    const bank = Array.from({ length: 15 }, (_, index) => ({
+      id: `fool-single-${index + 1}`, scopeId: 'fool-basic',
+      scenarioId: `single-${index + 1}`, spread: 'single' as const,
+    }))
+    let state = createPracticeState()
+    const seen = new Set<string>()
+    for (const [index, roundType] of (['practice', 'qualification', 'qualification'] as const).entries()) {
+      const selected = selectPracticeExercises({
+        exercises: bank, state, scopeId: 'fool-basic', roundType, now: index, random: () => 0.5,
+      })
+      expect(selected).toHaveLength(5)
+      selected.forEach((item) => seen.add(item.id))
+      state = recordPracticeRound(state, {
+        roundId: `round-${index}`, scopeId: 'fool-basic', roundType, now: index,
+        answers: selected.map((item) => ({ exerciseId: item.id, scenarioId: item.scenarioId, correct: true })),
+      }).state
+    }
+    expect(seen.size).toBe(15)
+    expect(state.scopes['fool-basic']?.masteredAt).toBe(2)
+  })
+
+  it('bounds the duplicate-submission history while retaining recent rounds', () => {
+    let state = createPracticeState()
+    const answers = Array.from({ length: 5 }, (_, index) => ({
+      exerciseId: `item-${index}`, scenarioId: `scene-${index}`, correct: true,
+    }))
+    for (let index = 0; index < 600; index += 1) {
+      state = recordPracticeRound(state, {
+        roundId: `round-${index}`, scopeId: 'mixed-practice', roundType: 'mixed', answers, now: index,
+      }).state
+    }
+    expect(state.processedRoundIds.length).toBeLessThanOrEqual(500)
+    expect(state.processedRoundIds).toContain('round-599')
+    expect(recordPracticeRound(state, {
+      roundId: 'round-599', scopeId: 'mixed-practice', roundType: 'mixed', answers, now: 600,
+    }).duplicate).toBe(true)
+  })
+
   it('requires a first practice, then two passing disjoint rounds to master a scope', () => {
     const initial = createPracticeState()
     const premature = recordPracticeRound(initial, {

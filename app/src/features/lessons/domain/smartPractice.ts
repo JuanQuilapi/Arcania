@@ -47,6 +47,8 @@ export type PracticeRoundResult = {
   duplicate: boolean
 }
 
+const maxProcessedRounds = 500
+
 export const practiceStorageKey = 'arcania.smart-practice.v1'
 export const reviewIntervalsDays = [1, 3, 7, 14, 30] as const
 
@@ -78,7 +80,7 @@ export function restorePracticeState(raw: string | null): PracticeState {
     if (!isRecord(parsed) || parsed.version !== 1) return createPracticeState()
     const state = createPracticeState()
     if (Array.isArray(parsed.processedRoundIds)) {
-      state.processedRoundIds = parsed.processedRoundIds.filter((id): id is string => typeof id === 'string')
+      state.processedRoundIds = parsed.processedRoundIds.filter((id): id is string => typeof id === 'string').slice(-maxProcessedRounds)
     }
     if (isRecord(parsed.scopes)) {
       for (const [scopeId, value] of Object.entries(parsed.scopes)) {
@@ -216,6 +218,8 @@ export function selectPracticeExercises({
   } else {
     add(unseen, 3)
     add([...dueMistakes, ...dueReviews], 2)
+    add(unseen, 5)
+    add([...dueMistakes, ...dueReviews], 5)
   }
   add(shuffled(candidates, random), 5 - selected.length)
   return selected
@@ -254,7 +258,7 @@ export function recordPracticeRound(
     version: 1,
     scopes: { ...previous.scopes },
     items: { ...previous.items },
-    processedRoundIds: [...previous.processedRoundIds, roundId],
+    processedRoundIds: [...previous.processedRoundIds, roundId].slice(-maxProcessedRounds),
   }
   const scope: PracticeScopeProgress = next.scopes[scopeId]
     ? { ...next.scopes[scopeId]!, qualifyingRounds: [...next.scopes[scopeId]!.qualifyingRounds] }
@@ -281,7 +285,7 @@ export function recordPracticeRound(
 
   if (roundType === 'practice') scope.practiceCompleted = true
   let qualifies = false
-  if (roundType === 'qualification' && scope.practiceCompleted && answers.filter((answer) => answer.correct).length >= 4) {
+  if (roundType === 'qualification' && scope.masteredAt === null && scope.practiceCompleted && answers.filter((answer) => answer.correct).length >= 4) {
     const priorExerciseIds = new Set(scope.qualifyingRounds.flatMap((round) => round.exerciseIds))
     const priorScenarioIds = new Set(scope.qualifyingRounds.flatMap((round) => round.scenarioIds))
     const scenarioIds = answers.map((answer) => answer.scenarioId)

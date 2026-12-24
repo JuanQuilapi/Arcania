@@ -190,6 +190,19 @@ describe('Práctica de Arcanos mayores', () => {
     expect(window.localStorage.getItem('arcania.lesson-progress.v1')).toContain('fool-advanced')
   })
 
+  it('conserva el desbloqueo anterior sin certificar una evaluación de cero', () => {
+    window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-basic']))
+    const { unmount } = renderAt('#/lecciones/fool-intermediate')
+    startRound()
+    finishRound('fool', 'intermediate', 0)
+    fireEvent.click(screen.getByRole('button', { name: /continuar a la evaluación/i }))
+    finishRound('fool', 'intermediate', 0)
+    expect(JSON.parse(window.localStorage.getItem('arcania.lesson-progress.v1')!)).toEqual(['fool-basic'])
+    unmount()
+    renderAt('#/lecciones/fool-advanced')
+    expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
+  })
+
   it('permite repasar errores pendientes sin aprobar evaluaciones', () => {
     const { unmount } = renderAt('#/lecciones/fool-basic')
     startRound()
