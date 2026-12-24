@@ -320,32 +320,49 @@
 .card-orientation {
   display: flex;
   justify-content: center;
-  gap: .25rem;
+  gap: .35rem;
   width: fit-content;
   max-width: 100%;
-  margin: .5rem auto;
-  padding: .2rem;
-  border: 1px solid var(--card-border);
-  border-radius: 1.5rem;
-  background: var(--card-paper);
+  margin: .25rem auto;
 }
 
 .card-orientation button {
+  display: flex;
+  align-items: center;
   min-height: 44px;
-  padding: .35rem .8rem;
-  border: 1px solid transparent;
-  border-radius: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
   background: transparent;
   color: var(--card-heading-color);
   font: inherit;
-  font-size: 1rem;
   cursor: pointer;
 }
 
-.card-orientation button[aria-pressed='true'] {
+.orientation-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--card-keyword-background);
+  font-size: var(--card-keyword-size);
+  line-height: 1.2;
+}
+
+.orientation-chip svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-orientation button[aria-pressed='true'] .orientation-chip {
   border-color: var(--card-primary);
-  background: var(--card-primary);
-  color: white;
+  background: #dfc3df;
   font-weight: 700;
 }
 

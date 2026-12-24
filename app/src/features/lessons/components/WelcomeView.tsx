@@ -85,7 +85,13 @@ export function WelcomeView({ lesson, card, activeTab, onTabChange, onPractice, 
           {(['upright', 'reversed'] as const).map((value) => (
             <button key={value} type="button" aria-pressed={orientation === value}
               onClick={() => setOrientations((previous) => ({ ...previous, [card.id]: value }))}>
-              {value === 'upright' ? 'Al derecho' : 'Invertida'}
+              <span className="orientation-chip">
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+                  <rect x="3.5" y="1.5" width="9" height="13" rx="1.5" />
+                  <path d="M8 11V5m-2 2 2-2 2 2" transform={value === 'reversed' ? 'rotate(180 8 8)' : undefined} />
+                </svg>
+                {value === 'upright' ? 'Al derecho' : 'Invertida'}
+              </span>
             </button>
           ))}
         </div>
