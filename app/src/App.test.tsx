@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 
 beforeEach(() => {
@@ -7,7 +7,10 @@ beforeEach(() => {
   window.history.replaceState(null, '', '#/')
 })
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
 
 function renderAt(hash: string) {
   window.history.replaceState(null, '', hash)
@@ -61,6 +64,46 @@ describe('Menú principal', () => {
 
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
     expect(screen.getByText(/página 1 de \d+/i)).toBeTruthy()
+  })
+
+  it('conserva una carta descubierta al navegar y volver a abrir el grimorio', () => {
+    renderAt('#/grimorio')
+    fireEvent.click(screen.getByRole('button', { name: /revelar el loco$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /volver al menú/i }))
+    fireEvent.click(screen.getByRole('button', { name: /abrir mi grimorio/i }))
+
+    expect(screen.getByRole('button', { name: /abrir lección de el loco/i })).toBeTruthy()
+  })
+
+  it('restaura cartas descubiertas tras montar de nuevo la aplicación', () => {
+    const { unmount } = render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /abrir mi grimorio/i }))
+    fireEvent.click(screen.getByRole('button', { name: /revelar el loco$/i }))
+    unmount()
+
+    renderAt('#/grimorio')
+
+    expect(screen.getByRole('button', { name: /abrir lección de el loco/i })).toBeTruthy()
+  })
+
+  it('restaura como descubiertas las cartas con progreso v1 guardado', () => {
+    window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-basic']))
+    renderAt('#/grimorio')
+
+    expect(screen.getByRole('button', { name: /abrir lección de el loco/i })).toBeTruthy()
+    expect(window.localStorage.getItem('arcania.lesson-progress.v1')).toContain('fool-basic')
+  })
+
+  it('mantiene el descubrimiento en memoria si el navegador bloquea el almacenamiento', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('storage blocked')
+    })
+    renderAt('#/grimorio')
+    fireEvent.click(screen.getByRole('button', { name: /revelar el loco$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /volver al menú/i }))
+    fireEvent.click(screen.getByRole('button', { name: /abrir mi grimorio/i }))
+
+    expect(screen.getByRole('button', { name: /abrir lección de el loco/i })).toBeTruthy()
   })
 
   it('vuelve al menú al pulsar la marca desde una lección', () => {
@@ -119,7 +162,7 @@ describe('Lecciones de Arcanos mayores', () => {
     fireEvent.click(backButtons[backButtons.length - 1])
 
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /revelar el mago/i }))
+    expect(screen.getByRole('button', { name: /abrir lección de el mago/i })).toBeTruthy()
     expect(
       screen.getByRole('img', { name: /progreso de el mago: 1 de 3 estrellas/i }),
     ).toBeTruthy()
@@ -170,7 +213,6 @@ describe('Lecciones de Arcanos mayores', () => {
     fireEvent.click(screen.getByRole('button', { name: /volver al grimorio/i }))
     expect(screen.getByRole('heading', { name: /mi grimorio/i })).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: /revelar el loco$/i }))
     fireEvent.click(screen.getByRole('button', { name: /abrir lección de el loco/i }))
     expect(screen.getByRole('heading', { name: /sitúa su mensaje/i })).toBeTruthy()
   })

@@ -59,7 +59,15 @@ const cards: GrimoireCard[] = names.map((name, index) => ({
 
 function renderScreen() {
   const onOpenLesson = vi.fn()
-  render(<GrimoireScreen cards={cards} onHome={() => {}} onOpenLesson={onOpenLesson} />)
+  render(
+    <GrimoireScreen
+      cards={cards}
+      discoveredCardIds={[]}
+      onDiscoverCard={() => {}}
+      onHome={() => {}}
+      onOpenLesson={onOpenLesson}
+    />,
+  )
   return onOpenLesson
 }
 

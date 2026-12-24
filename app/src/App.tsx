@@ -8,6 +8,7 @@ import {
   lessons,
   LessonsScreen,
   maxCardStars,
+  useDiscoveredCards,
   useLessonProgress,
 } from './features/lessons'
 import { mainMenuEntries, MenuScreen, type MainMenuEntryId } from './features/menu'
@@ -16,10 +17,20 @@ import { useHashRoute } from './shared/navigation'
 function App() {
   const { route, navigate } = useHashRoute()
   const { completedLessonIds, completeLesson } = useLessonProgress()
+  const { discoveredCardIds, discoverCard } = useDiscoveredCards(
+    cards.map((card) => card.id),
+    completedLessonIds,
+    lessons,
+  )
 
   const openLesson = (lessonId: string) => navigate({ name: 'lesson', lessonId })
   const openGrimoire = () => navigate({ name: 'grimoire' })
   const openMenu = () => navigate({ name: 'menu' })
+  const completeAndDiscover = (lessonId: string) => {
+    completeLesson(lessonId)
+    const lesson = lessons.find((item) => item.id === lessonId)
+    if (lesson) discoverCard(lesson.cardId)
+  }
 
   const grimoireCards = cards.map((card) => {
     const cardLessons = lessons.filter((lesson) => lesson.cardId === card.id)
@@ -60,6 +71,8 @@ function App() {
   const renderGrimoire = () => (
     <GrimoireScreen
       cards={grimoireCards}
+      discoveredCardIds={discoveredCardIds}
+      onDiscoverCard={discoverCard}
       onHome={openMenu}
       onOpenLesson={openLesson}
     />
@@ -86,7 +99,7 @@ function App() {
           card={card}
           onHome={openMenu}
           onBack={openGrimoire}
-          onComplete={completeLesson}
+          onComplete={completeAndDiscover}
           nextLesson={nextLesson}
           onNextLesson={nextLesson ? () => openLesson(nextLesson.id) : undefined}
           onBackToGrimoire={openGrimoire}

@@ -1,20 +1,17 @@
 # Major Arcana — three levels
 File: odd/tasks/major-arcana-levels.md
 
-## Outcome and scope
-Only The Fool has all three levels. Expand the other 21 cards and revise weak questions, including The Fool's, so learners can interpret a reading rather than memorize lists. Baseline: 24 lessons and 120 questions. Target: 22 × 3 ordered lessons × 5 questions = 330 questions (+210).
+## Revised outcome — intelligent Major Arcana practice
 
-Authorized: lesson data, folder structure, sources, relevant tests and necessary integration under app/src/features/lessons and existing app flow tests. Keep saved lesson IDs, image credits, card order and unlocking behavior. No unrelated UI, persistence, remote operations or publication.
+At 7eb6899, 190 fixed questions, completion without accuracy and transient reveals do not demonstrate transferable learning. The user replaced the old 5-question content plan with 22 Major-only cards × (15 single + 30 temporal + 40 Celtic) = 1,870 exercises. Preserve valid work, folder structure, image rights, existing unlocks and IDs. T01–T08 are historical credits, not evidence of mastery coverage. The new work supersedes the remaining per-card backlog (T09–T23) in coordinated units.
 
-## Acceptance for each card
-- Mirror fool/{card,basicLesson,intermediateLesson,advancedLesson,lessons,index}.ts and register lessons in level order. Keep the feature boundary intact.
-- Basic: connect visible RWS cues to core meaning. Intermediate: apply the meaning to a specific question and spread position. Advanced: weigh plausible readings using context, contrasts and companion cards. No guaranteed predictions.
-- Write original neutral Spanish. Each question has three distinct plausible options, one best-supported answer, an explanation of why it fits, and a relevant HTTPS source. Vary answer placement and scenarios. Check attribution and distinguish historical from contemporary interpretations.
-- Research starting points: [recognition](https://tarostarot.com/practice/meaning-match), [single-card exercises](https://learntarot.com/exer11.htm), [card pairs](https://learntarot.com/exer15.htm), [major arcana](https://www.learntarot.com/journey.htm). Verify per-card material, not just indexes.
+Scope: app lesson data/domain, grimoire, menu and practice UI, local persistence, tests and related docs. Existing neutral Spanish for user-visible text and source labels. No server, remote operations, new publication or global review changes. Default to resilient versioned browser-local storage: remembers this device, not offline availability of the whole app.
+- Draw five unique questions per stable attempt. Prefer unseen and targeted missed/due exercises, mix skills, vary option order. A practice round then two different qualifying sets of ≥4/5 earn one star and unlock the next level. Schedule 1/3/7/14/30 day reviews without removing mastery. Separate mixed practice cannot bypass certification.
+- Single card: 15 different situations/skills. Temporal: 10 cases in each target position past/present/possible future, integrate the three. Celtic: 4 per target position in 10 unique cards, interpret the target with other positions. Ensure clear feedback/sources, plausible alternatives and distinct reasoning, not swapped labels. Use stable structured data, curated reusable scenarios and card-specific meanings. Avoid deterministic predictions.
+- Sources: [Bunning card index](https://www.learntarot.com/journey.htm), [Celtic convention](https://www.learntarot.com/chcc.htm), [Waite II](https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_2). Use only the 22 Majors throughout.
+- Routes: all revised tasks delegated direct due to research, multi-file code, UI and tests. Reverse each unit with its co-located tests, dependents first. No SDD.
 
 ## Work units
-All delegated direct: mapping required 4+ files; content work requires research, multiple modules and tests. Each card unit includes structure, content, registry and applicable checks. Rollback by card with its registration and tests, in reverse dependency order.
-
 - [x] T01 Review The Fool and establish reusable three-level checks
 - [x] T02 The Magician
 - [x] T03 The High Priestess
@@ -23,25 +20,17 @@ All delegated direct: mapping required 4+ files; content work requires research,
 - [x] T06 The Hierophant
 - [x] T07 The Lovers
 - [x] T08 The Chariot
-- [ ] T09 Strength
-- [ ] T10 The Hermit
-- [ ] T11 Wheel of Fortune
-- [ ] T12 Justice
-- [ ] T13 The Hanged Man
-- [ ] T14 Death
-- [ ] T15 Temperance
-- [ ] T16 The Devil
-- [ ] T17 The Tower
-- [ ] T18 The Star
-- [ ] T19 The Moon
-- [ ] T20 The Sun
-- [ ] T21 Judgement
-- [ ] T22 The World
-- [ ] T23 Enforce catalog-wide completeness, remove obsolete scaffolding and verify navigation and saved progress
+
+- [x] P01 Preserve discovered cards after navigation and reload, validate storage, migrate saved progress safely.
+- [ ] P02 Implement and test five-item sampling, mastery, item scheduling and review state.
+- [ ] P03 Replace fixed content with structured, on-demand Major-only banks for all 22 cards, validate 66 lessons and 1,870 exercises.
+- [ ] P04 Integrate stable attempts, spread views, persistent progress, stars, unlocks and retry/repaso in the mobile experience.
+- [ ] P05 Add independent mixed practice across studied cards with targeted reinforcement.
+- [ ] P06 Validate end-to-end learning, reload, mobile layout, payload, regressions and documentation.
 
 ## Checks and delivery
 - Follow the existing MVP test-first approach (odd/tasks/arcania-mvp.md; explicit TDD approval there was plan-scoped). For behavioral changes observe RED → GREEN → REFACTOR. Run focused tests and, from app/, npm test -- --run, npm run lint and npm run build. Check lesson progression through the app flow tests. No test:e2e script identified.
-- Branch codex/extend-info at be66ffb. Forecast: 2,500–4,000+ authored changed lines. Strategy: single-pr, size:exception explicitly approved by the user for the entire change. One PR holds T01 → T02–T22 → T23, with tests and docs alongside each change. No chain or remote operations. Use test-first development per the approved plan.
+- Branch codex/extend-info at be66ffb. Revised forecast: 5,000+ authored changed lines. Strategy: single-pr, size:exception explicitly approved by the user for the entire change. One PR holds T01–T08 → P01–P06, with tests and docs alongside each change. No chain or remote operations. Use test-first development per the approved plan.
 - Record commit IDs, counts and proof per unit. RDD disabled globally by explicit user request before T03: disabled/unmanaged for all remaining work. No review transactions. Keep ordinary verification.
 - Checks per unit from app/: focused = npm test -- --run src/features/lessons/data/cards; full = npm test -- --run && npm run lint && npm run build; also git diff --check. Runtime harness: App.test.tsx during full suite.
 - T01: RED missing contextual question and answer positions. GREEN focused 6/6, full 53/53, lint, build and diff check passed. Updated all 15 questions, explanatory links and app flow. 5662b59 (+229/-119, cumulative 348), medium under_budget; boundary be66ffb.
@@ -51,4 +40,5 @@ All delegated direct: mapping required 4+ files; content work requires research,
 - T05: RED completeness expected Emperor levels [1,2,3], observed [1]. A first GREEN run exposed incomplete answer-position coverage; reordered an advanced answer and reran. GREEN focused 13/13, full 60/60, lint, build and diff check passed. Added three levels, extracted card metadata and verified Bunning/Waite. Rollback: remove Emperor modules and restore prior seed/lesson. 3bea13e (+140/-87; 227 authored lines). Next: T06.
 - T06: RED completeness expected Hierophant levels [1,2,3], observed [1]. First implementation check caught answer-position coverage missing two positions; diversified correct-choice placement and reran. GREEN focused 14/14, full 61/61, lint, build and diff check passed. Added original card metadata and three lessons grounded in Bunning/Waite. Rollback: remove Hierophant modules and restore its prior lesson/seed registration. b8941e5 (+140/-88; 228 authored lines). Next: T07.
 - T07: RED completeness expected Lovers levels [1,2,3], observed [1]. First implementation check found correct-choice placement lacked the third position; diversified and reran. GREEN focused 15/15, full 62/62, lint, build and diff check passed. Added original levels grounded in Bunning/Waite. Rollback: remove Lovers modules and restore prior lesson/seed. b8c3cd4 (+140/-88; 228 authored lines). Next: T08.
-- T08: RED completeness expected Chariot levels [1,2,3], observed [1]. GREEN focused 16/16, full 63/63, lint, build and diff check passed. Added card-specific visual meanings and three original reading lessons; verified Bunning and Waite references. Rollback: remove Chariot modules and restore prior lesson/seed. Commit/hash and count to be recorded by next task. Next: T09.
+- T08: RED completeness expected Chariot levels [1,2,3], observed [1]. GREEN focused 16/16, full 63/63, lint, build and diff check passed. Added card-specific visual meanings and three original reading lessons; verified Bunning and Waite references. Rollback: remove Chariot modules and restore prior lesson/seed. 7eb6899 (+140/-86; cumulative 2,196). Revised scope approved; next P01.
+- P01: RED `src/App.test.tsx` discovery persistence checks failed 3/3 before implementation. GREEN focused features 52/52, App flow 14/14, full 71/71; lint, build and diff check passed. Added `arcania.discovered-cards.v1`; restores only known cards, unions completed supported lesson IDs, and handles inaccessible storage without dropping session state. Runtime harness: App.test.tsx 14/14. Rollback: revert discovery hook/domain, grimoire integration and P01 tests; existing `arcania.lesson-progress.v1` remains untouched. Commit/hash and authored count to be recorded with P02. Next: P02.

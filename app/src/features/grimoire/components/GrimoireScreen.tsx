@@ -14,17 +14,20 @@ const cardsPerPage = 12
 
 type GrimoireScreenProps = {
   cards: GrimoireCardModel[]
+  discoveredCardIds: readonly string[]
+  onDiscoverCard: (cardId: string) => void
   onHome: () => void
   onOpenLesson?: (lessonId: string) => void
 }
 
-export function GrimoireScreen({ cards, onHome, onOpenLesson }: GrimoireScreenProps) {
+export function GrimoireScreen({ cards, discoveredCardIds, onDiscoverCard, onHome, onOpenLesson }: GrimoireScreenProps) {
   const pages = useMemo(() => paginate(cards, cardsPerPage), [cards])
   const { pageIndex, direction, goTo, next, prev, isFirstPage, isLastPage } =
     useGrimoirePager(pages.length)
-  const [revealedIds, setRevealedIds] = useState<ReadonlySet<string>>(() => new Set())
+  const [revealedIds, setRevealedIds] = useState<ReadonlySet<string>>(() => new Set(discoveredCardIds))
   const swipeStart = useRef<{ x: number; y: number } | null>(null)
   const suppressClickUntil = useRef(0)
+
 
   const discoveredCount = useMemo(
     () => cards.filter((card) => revealedIds.has(card.id)).length,
@@ -43,6 +46,7 @@ export function GrimoireScreen({ cards, onHome, onOpenLesson }: GrimoireScreenPr
         updated.add(card.id)
         return updated
       })
+      onDiscoverCard(card.id)
       return
     }
 
