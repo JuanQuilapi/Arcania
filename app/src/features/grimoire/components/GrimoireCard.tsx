@@ -49,7 +49,7 @@ export function GrimoireCard({
         data-revealed={revealed}
         data-actionable={revealed ? canOpenLesson : true}
         aria-disabled={revealed && !canOpenLesson}
-        aria-label={actionLabel}
+        aria-label={`${actionLabel}${revealed && card.reviewDue ? ', repaso pendiente' : ''}`}
         onClick={onActivate}
       >
         <span className="grimoire-card-inner">
@@ -66,6 +66,7 @@ export function GrimoireCard({
             <span className="grimoire-card-caption">
               <strong>{card.name}</strong>
               {metaLabel && <small>{metaLabel}</small>}
+              {card.reviewDue && <small>Por repasar</small>}
             </span>
           </span>
         </span>

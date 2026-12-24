@@ -224,3 +224,76 @@ describe('Práctica de Arcanos mayores', () => {
     expect(spread.querySelectorAll('img')).toHaveLength(0)
   })
 })
+
+describe('Práctica libre', () => {
+  it('explica el requisito antes de estudiar dos cartas', () => {
+    renderAt('#/grimorio')
+    fireEvent.click(screen.getByRole('button', { name: /práctica libre/i }))
+    expect(screen.getByText(/estudia al menos dos cartas/i)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /comenzar ronda/i })).toBeNull()
+  })
+
+  it('mezcla cartas estudiadas sin certificar niveles nuevos y permite reiniciar', () => {
+    window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-basic', 'magician-basic']))
+    const { unmount } = renderAt('#/grimorio')
+    fireEvent.click(screen.getByRole('button', { name: /práctica libre/i }))
+    fireEvent.click(screen.getByRole('button', { name: /comenzar ronda/i }))
+    const bank = [...getMixedTestBank()]
+    const cardsSeen = new Set<string>()
+    const ids = new Set<string>()
+    for (let index = 0; index < 5; index += 1) {
+      const prompt = screen.getByRole('heading', { level: 1 }).textContent
+      const exercise = bank.find((item) => item.prompt === prompt)!
+      expect(exercise).toBeTruthy()
+      cardsSeen.add(exercise.targetCardId)
+      ids.add(exercise.id)
+      const correct = exercise.choices.find((choice) => choice.correct)!
+      const button = screen.getAllByRole('button', { name: /^[a-c]\./i }).find((item) => item.textContent?.includes(correct.label))!
+      fireEvent.click(button)
+      fireEvent.click(screen.getByRole('button', { name: index === 4 ? /ver resultado/i : /^siguiente$/i }))
+    }
+    expect(cardsSeen.size).toBe(2)
+    expect(ids.size).toBe(5)
+    expect(screen.getByText(/5 de 5/i)).toBeTruthy()
+    expect(JSON.parse(window.localStorage.getItem('arcania.lesson-progress.v1')!)).toEqual(['fool-basic', 'magician-basic'])
+    fireEvent.click(screen.getByRole('button', { name: /nueva ronda/i }))
+    expect(screen.getByRole('heading', { level: 1 })).toBeTruthy()
+    unmount()
+    renderAt('#/practica-libre')
+    expect(screen.getByRole('button', { name: /comenzar ronda/i })).toBeTruthy()
+  })
+
+  it('mantiene el progreso de la sesión cuando el almacenamiento bloquea escrituras', () => {
+    window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-basic', 'magician-basic']))
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked') })
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(1000)
+    renderAt('#/practica-libre')
+    fireEvent.click(screen.getByRole('button', { name: /comenzar ronda/i }))
+    for (let index = 0; index < 5; index += 1) {
+      fireEvent.click(screen.getAllByRole('button', { name: /^[a-c]\./i })[0]!)
+      fireEvent.click(screen.getByRole('button', { name: index === 4 ? /ver resultado/i : /^siguiente$/i }))
+    }
+    clock.mockReturnValue(1000 + 24 * 60 * 60 * 1000)
+    fireEvent.click(screen.getAllByRole('button', { name: /volver al grimorio/i }).at(-1)!)
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(screen.getByText(/repaso pendiente/i)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /práctica libre/i }))
+    expect(screen.getByRole('button', { name: /comenzar ronda/i })).toBeTruthy()
+    expect(window.localStorage.getItem('arcania.smart-practice.v1')).toBeNull()
+  })
+
+  it('muestra repaso pendiente para una carta dominada al volver al grimorio', () => {
+    window.localStorage.setItem('arcania.lesson-progress.v1', JSON.stringify(['fool-basic']))
+    const exercise = getLessonExerciseBank('fool', 'basic')[0]!
+    window.localStorage.setItem('arcania.smart-practice.v1', JSON.stringify({
+      version: 1, scopes: {}, processedRoundIds: [],
+      items: { [exercise.id]: { reviewIndex: 1, nextReviewAt: 0, missCount: 1 } },
+    }))
+    renderAt('#/grimorio')
+    expect(screen.getByText(/repaso pendiente/i)).toBeTruthy()
+  })
+})
+
+function getMixedTestBank() {
+  return [...getLessonExerciseBank('fool', 'basic'), ...getLessonExerciseBank('magician', 'basic')]
+}

@@ -435,3 +435,19 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.grimoire-practice-button {
+  border: 1px solid var(--arcane-cream);
+  border-radius: .4rem;
+  padding: .35rem .75rem;
+  background: transparent;
+  color: var(--arcane-cream);
+  cursor: pointer;
+}
+
+.grimoire-review-notice {
+  margin: .15rem 0;
+  color: var(--arcane-cream);
+  font-size: .85rem;
+  font-weight: 700;
+}

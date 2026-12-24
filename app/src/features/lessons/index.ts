@@ -29,3 +29,5 @@ export type { CardExercise, ExerciseCard, ExerciseSpread, TemporalPosition } fro
 export type { CardProgress } from './domain/cardProgress'
 export type { LessonUnlockStatus } from './domain/progress'
 export { useSmartPractice } from './useSmartPractice'
+export { MixedPracticeScreen } from './components/MixedPracticeScreen'
+export { getStudiedLessons, getDueLessonIds } from './domain/mixedPractice'

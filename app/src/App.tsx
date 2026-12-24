@@ -1,11 +1,15 @@
-﻿import { GrimoireScreen, type GrimoireCardStatus } from './features/grimoire'
+﻿import { useEffect, useState } from 'react'
+import { GrimoireScreen, type GrimoireCardStatus } from './features/grimoire'
 import {
   cards,
   cardsById,
   getCardLessonStatus,
   getCardProgress,
+  getStudiedLessons,
+  getDueLessonIds,
   lessons,
   LessonsScreen,
+  MixedPracticeScreen,
   maxCardStars,
   useDiscoveredCards,
   useLessonProgress,
@@ -18,12 +22,20 @@ import { useHashRoute } from './shared/navigation'
 
 function App() {
   const { route, navigate } = useHashRoute()
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const refresh = () => setNow(Date.now())
+    window.addEventListener('hashchange', refresh)
+    return () => window.removeEventListener('hashchange', refresh)
+  }, [])
   const { completedLessonIds: legacyCompleted, completeLesson } = useLessonProgress()
   const { state: practiceState, record } = useSmartPractice()
   const completedLessonIds = [...new Set([
     ...legacyCompleted,
     ...Object.entries(practiceState.scopes).filter(([, scope]) => scope.masteredAt !== null).map(([id]) => id),
   ])]
+  const studiedLessons = getStudiedLessons(lessons, completedLessonIds, practiceState)
+  const dueLessonIds = getDueLessonIds(practiceState, studiedLessons, now)
   const { discoveredCardIds, discoverCard } = useDiscoveredCards(
     cards.map((card) => card.id),
     completedLessonIds,
@@ -81,6 +93,7 @@ function App() {
       maxStars: maxCardStars,
       completedLessons: progress.completedLessons,
       totalLessons: progress.totalLessons,
+      reviewDue: cardLessons.some((lesson) => dueLessonIds.has(lesson.id)),
     }
   })
 
@@ -91,11 +104,18 @@ function App() {
       onDiscoverCard={discoverCard}
       onHome={openMenu}
       onOpenLesson={openLesson}
+      onMixedPractice={() => navigate({ name: 'mixed-practice' })}
+      hasDueReview={dueLessonIds.size > 0}
     />
   )
 
   if (route.name === 'grimoire') {
     return renderGrimoire()
+  }
+
+  if (route.name === 'mixed-practice') {
+    return <MixedPracticeScreen studied={studiedLessons} cardsById={cardsById} practiceState={practiceState}
+      onRecord={recordRound} onBack={openGrimoire} onHome={openMenu} />
   }
 
   if (route.name === 'lesson') {
