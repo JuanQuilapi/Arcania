@@ -1,0 +1,45 @@
+.grimoire-page-art {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.grimoire-page-background,
+.grimoire-page-content {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.grimoire-page-background {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  pointer-events: none;
+}
+
+.grimoire-page-top,
+.grimoire-page-middle,
+.grimoire-page-bottom {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.grimoire-page-top {
+  grid-row: 1;
+}
+
+.grimoire-page-middle {
+  grid-row: 2;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.grimoire-page-bottom {
+  grid-row: 3;
+}
+
+.grimoire-page-content {
+  z-index: 1;
+}
